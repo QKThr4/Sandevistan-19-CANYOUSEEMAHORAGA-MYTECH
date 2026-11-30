@@ -66,7 +66,7 @@ public final class BenchRecipes {
         if (kind == BenchBlock.MEDICINAL) {
             // cada remedio usa plantas diferentes (e mais dificeis de achar), alem de ingredientes do mod
             // Pilula de Sanidade: flores calmantes (lirio-do-vale e orquidea azul do pantano)
-            out.add(r(ModRegistries.PILULA.get(), 4, i(Items.LILY_OF_THE_VALLEY, 2), i(Items.BLUE_ORCHID, 2),
+            out.add(r(ModRegistries.PILULA.get(), 2, i(Items.LILY_OF_THE_VALLEY, 2), i(Items.BLUE_ORCHID, 2),
                     i(Items.SUGAR, 1)));
             // Imunossupressor: flor de esporos (cavernas exuberantes) e alho-silvestre
             out.add(r(ModRegistries.IMUNOSSUPRESSOR.get(), 1, i(ModRegistries.SERINGA, 1), i(Items.GLOW_BERRIES, 1),
@@ -77,14 +77,14 @@ public final class BenchRecipes {
             // tiers II e III (liberados pelas licencas do Ripperdoc): partem do remedio do tier anterior
             out.add(r(ModRegistries.PILULA_2.get(), 2, i(ModRegistries.PILULA, 2),
                     i(Items.AZURE_BLUET, 1)));
-            out.add(r(ModRegistries.PILULA_3.get(), 2, i(ModRegistries.PILULA_2, 2), i(Items.TORCHFLOWER, 1)));
+            out.add(r(ModRegistries.PILULA_3.get(), 2, i(ModRegistries.PILULA_2, 2), i(Items.GHAST_TEAR, 1)));
             out.add(r(ModRegistries.IMUNOSSUPRESSOR_2.get(), 1, i(ModRegistries.IMUNOSSUPRESSOR, 1), i(Items.HONEY_BOTTLE, 2),
                     i(Items.SUGAR, 2), i(Items.FERMENTED_SPIDER_EYE, 1)));
             out.add(r(ModRegistries.IMUNOSSUPRESSOR_3.get(), 1, i(ModRegistries.IMUNOSSUPRESSOR_2, 1),
-                    i(Items.SPORE_BLOSSOM, 1), i(Items.SUGAR, 3), i(Items.ALLIUM, 1)));
+                    i(Items.PHANTOM_MEMBRANE, 1), i(Items.SUGAR, 3), i(Items.ALLIUM, 1)));
             out.add(r(ModRegistries.ESTABILIZADOR_2.get(), 1, i(ModRegistries.ESTABILIZADOR, 1), i(Items.HONEY_BOTTLE, 1),
                     i(Items.CORNFLOWER, 2)));
-            out.add(r(ModRegistries.ESTABILIZADOR_3.get(), 1, i(ModRegistries.ESTABILIZADOR_2, 1), i(Items.TORCHFLOWER, 1),
+            out.add(r(ModRegistries.ESTABILIZADOR_3.get(), 1, i(ModRegistries.ESTABILIZADOR_2, 1), i(Items.BREEZE_ROD, 1),
                     i(Items.SUGAR, 2), i(Items.CORNFLOWER, 1)));
         } else if (kind == BenchBlock.RECYCLER) {
             // metalurgia: carbono do carvao + ferro = aco (sucata: clique direito no Reciclador com ela na mao)
@@ -207,10 +207,10 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.SOLARES.get(1).get(), 1, i(ModRegistries.SOLARES.get(0).get(), 1), i(ModRegistries.PAINEL_SOLAR, 1), melh3, chip));
         out.add(r(ModRegistries.SOLARES.get(2).get(), 1, i(ModRegistries.SOLARES.get(1).get(), 1), i(ModRegistries.PAINEL_SOLAR, 1), alta3, cap, chip));
         // Laminas Mantis (a mesma receita serve para um braco; faca duas para os dois)
-        out.add(r(ModRegistries.MANTIS.get(0).get(), 1, i(Items.DIAMOND_SWORD, 1), i(Items.IRON_INGOT, 5), i(ModRegistries.LIGA, 2), musc2, servo,
+        out.add(r(ModRegistries.MANTIS.get(0).get(), 1, i(ModRegistries.ESPADA_CIBER, 1), i(Items.IRON_INGOT, 5), i(ModRegistries.LIGA, 2), musc2, servo,
                 i(ModRegistries.COMP_ALTA, 3), i(ModRegistries.CHIP, 3)));
         out.add(r(ModRegistries.MANTIS.get(1).get(), 1, i(ModRegistries.MANTIS.get(0).get(), 1), alta3, i(ModRegistries.LIGA, 2), servo,
-                i(Items.DIAMOND_SWORD, 1), nucleo));
+                i(ModRegistries.ESPADA_CIBER, 1), nucleo));
         out.add(r(ModRegistries.MANTIS.get(2).get(), 1, i(ModRegistries.MANTIS.get(1).get(), 1), alta3, i(ModRegistries.LIGA, 3), fluido));
         out.add(r(ModRegistries.MANTIS.get(3).get(), 1, i(ModRegistries.MANTIS.get(2).get(), 1), i(Items.ECHO_SHARD, 3), alta3, matriz, nucleo,
                 i(ModRegistries.LIGA, 3)));

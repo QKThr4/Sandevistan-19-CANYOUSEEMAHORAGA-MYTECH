@@ -23,15 +23,6 @@ public final class ClientOverlay {
         int h = gg.guiHeight();
         SandevistanVariant v = d.variant();
         gg.fill(0, 0, w, h, v.tint);
-        if (v == SandevistanVariant.QIANT) {
-            // escudo de energia termica: bordas de ambar nos cantos da tela
-            int e = Math.max(6, w / 40);
-            int c = 0x38FF8A1E;
-            gg.fill(0, 0, w, e, c);
-            gg.fill(0, h - e, w, h, c);
-            gg.fill(0, e, e, h - e, c);
-            gg.fill(w - e, e, w, h - e, c);
-        }
     }
 
     private static String time(int seconds) {

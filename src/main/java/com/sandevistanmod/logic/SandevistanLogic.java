@@ -219,8 +219,8 @@ public final class SandevistanLogic {
     /** Acoes vindas da tela do Ripperdoc: 1 implantar, 2 remover, 3 comprar Estabilizador, 4 comprar Imunossupressor. */
     public static final int STABILIZER_PRICE = 10;
     public static final int IMMUNO_PRICE = 8;
-    public static final int PILL_PRICE = 8;
-    public static final int PILL_COUNT = 4;
+    public static final int PILL_PRICE = 4;
+    public static final int PILL_COUNT = 2;
 
     /** Acoes: 1/2 implantar/remover o Sandevistan, 3/4 loja, 10+encaixe implantar, 20+encaixe remover. */
     public static void doctorAction(ServerPlayer p, int action) {
@@ -1035,7 +1035,9 @@ public final class SandevistanLogic {
     /** Remedio em pilula: baixa 1 de Insanidade por segundo durante 30 s. Nao gasta se nao ha Insanidade ou se ja esta agindo. */
     /** Valores por tier (1 a 3). Estabilizador: Mente maxima recuperada; Pilula: Insanidade por segundo; Imunossupressor: psicose tirada e Mente atual. */
     public static final float[] REMEDY_MIND = {8f, 12f, 16f};
-    public static final float[] PILL_RATE = {1f, 1.5f, 2f};
+    public static final float[] PILL_RATE = {1f, 1f, 1f};
+    /** Duracao da pilula por tier (s): I 10, II 15, III 20. */
+    public static final float[] PILL_SECS = {10f, 15f, 20f};
     public static final float[] IMMUNO_TAKE = {40f, 40f, 40f};
     /** Fracao da ciberpsicose tirada que volta quando a dose acaba: tier I 2/3, tier II 1/3, tier III nada. */
     public static final float[] IMMUNO_BACK = {2f / 3f, 1f / 3f, 0f};
@@ -1051,14 +1053,14 @@ public final class SandevistanLogic {
             chat(p, Tx.t(ChatFormatting.RED, "pill.noins"));
             return false;
         }
-        d.insCalm = PILL_SECONDS;
-        d.insRate = PILL_RATE[Math.max(1, Math.min(3, tier)) - 1];
-        chat(p, Tx.t(ChatFormatting.AQUA, "pill.used", (int) PILL_SECONDS));
+        int ti = Math.max(1, Math.min(3, tier)) - 1;
+        d.insCalm = PILL_SECS[ti];
+        d.insRate = PILL_RATE[ti];
+        chat(p, Tx.t(ChatFormatting.AQUA, "pill.used", (int) PILL_SECS[ti]));
         send(p, d);
         return true;
     }
 
-    private static final float PILL_SECONDS = 30f;
     /** Segundos para perder 1 de Insanidade parado, por fase da propria Insanidade (igual a ciberpsicose). */
     private static final float INS_START_PERIOD = 7f;
     private static final float INS_END_PERIOD = 1f;

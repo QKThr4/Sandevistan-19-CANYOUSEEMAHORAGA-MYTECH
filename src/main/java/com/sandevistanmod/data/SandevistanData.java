@@ -405,8 +405,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
                 | (armR ? 1 << 10 : 0) | (armL ? 1 << 11 : 0) | (neural ? 1 << 12 : 0) | (armsVisible ? 1 << 13 : 0)
                 | ((variant & 7) << 14) | (legR ? 1 << 17 : 0) | (legL ? 1 << 18 : 0) | (legsVisible ? 1 << 19 : 0)
                 | (ext[EXT_JET] != 0 ? 1 << 20 : 0) | (ext[EXT_BOOT_R] != 0 ? 1 << 21 : 0) | (ext[EXT_BOOT_L] != 0 ? 1 << 22 : 0)
-                | (ext[EXT_SOLAR] != 0 ? 1 << 23 : 0) | (ext[EXT_REACTOR] != 0 ? 1 << 24 : 0) | (mantisOk(0) && mantisOn ? 1 << 25 : 0)
-                | (mantisOk(1) && mantisOn ? 1 << 26 : 0) | (ext[EXT_INJECTOR] != 0 ? 1 << 27 : 0) | (flyingNow ? 1 << 28 : 0);
+                | (ext[EXT_SOLAR] != 0 ? 1 << 23 : 0) | (ext[EXT_REACTOR] != 0 ? 1 << 24 : 0) | (mantisOk(0) && mantisOn && hasEnergy() ? 1 << 25 : 0)
+                | (mantisOk(1) && mantisOn && hasEnergy() ? 1 << 26 : 0) | (ext[EXT_INJECTOR] != 0 ? 1 << 27 : 0) | (flyingNow ? 1 << 28 : 0);
     }
 
     /** Muda quando algo que o cliente precisa ver mudou (usado para decidir se reenvia os dados). */

@@ -356,6 +356,11 @@ public final class ExtLogic {
     /** Lamina ligada gasta energia o tempo todo (4 FE/s por lamina inteira). */
     private static void mantisTick(SandevistanData d, float dt) {
         if (!d.mantisOn) return;
+        // sem energia as laminas recolhem sozinhas e param de funcionar
+        if (!d.hasEnergy()) {
+            d.mantisOn = false;
+            return;
+        }
         int n = (d.mantisOk(0) ? 1 : 0) + (d.mantisOk(1) ? 1 : 0);
         if (n > 0) drain(d, 4f * n, dt);
     }
@@ -456,6 +461,10 @@ public final class ExtLogic {
 
     public static void toggleMantis(ServerPlayer p, SandevistanData d) {
         if (d.extTier(SandevistanData.EXT_MANTIS_R) == 0 && d.extTier(SandevistanData.EXT_MANTIS_L) == 0) return;
+        if (!d.mantisOn && !d.hasEnergy()) {
+            p.displayClientMessage(Tx.t(ChatFormatting.RED, "ext.noenergy"), true);
+            return;
+        }
         d.mantisOn = !d.mantisOn;
         p.displayClientMessage(Tx.t(d.mantisOn ? ChatFormatting.GREEN : ChatFormatting.GRAY, d.mantisOn ? "mantis.on" : "mantis.off"), true);
         SandevistanLogic.send(p, d);

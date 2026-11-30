@@ -84,8 +84,12 @@ public enum SandevistanVariant {
         return 1.28 * scale();
     }
 
+    /** Gravidade extra: Apogee -70% e Falcon -50% do puxao para baixo; os demais ficam sem esse puxao. */
     public double gravityAdd() {
-        return 0.5 * scale();
+        double base = 0.5 * scale();
+        if (this == APOGEE) return base * 0.30;
+        if (this == FALCON) return base * 0.50;
+        return 0.0;
     }
 
     public double attackSpeedAdd() {

@@ -59,7 +59,7 @@ public class PillItem extends Item implements MedTier {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Tx.t(ChatFormatting.GREEN, "tooltip.pill.1", SandevistanLogic.PILL_RATE[tier - 1], (int) (SandevistanLogic.PILL_RATE[tier - 1] * 30)));
+        tooltip.add(Tx.t(ChatFormatting.GREEN, "tooltip.pill.1", (int) SandevistanLogic.PILL_SECS[tier - 1], (int) (SandevistanLogic.PILL_RATE[tier - 1] * SandevistanLogic.PILL_SECS[tier - 1])));
         tooltip.add(Tx.t(ChatFormatting.GRAY, "tooltip.pill.2"));
     }
 }
