@@ -215,7 +215,45 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public final float[] chipLoad = new float[2];
 
     public boolean active;
+    /** Mente ATUAL (regenera 1 a cada 5 s; a habilidade da roleta gasta 5, superaquecer gasta 1 a cada 3 s). */
     public float mind = MAX_MIND;
+    /** Tier do Sandevistan implantado (1 a 4): T1/T2 so por reflexo, T3 8 s e T4 12 s de barra. */
+    public int stier = 4;
+    /** Barra do Sandevistan (0 a 1) de T3/T4; superaquecido ate encher de novo depois de zerar (e sempre na recarga do reflexo). */
+    public float sand = 1f;
+    public boolean ovh;
+    /** Reflexo (T1/T2): ligado por reflexo, tempo restante (s) e recarga (s). */
+    public boolean reflex;
+    public float reflexT;
+    public float reflexCd;
+    public transient float heatT;
+    public transient float smokeT;
+    public static final float[] BAR_SECONDS = {0f, 0f, 8f, 12f};
+    public static final float[] REFLEX_COOLDOWN = {30f, 25f};
+    public static final float REFLEX_MIN = 3f;
+    public static final float REFLEX_MAX = 8f;
+    /** Seconds per 1 current Mind regenerated; seconds per 1 Mind lost overheating; Mind cost of a wheel ability. */
+    public static final float MIND_REGEN_PERIOD = 5f;
+    public static final float HEAT_PERIOD = 3f;
+    public static final float WHEEL_COST = 5f;
+    private static final float[] TIER_LOAD = {0.5f, 0.65f, 0.85f, 1f};
+
+    public static float sandLoad(int variant, int tier) {
+        return SandevistanVariant.of(variant).load * TIER_LOAD[Math.max(1, Math.min(4, tier)) - 1];
+    }
+
+    public boolean isReflex() {
+        return implanted && stier <= 2;
+    }
+
+    public float barSeconds() {
+        return BAR_SECONDS[Math.max(2, Math.min(3, stier - 1))];
+    }
+
+    /** Superaquecido: em recarga do reflexo ou com a barra do T3/T4 vazia esperando encher. */
+    public boolean heated() {
+        return implanted && (isReflex() ? reflexCd > 0f && !reflex : ovh);
+    }
     /** Ciberpsicose (0 a 300; 100 = limite da barra) e Mente Boa restante (segundos reais). */
     public float psy;
     /** Insanidade (0 a 100): sobe com a Carga Cibernetica alta e com o uso do Sandevistan; a partir de 20% ela sobe a ciberpsicose. */
@@ -283,11 +321,20 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     }
 
     public int tierOf(int slot) {
+        if (slot == SLOT_BACK) return Math.max(1, Math.min(4, stier));
         return slot >= 0 && slot < SLOT_COUNT && slotHasTiers(slot) ? clampTier(tier[slot]) : 1;
     }
 
     public void set(int slot, boolean value, int newTier) {
         set(slot, value);
+        if (slot == SLOT_BACK) {
+            stier = value ? Math.max(1, Math.min(4, newTier)) : 4;
+            sand = 1f;
+            ovh = false;
+            reflex = false;
+            reflexT = 0f;
+            reflexCd = 0f;
+        }
         tier[slot] = value && slotHasTiers(slot) ? clampTier(newTier) : 1;
     }
 
@@ -312,7 +359,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     /** Sintomas da Mente baixa: 0 nenhum, 1 abaixo de 60%, 2 abaixo de 30%, 3 abaixo de 10%. */
     public int lowTier() {
-        float m = permMind();
+        float m = Math.min(permMind(), mind);
         return m < 10f ? 3 : m < 30f ? 2 : m < 60f ? 1 : 0;
     }
 
@@ -348,7 +395,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     /** Carga Cibernetica (%): Sandevistan 10 a 30 (pelo modelo), cada braco 10, cada chip 5, osso e nervos 5, Link Neural 0. */
     public float capacity() {
-        float sum = implanted ? variant().load : 0f;
+        float sum = implanted ? sandLoad(variant, stier) : 0f;
         for (int i = 0; i < 2; i++) if (chip[i] != 0) sum += chipLoadOf(chip[i]);
         for (int s = 1; s < SLOT_COUNT; s++) if (has(s)) sum += loadOf(s, tierOf(s));
         for (int s = 0; s < EXT_COUNT; s++) if (ext[s] != 0) sum += extLoad(s, ext[s], eyeType);
@@ -391,7 +438,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     /** Segundos reais restantes de uso com a Mente atual. */
     public int secondsLeft() {
-        return Math.max(0, (int) Math.ceil(mind / (MAX_MIND / variant().seconds)));
+        return Math.max(0, (int) Math.ceil(sand * barSeconds()));
     }
 
     /**
@@ -419,6 +466,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (psychotic ? 1 : 0);
         h = h * 31L + (blind ? 1 : 0);
         h = h * 31L + (long) Math.floor(mindLost);
+        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0);
+        h = h * 31L + (long) Math.floor(sand * 100f);
         h = h * 31L + (implanted ? 1 : 0) + (armR ? 2 : 0) + (armL ? 4 : 0) + (neural ? 8 : 0) + (armsVisible ? 16 : 0)
                 + (bone ? 32 : 0) + (nerve ? 64 : 0) + (heart ? 128 : 0) + (legR ? 256 : 0) + (legL ? 512 : 0) + (legsVisible ? 2048 : 0) + variant * 4096L;
         for (int i = 0; i < 2; i++) {
@@ -602,7 +651,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     /** Preco em esmeraldas de um implante de corpo: igual a sua Carga (Link Neural custa 1). */
     public static int slotPrice(int slot, int variant, int tier) {
-        float l = slot == SLOT_BACK ? SandevistanVariant.of(variant).load : loadOf(slot, tier);
+        float l = slot == SLOT_BACK ? sandLoad(variant, tier) : loadOf(slot, tier);
         return Math.max(1, Math.round(l));
     }
 
@@ -661,6 +710,10 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putFloat("chipl1", chipLoad[1]);
         t.putBoolean("active", active);
         t.putFloat("mind", mind);
+        t.putInt("stier", stier);
+        t.putFloat("sand", sand);
+        t.putBoolean("ovh", ovh);
+        t.putFloat("rcd", reflexCd);
         t.putFloat("psy", psy);
         t.putFloat("ins", ins);
         t.putFloat("inscalm", insCalm);
@@ -729,6 +782,10 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         }
         active = t.getBoolean("active");
         mind = t.contains("mind") ? t.getFloat("mind") : MAX_MIND;
+        stier = t.contains("stier") ? Math.max(1, Math.min(4, t.getInt("stier"))) : 4;
+        sand = t.contains("sand") ? Math.max(0f, Math.min(1f, t.getFloat("sand"))) : 1f;
+        ovh = t.getBoolean("ovh");
+        reflexCd = Math.max(0f, t.getFloat("rcd"));
         psy = t.getFloat("psy");
         ins = Math.max(0f, Math.min(100f, t.getFloat("ins")));
         insCalm = Math.max(0f, t.getFloat("inscalm"));

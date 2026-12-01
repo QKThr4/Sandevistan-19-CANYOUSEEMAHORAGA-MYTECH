@@ -17,10 +17,16 @@ import net.minecraft.world.level.Level;
 /** Os implantes Sandevistan (Apogee, Falcon, Dynalar, Zetatech, QianT): so se instalam com o Ripperdoc. */
 public class SandevistanItem extends Item {
     private final int variant;
+    private final int tier;
 
-    public SandevistanItem(Properties properties, int variant) {
+    public SandevistanItem(Properties properties, int variant, int tier) {
         super(properties);
         this.variant = variant;
+        this.tier = tier;
+    }
+
+    public int tier() {
+        return tier;
     }
 
     public int variant() {
@@ -40,6 +46,10 @@ public class SandevistanItem extends Item {
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         SandevistanVariant v = SandevistanVariant.of(variant);
         tooltip.add(Tx.t(ChatFormatting.GREEN, "tooltip.1"));
+        tooltip.add(Tx.t(ChatFormatting.AQUA, tier <= 2 ? "tooltip.sand.reflex" : "tooltip.sand.bar",
+                (int) com.sandevistanmod.data.SandevistanData.BAR_SECONDS[tier - 1],
+                (int) (com.sandevistanmod.data.SandevistanData.BAR_SECONDS[Math.max(2, tier - 1)] * 3f)));
+        if (tier <= 2) tooltip.add(Tx.t(ChatFormatting.GRAY, "tooltip.sand.cd", (int) com.sandevistanmod.data.SandevistanData.REFLEX_COOLDOWN[tier - 1]));
         if (variant == 0) {
             tooltip.add(Tx.t(ChatFormatting.GRAY, "implant.tip.1"));
             tooltip.add(Tx.t(ChatFormatting.GRAY, "implant.tip.2"));
@@ -47,12 +57,11 @@ public class SandevistanItem extends Item {
             tooltip.add(Tx.t(ChatFormatting.RED, "implant.tip.4"));
         } else {
             tooltip.add(Tx.t(ChatFormatting.GRAY, "variant.tip.slow", v.slow));
-            tooltip.add(Tx.t(ChatFormatting.GRAY, "variant.tip.time", (int) v.seconds));
             tooltip.add(Tx.t(ChatFormatting.GRAY, "variant.tip.dodge", Math.round(v.dodge * 100f)));
             if (variant == 3) tooltip.add(Tx.t(ChatFormatting.YELLOW, "variant.tip.zetatech"));
             if (variant == 4) tooltip.add(Tx.t(ChatFormatting.GOLD, "variant.tip.qiant"));
             tooltip.add(Tx.t(ChatFormatting.RED, "implant.tip.4"));
         }
-        tooltip.add(Tx.t(ChatFormatting.GOLD, "tooltip.load", (int) v.load));
+        tooltip.add(Tx.t(ChatFormatting.GOLD, "tooltip.load", Math.round(com.sandevistanmod.data.SandevistanData.sandLoad(variant, tier))));
     }
 }

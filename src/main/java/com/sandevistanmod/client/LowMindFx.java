@@ -132,7 +132,11 @@ public final class LowMindFx {
             double yaw = Math.toRadians(p.getYRot());
             stepX = p.getX() + Math.sin(yaw) * 3.0;
             stepZ = p.getZ() - Math.cos(yaw) * 3.0;
-            if (R.nextBoolean()) {
+            int roll = R.nextInt(3);
+            if (roll == 2) {
+                // creeper prestes a explodir, bem atras de voce (nao existe)
+                mc.level.playLocalSound(stepX, p.getY(), stepZ, SoundEvents.CREEPER_PRIMED, SoundSource.HOSTILE, 0.5f, 1.0f, false);
+            } else if (roll == 0) {
                 stepsLeft = 3;
                 nextStep = now;
                 stepStone = R.nextBoolean();

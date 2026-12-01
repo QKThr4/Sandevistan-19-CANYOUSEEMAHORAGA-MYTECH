@@ -116,6 +116,14 @@ public final class ModEvents {
         }
     }
 
+    /** Sandevistan T1/T2: o reflexo anula o PRIMEIRO golpe e liga o implante por 3 a 8 s (depois o dano volta ao normal). */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void reflex(LivingIncomingDamageEvent e) {
+        if (e.getEntity() instanceof ServerPlayer sp && SandevistanLogic.tryReflex(sp, e.getSource())) {
+            e.setCanceled(true);
+        }
+    }
+
     /** Regulador de Dosagem: toda cura rende 30% a mais (soma com o Coracao de Ferro). */
     @SubscribeEvent
     public static void doseHeal(net.neoforged.neoforge.event.entity.living.LivingHealEvent e) {

@@ -348,5 +348,29 @@ public final class BenchRecipes {
                     i(ModRegistries.VARIANT_ESPINHA.get(v), 1), i(ModRegistries.VARIANT_ACELERADOR.get(v), 1), melh3,
                     i(ModRegistries.NUCLEO_COMP, 1), sol, fluido));
         }
+
+        // Sandevistan por tier: T1 (reflexo) -> T2 (reflexo) -> T3 (barra de 8 s) -> T4 (barra de 12 s), de cada modelo
+        net.minecraft.world.level.ItemLike[] acc = new net.minecraft.world.level.ItemLike[5];
+        net.minecraft.world.level.ItemLike[] spn = new net.minecraft.world.level.ItemLike[5];
+        net.minecraft.world.level.ItemLike[] neu = new net.minecraft.world.level.ItemLike[5];
+        acc[0] = ModRegistries.ACELERADOR.get();
+        spn[0] = ModRegistries.ESPINHA.get();
+        neu[0] = ModRegistries.NEURALINK.get();
+        for (int v = 0; v < ModRegistries.VARIANT_IDS.size(); v++) {
+            acc[v + 1] = ModRegistries.VARIANT_ACELERADOR.get(v).get();
+            spn[v + 1] = ModRegistries.VARIANT_ESPINHA.get(v).get();
+            neu[v + 1] = ModRegistries.VARIANT_NEURALINK.get(v).get();
+        }
+        Req chip2 = i(ModRegistries.CHIP, 2);
+        for (int v = 0; v < 5; v++) {
+            net.minecraft.world.item.Item t1 = ModRegistries.sandevistanItem(v, 1);
+            net.minecraft.world.item.Item t2 = ModRegistries.sandevistanItem(v, 2);
+            net.minecraft.world.item.Item t3 = ModRegistries.sandevistanItem(v, 3);
+            net.minecraft.world.item.Item t4 = ModRegistries.sandevistanItem(v, 4);
+            out.add(r(t1, 1, i(acc[v], 1), chip2, melh3, cap, servo, sol));
+            out.add(r(t2, 1, i(t1, 1), i(spn[v], 1), alta3, fluido, sol));
+            out.add(r(t3, 1, i(t2, 1), i(neu[v], 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), sol));
+            out.add(r(t4, 1, i(t3, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), liga, fluido, cap));
+        }
     }
 }

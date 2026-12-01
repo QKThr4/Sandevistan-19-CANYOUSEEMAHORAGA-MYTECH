@@ -360,8 +360,9 @@ public class SandevistanScreen extends Screen {
         }
         if (d.implanted) {
             var v = d.variant();
-            effect(gg, x, y, SandevistanLogic.implantItem(SandevistanData.SLOT_BACK, d.variant).getDescription(),
-                    Tx.t("eff.sandevistan", v.slow, (int) v.seconds, Math.round(v.dodge * 100f)));
+            effect(gg, x, y, SandevistanLogic.implantItem(SandevistanData.SLOT_BACK, d.variant, d.stier).getDescription(),
+                    d.isReflex() ? Tx.t("eff.sandevistan.reflex", v.slow, Math.round(v.dodge * 100f))
+                            : Tx.t("eff.sandevistan", v.slow, (int) d.barSeconds(), Math.round(v.dodge * 100f)));
             y += 11;
             if (d.variant == 3) {
                 effect(gg, x + 8, y, Component.empty(), Tx.t("variant.tip.zetatech"));

@@ -87,7 +87,7 @@ public class DoctorScreen extends Screen {
     private int packedTiers() {
         int packed = 0;
         for (int s = 0; s < SandevistanData.SLOT_COUNT; s++) {
-            if (SandevistanData.slotHasTiers(s)) packed |= (placedTier[s] - 1) << (2 * s);
+            if (SandevistanData.slotHasTiers(s) || s == SandevistanData.SLOT_BACK) packed |= (placedTier[s] - 1) << (2 * s);
         }
         return packed;
     }
@@ -131,7 +131,7 @@ public class DoctorScreen extends Screen {
         int mask = pendingMask();
         for (int s = 0; s < SandevistanData.SLOT_COUNT; s++) {
             if ((mask & (1 << s)) == 0) continue;
-            sum += s == SandevistanData.SLOT_BACK ? SandevistanVariant.of(placedVar).load : SandevistanData.loadOf(s, placedTier[s]);
+            sum += s == SandevistanData.SLOT_BACK ? SandevistanData.sandLoad(placedVar, placedTier[s]) : SandevistanData.loadOf(s, placedTier[s]);
         }
         for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
             int s = SandevistanData.SLOT_COUNT + e;
@@ -383,7 +383,8 @@ public class DoctorScreen extends Screen {
                 placedTier[s] = x.tier();
                 if (extIdx(s) == SandevistanData.EXT_EYE) placedEye = x.eyeType();
             } else {
-                placedTier[s] = !isExt(s) && SandevistanData.slotHasTiers(s) ? SandevistanLogic.tierOfStack(carried) : 1;
+                placedTier[s] = s == SandevistanData.SLOT_BACK && carried.getItem() instanceof com.sandevistanmod.logic.SandevistanItem si ? si.tier()
+                        : !isExt(s) && SandevistanData.slotHasTiers(s) ? SandevistanLogic.tierOfStack(carried) : 1;
             }
             placed[s] = true;
             sel = s;

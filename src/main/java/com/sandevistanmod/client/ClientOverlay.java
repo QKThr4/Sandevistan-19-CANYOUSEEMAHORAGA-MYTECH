@@ -70,7 +70,8 @@ public final class ClientOverlay {
         if (!d.hasAny() && d.psy <= 0f && d.ins <= 0f && d.batType == 0) return;
         int sw = gg.guiWidth();
         int sh = gg.guiHeight();
-        int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batType != 0 ? 6 : 0));
+        int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batType != 0 ? 6 : 0)
+                + (d.implanted && !d.isReflex() ? 8 : 0));
         int[] mp = ClientLayout.mindPos(sw, sh, mh);
         block(gg, mp, () -> drawMind(gg, mc.font, d));
         int[] last = mp;
@@ -100,14 +101,23 @@ public final class ClientOverlay {
     private static void drawMind(GuiGraphics gg, Font f, SandevistanData d) {
         int y = 0;
         if (d.implanted) {
+            int col = 0xFF000000 | d.variant().ghost;
+            Component state;
+            if (d.isReflex()) state = Tx.t(d.reflex ? "hud.sand.reflex" : d.heated() ? "hud.sand.cool" : "hud.sand.ready");
+            else if (d.ovh) state = Tx.t("hud.sand.overheated");
+            else state = d.active ? Tx.t("hud.on", time(d.secondsLeft())) : Tx.t("hud.off");
             MutableComponent title = Component.literal("[")
                     .append(ModKeys.TOGGLE.getTranslatedKeyMessage())
                     .append(Component.literal("] "))
-                    .append(Tx.t("hud.title"))
+                    .append(Tx.t("hud.vname." + d.variant))
                     .append(Component.literal(": "))
-                    .append(d.active ? Tx.t("hud.on", time(d.secondsLeft())) : Tx.t("hud.off"));
-            gg.drawString(f, title, 0, 0, d.active ? 0x39FF14 : 0xAAAAAA);
+                    .append(state);
+            gg.drawString(f, title, 0, 0, d.heated() ? 0xFF5533 : (d.active ? col : 0xAAAAAA));
             y = 12;
+            if (!d.isReflex()) {
+                bar(gg, 0, y, 110, 5, d.sand, d.ovh ? 0xFFFF4422 : col);
+                y += 8;
+            }
         }
         if (d.batType != 0) {
             bar(gg, 0, y, 110, 4, d.batEnergy / (float) d.batCap(), 0xFF33CCFF);

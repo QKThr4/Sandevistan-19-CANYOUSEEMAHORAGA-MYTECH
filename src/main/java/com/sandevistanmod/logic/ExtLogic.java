@@ -578,7 +578,7 @@ public final class ExtLogic {
                 int bt = Math.max(1, bootTier(d));
                 // com o Sandevistan ligado o voo e mais rapido e gasta metade da energia
                 float base = jet ? SandevistanData.JET_SPEED[jt - 1] : SandevistanData.BOOT_FLY_SPEED[bt - 1];
-                float speed = d.active ? base * 1.8f : base;
+                float speed = d.active ? base * Math.max(1.8f, 1f + (d.variant().speedMult() - 1f) * 0.6f) : base;
                 if (Math.abs(ab.getFlyingSpeed() - speed) > 0.0001f) {
                     ab.setFlyingSpeed(speed);
                     p.onUpdateAbilities();
@@ -624,8 +624,21 @@ public final class ExtLogic {
         return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.sandevistanmod.SandevistanMod.MODID, path);
     }
 
-    /** Custo (Mente atual) de usar uma habilidade da roleta; sera ligado ao novo sistema de Mente atual. */
+    /** Cada habilidade da roleta gasta 5 de Mente ATUAL: confere se tem... */
+    static boolean mindOk(ServerPlayer p, SandevistanData d) {
+        if (p.isCreative() || d.mind >= SandevistanData.WHEEL_COST) return true;
+        p.displayClientMessage(Tx.t(ChatFormatting.RED, "mind.low"), true);
+        return false;
+    }
+
+    /** ...e gasta. */
+    static void spendMind(ServerPlayer p, SandevistanData d) {
+        if (!p.isCreative()) d.mind = Math.max(0f, d.mind - SandevistanData.WHEEL_COST);
+    }
+
     static boolean payMind(ServerPlayer p, SandevistanData d) {
+        if (!mindOk(p, d)) return false;
+        spendMind(p, d);
         return true;
     }
 

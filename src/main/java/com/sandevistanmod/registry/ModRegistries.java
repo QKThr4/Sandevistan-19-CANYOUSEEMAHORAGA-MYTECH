@@ -90,7 +90,31 @@ public final class ModRegistries {
     public static final Supplier<SoundEvent> PSY_MUSIC_2 = sound("psy_music_2");
 
     private static DeferredItem<SandevistanItem> sandevistan(String name, int variant) {
-        return ITEMS.register(name, () -> new SandevistanItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC), variant));
+        return sandevistan(name, variant, 4);
+    }
+
+    private static DeferredItem<SandevistanItem> sandevistan(String name, int variant, int tier) {
+        return ITEMS.register(name, () -> new SandevistanItem(new Item.Properties().stacksTo(1)
+                .rarity(tier >= 4 ? Rarity.EPIC : tier == 3 ? Rarity.RARE : Rarity.UNCOMMON), variant, tier));
+    }
+
+    private static final String[] SAND_IDS = {"sandevistan", "sandevistan_falcon", "sandevistan_dynalar", "sandevistan_zetatech", "sandevistan_qiant"};
+
+    /** Sandevistan T1, T2 e T3 de cada modelo (indice 0 a 2 = tier 1 a 3); o T4 e o item que ja existia. */
+    public static final List<List<DeferredItem<SandevistanItem>>> SANDEVISTAN_TIERS = List.of(
+            sandTier(1), sandTier(2), sandTier(3));
+
+    private static List<DeferredItem<SandevistanItem>> sandTier(int tier) {
+        List<DeferredItem<SandevistanItem>> out = new java.util.ArrayList<>();
+        for (int v = 0; v < SAND_IDS.length; v++) out.add(sandevistan(SAND_IDS[v] + "_t" + tier, v, tier));
+        return out;
+    }
+
+    /** Item do Sandevistan do modelo (0 a 4) e do tier (1 a 4). */
+    public static Item sandevistanItem(int variant, int tier) {
+        int v = Math.max(0, Math.min(4, variant));
+        int t = Math.max(1, Math.min(4, tier));
+        return t == 4 ? SANDEVISTANS.get(v).get() : SANDEVISTAN_TIERS.get(t - 1).get(v).get();
     }
 
     /** Modelos de Sandevistan na ordem: Apogee, Falcon, Dynalar, Zetatech, QianT. */
@@ -594,6 +618,7 @@ public final class ModRegistries {
                         for (DeferredItem<Item> it : VARIANT_NEURALINK) out.accept(it.get());
                         for (DeferredItem<Item> it : VARIANT_ESPINHA) out.accept(it.get());
                         for (DeferredItem<Item> it : VARIANT_ACELERADOR) out.accept(it.get());
+                        for (List<DeferredItem<SandevistanItem>> lst : SANDEVISTAN_TIERS) for (DeferredItem<SandevistanItem> it : lst) out.accept(it.get());
                         for (DeferredItem<SandevistanItem> it : SANDEVISTANS) out.accept(it.get());
                         out.accept(ESTRUTURA_OSSEA.get());
                         out.accept(SISTEMA_NERVOSO.get());
