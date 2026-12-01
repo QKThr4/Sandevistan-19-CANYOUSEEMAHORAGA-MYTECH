@@ -466,6 +466,8 @@ public final class SandevistanLogic {
             case 22 -> ExtLogic.toggleInjector(p, d);
             case 23 -> ExtLogic.toggleMantis(p, d);
             case 24 -> ExtLogic.fireCannon(p, d, false);
+            case 25 -> ExtLogic.adrenaline(p, d);
+            case 26 -> ExtLogic.bloodPump(p, d);
             default -> {
                 // 30 a 65: instala a bateria que esta nesse espaco do inventario
                 if (action >= 30 && action < 30 + 36) {

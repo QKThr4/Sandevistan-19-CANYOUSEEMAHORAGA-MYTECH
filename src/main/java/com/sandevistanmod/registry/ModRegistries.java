@@ -344,6 +344,12 @@ public final class ModRegistries {
             new Object[][] {{70, 40}, {60, 35}, {50, 30}});
     public static final List<DeferredItem<ExtItem>> SCANNER = extTiers("scanner_minerios", SandevistanData.EXT_XRAY, 0, "tooltip.ext.xray",
             new Object[][] {{8, 35}, {12, 30}, {16, 25}});
+    public static final List<DeferredItem<ExtItem>> RESPIRACAO = extTiers("respiracao_aquatica", SandevistanData.EXT_BREATH, 0, "tooltip.ext.breath",
+            new Object[][] {{com.sandevistanmod.data.Tx.t("breath.x2")}, {com.sandevistanmod.data.Tx.t("breath.x5")}, {com.sandevistanmod.data.Tx.t("breath.inf")}});
+    public static final List<DeferredItem<ExtItem>> ADRENALINA = extTiers("adrenalina", SandevistanData.EXT_ADREN, 0, "tooltip.ext.adren", null);
+    public static final List<DeferredItem<ExtItem>> BOMBA_SANGUE = extTiers("bomba_de_sangue", SandevistanData.EXT_BLOOD, 0, "tooltip.ext.blood", null);
+    public static final List<DeferredItem<ExtItem>> MICRORROTORES = extTiers("microrrotores", SandevistanData.EXT_MICRO, 0, "tooltip.ext.micro", null);
+    public static final List<DeferredItem<ExtItem>> REGULADOR = extTiers("regulador_dosagem", SandevistanData.EXT_DOSE, 0, "tooltip.ext.dose", null);
     /** Pares de olhos: indice 0 Zoom, 1 Tatico, 2 Laser, 3 Visao Noturna/Termica. */
     public static final List<List<DeferredItem<ExtItem>>> OLHOS = List.of(
             extTiers("olho_zoom", SandevistanData.EXT_EYE, 1, "tooltip.ext.eye1", new Object[][] {{4}, {6}, {8}}),
@@ -373,6 +379,16 @@ public final class ModRegistries {
                 return CANHOES.get(Math.min(i, CANHOES.size() - 1)).get();
             case SandevistanData.EXT_INJECTOR:
                 return INJETORES.get(Math.min(i, INJETORES.size() - 1)).get();
+            case SandevistanData.EXT_BREATH:
+                return RESPIRACAO.get(Math.min(i, RESPIRACAO.size() - 1)).get();
+            case SandevistanData.EXT_ADREN:
+                return ADRENALINA.get(0).get();
+            case SandevistanData.EXT_BLOOD:
+                return BOMBA_SANGUE.get(0).get();
+            case SandevistanData.EXT_MICRO:
+                return MICRORROTORES.get(0).get();
+            case SandevistanData.EXT_DOSE:
+                return REGULADOR.get(0).get();
             default:
                 return OLHOS.get(Math.max(1, Math.min(4, eyeType)) - 1).get(Math.min(i, 2)).get();
         }
@@ -562,6 +578,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : MANTIS) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : INJETORES) out.accept(it.get());
+                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_FUSAO.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());

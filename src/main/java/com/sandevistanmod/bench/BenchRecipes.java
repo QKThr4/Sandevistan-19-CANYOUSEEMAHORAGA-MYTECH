@@ -218,6 +218,15 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.INJETORES.get(0).get(), 1, i(ModRegistries.SERINGA, 2), servo, placa, resina, cap, melh2));
         out.add(r(ModRegistries.INJETORES.get(1).get(), 1, i(ModRegistries.INJETORES.get(0).get(), 1), melh3, cristal, chip));
         out.add(r(ModRegistries.INJETORES.get(2).get(), 1, i(ModRegistries.INJETORES.get(1).get(), 1), alta3, nucleo, chip));
+        // Respiracao Aquatica (pulmoes)
+        out.add(r(ModRegistries.RESPIRACAO.get(0).get(), 1, i(Items.PRISMARINE_SHARD, 4), i(Items.GLASS_BOTTLE, 2), servo, placa, melh2, cap));
+        out.add(r(ModRegistries.RESPIRACAO.get(1).get(), 1, i(ModRegistries.RESPIRACAO.get(0).get(), 1), i(Items.HEART_OF_THE_SEA, 1), melh3, fluido, chip));
+        out.add(r(ModRegistries.RESPIRACAO.get(2).get(), 1, i(ModRegistries.RESPIRACAO.get(1).get(), 1), i(Items.CONDUIT, 1), alta3, nucleo, chip));
+        // Sistema circulatorio
+        out.add(r(ModRegistries.ADRENALINA.get(0).get(), 1, i(ModRegistries.SERINGA, 2), i(Items.GLOWSTONE_DUST, 4), i(Items.REDSTONE, 4), servo, melh2, cap));
+        out.add(r(ModRegistries.BOMBA_SANGUE.get(0).get(), 1, i(ModRegistries.CORACAO_FERRO, 1), i(Items.GHAST_TEAR, 1), servo, melh3, fluido));
+        out.add(r(ModRegistries.MICRORROTORES.get(0).get(), 1, i(ModRegistries.ENGRENAGENS, 2), servo, i(ModRegistries.FIOS, 2), melh2, cap));
+        out.add(r(ModRegistries.REGULADOR.get(0).get(), 1, i(ModRegistries.SERINGA, 1), i(Items.GOLDEN_APPLE, 1), nucleo, melh3, chip));
         // Canhao de Braco (um por braco; faca duas para os dois)
         out.add(r(ModRegistries.CANHOES.get(0).get(), 1, i(Items.DISPENSER, 1), i(ModRegistries.LINGOTE_ACO, 6), i(Items.TNT, 2), servo, cap, melh3, chip));
         out.add(r(ModRegistries.CANHOES.get(1).get(), 1, i(ModRegistries.CANHOES.get(0).get(), 1), alta3, i(ModRegistries.LIGA, 3), servo, i(Items.TNT, 2)));

@@ -459,7 +459,13 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int EXT_INJECTOR = 10;
     public static final int EXT_CANNON_R = 11;
     public static final int EXT_CANNON_L = 12;
-    public static final int EXT_COUNT = 13;
+    /** Respiracao Aquatica (pulmoes), Adrenalina, Bomba de Sangue, Microrotores e Regulador de Dosagem (sistema circulatorio). */
+    public static final int EXT_BREATH = 13;
+    public static final int EXT_ADREN = 14;
+    public static final int EXT_BLOOD = 15;
+    public static final int EXT_MICRO = 16;
+    public static final int EXT_DOSE = 17;
+    public static final int EXT_COUNT = 18;
     /** 0 = vazio; senao o tier (1 a 4) do implante naquele encaixe. */
     public final int[] ext = new int[EXT_COUNT];
     /** Tipo do par de olhos: 1 Zoom, 2 Tatico, 3 Laser, 4 Visao Noturna/Termica (0 sem olhos). */
@@ -494,6 +500,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     }
 
     public static int maxExtTier(int slot) {
+        if (slot == EXT_ADREN || slot == EXT_BLOOD || slot == EXT_MICRO || slot == EXT_DOSE) return 1;
         return slot == EXT_JET || slot == EXT_REACTOR || slot == EXT_MANTIS_R || slot == EXT_MANTIS_L ? 4 : 3;
     }
 
@@ -514,7 +521,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int[] VISION_RANGE = {16, 24, 32};
     private static final float[][] EXT_LOAD = {{3f, 4f, 5f, 5f}, {3f, 4f, 5f, 5f}, {7f, 8f, 10f, 13f}, {2f, 3f, 4f, 4f}, {4f, 5f, 6f, 6f},
             {0f, 0f, 0f, 0f}, {2f, 3f, 4f, 4f}, {7f, 8f, 10f, 13f}, {6f, 7f, 8f, 9f}, {6f, 7f, 8f, 9f}, {2f, 3f, 4f, 4f},
-            {8f, 9f, 9f, 9f}, {8f, 9f, 9f, 9f}};
+            {8f, 9f, 9f, 9f}, {8f, 9f, 9f, 9f},
+            {4f, 6f, 8f, 8f}, {3f, 3f, 3f, 3f}, {3f, 3f, 3f, 3f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f}};
     private static final float[][] EYE_LOAD = {{2f, 2f, 3f, 3f}, {4f, 4f, 4f, 4f}, {4f, 5f, 6f, 6f}, {3f, 4f, 4f, 4f}};
     private static final int[][] EXT_COST = {{10, 14, 18, 18}, {10, 14, 18, 18}, {16, 22, 28, 64}, {8, 12, 16, 16}, {10, 14, 18, 18},
             {0, 0, 0, 0}, {10, 14, 18, 18}, {30, 40, 50, 120}, {14, 18, 22, 48}, {14, 18, 22, 48}, {10, 14, 18, 18}};
@@ -561,6 +569,23 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final float[] CANNON_SPEED = {1.4f, 2.0f, 2.6f};
     public static final float CANNON_FE = 400f;
     public transient float cannonCd;
+    /** Adrenalina: tempo restante (s) e recarga; Bomba de Sangue: tempo, recarga e acumulador de cura; Respiracao: ar anterior. */
+    public static final float ADREN_TIME = 20f;
+    public static final float ADREN_COOLDOWN = 20f;
+    public static final float BLOOD_TIME = 5f;
+    public static final float BLOOD_COOLDOWN = 20f;
+    public static final float ATTACK_SPEED_MICRO = 0.15f;
+    public static final float DOSE_BONUS = 0.30f;
+    public static final int[] BREATH_MULT = {2, 5};
+    public transient float adrT;
+    public transient float adrCd;
+    public transient float bloodT;
+    public transient float bloodCd;
+    public transient float bloodAcc;
+    public transient int lastAir = -999;
+    public transient int airAcc;
+    /** Bota unica: planando (pulou duas vezes no ar). */
+    public transient boolean glideOne;
     public transient float solarFrac;
 
     /** Carga Cibernetica de um implante extra (o par de olhos depende do tipo). */

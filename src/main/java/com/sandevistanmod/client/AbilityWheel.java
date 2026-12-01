@@ -77,6 +77,14 @@ public final class AbilityWheel {
             Component name = st.getHoverName().copy().append(" ").append(Tx.t(d.injOn ? "wheel.on" : "wheel.off"));
             out.add(new Ability(st, name, () -> PacketDistributor.sendToServer(new ActionPayload(22))));
         }
+        if (d.extTier(SandevistanData.EXT_ADREN) != 0) {
+            ItemStack st = new ItemStack(ModRegistries.extItem(SandevistanData.EXT_ADREN, 1, 0));
+            out.add(new Ability(st, st.getHoverName(), () -> PacketDistributor.sendToServer(new ActionPayload(25))));
+        }
+        if (d.extTier(SandevistanData.EXT_BLOOD) != 0) {
+            ItemStack st = new ItemStack(ModRegistries.extItem(SandevistanData.EXT_BLOOD, 1, 0));
+            out.add(new Ability(st, st.getHoverName(), () -> PacketDistributor.sendToServer(new ActionPayload(26))));
+        }
         return out;
     }
 

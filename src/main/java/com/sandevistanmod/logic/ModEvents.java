@@ -116,6 +116,14 @@ public final class ModEvents {
         }
     }
 
+    /** Regulador de Dosagem: toda cura rende 30% a mais (soma com o Coracao de Ferro). */
+    @SubscribeEvent
+    public static void doseHeal(net.neoforged.neoforge.event.entity.living.LivingHealEvent e) {
+        if (e.getEntity() instanceof ServerPlayer sp && SandevistanData.get(sp).ext[SandevistanData.EXT_DOSE] != 0) {
+            e.setAmount(e.getAmount() * (1f + SandevistanData.DOSE_BONUS));
+        }
+    }
+
     /** Zetatech dobra (e no ar aumenta) o dano causado; QianT reduz o dano recebido pela metade alem da Resistencia. */
     @SubscribeEvent
     public static void variantDamage(LivingIncomingDamageEvent e) {
