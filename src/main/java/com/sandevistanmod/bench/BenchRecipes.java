@@ -363,14 +363,14 @@ public final class BenchRecipes {
         }
         Req chip2 = i(ModRegistries.CHIP, 2);
         for (int v = 0; v < 5; v++) {
-            net.minecraft.world.item.Item t1 = ModRegistries.sandevistanItem(v, 1);
-            net.minecraft.world.item.Item t2 = ModRegistries.sandevistanItem(v, 2);
-            net.minecraft.world.item.Item t3 = ModRegistries.sandevistanItem(v, 3);
-            net.minecraft.world.item.Item t4 = ModRegistries.sandevistanItem(v, 4);
-            out.add(r(t1, 1, i(acc[v], 1), chip2, melh3, cap, servo, sol));
-            out.add(r(t2, 1, i(t1, 1), i(spn[v], 1), alta3, fluido, sol));
-            out.add(r(t3, 1, i(t2, 1), i(neu[v], 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), sol));
-            out.add(r(t4, 1, i(t3, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), liga, fluido, cap));
+            net.minecraft.world.item.Item sd1 = ModRegistries.sandevistanItem(v, 1);
+            net.minecraft.world.item.Item sd2 = ModRegistries.sandevistanItem(v, 2);
+            net.minecraft.world.item.Item sd3 = ModRegistries.sandevistanItem(v, 3);
+            net.minecraft.world.item.Item sd4 = ModRegistries.sandevistanItem(v, 4);
+            out.add(r(sd1, 1, i(acc[v], 1), chip2, melh3, cap, servo, sol));
+            out.add(r(sd2, 1, i(sd1, 1), i(spn[v], 1), alta3, fluido, sol));
+            out.add(r(sd3, 1, i(sd2, 1), i(neu[v], 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), sol));
+            out.add(r(sd4, 1, i(sd3, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), liga, fluido, cap));
         }
     }
 }
