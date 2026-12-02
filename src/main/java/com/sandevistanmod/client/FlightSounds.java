@@ -143,8 +143,8 @@ public final class FlightSounds {
         RandomSource r = pl.getRandom();
         if (r.nextInt(3) != 0) return;
         double yaw = Math.toRadians(pl.yBodyRot);
-        double x = pl.getX() + Math.sin(yaw) * 0.1;
-        double z = pl.getZ() - Math.cos(yaw) * 0.1;
+        double x = pl.getX() + Math.sin(yaw) * 0.2;
+        double z = pl.getZ() - Math.cos(yaw) * 0.2;
         double y = pl.getY() + 0.7 + r.nextDouble() * 0.7;
         net.minecraft.core.particles.DustParticleOptions o = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 1f, 1f), 0.675f);
         net.minecraft.client.particle.Particle p = mc.particleEngine.createParticle(o, x, y, z, 0, 0, 0);
