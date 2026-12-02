@@ -81,8 +81,10 @@ public enum SandevistanVariant {
     }
 
     public double jumpAdd() {
+        // Dynalar pula exatamente o mesmo que o Zetatech
+        if (this == DYNALAR) return ZETATECH.jumpAdd();
         // Apogee: pulo bem menor (metade da altura)
-        return 1.28 * scale() * (this == APOGEE ? 0.6 : this == DYNALAR ? 0.85 : 1.0);
+        return 1.28 * scale() * (this == APOGEE ? 0.6 : 1.0);
     }
 
     /** Quanto da aceleracao extra de queda (cliente) o modelo mantem: so o Apogee (30%) e o Falcon (50%). */
