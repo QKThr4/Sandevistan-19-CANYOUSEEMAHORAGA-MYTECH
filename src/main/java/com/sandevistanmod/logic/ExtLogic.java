@@ -162,7 +162,7 @@ public final class ExtLogic {
 
     private static boolean pay(SandevistanData d, float cost) {
         float c = cost * mult(d);
-        if (d.batEnergy < c) return false;
+        if (d.energyNow() < c) return false;
         SandevistanLogic.drainEnergy(d, c);
         return true;
     }
@@ -221,7 +221,7 @@ public final class ExtLogic {
         int shots = Math.min(n, tnt);
         if (!creative) {
             if (!d.hasEnergy()) shots = 0;
-            else shots = Math.min(shots, (int) (d.batEnergy / SandevistanData.CANNON_FE));
+            else shots = Math.min(shots, (int) (d.energyNow() / SandevistanData.CANNON_FE));
         }
         if (shots <= 0) {
             if (!auto) p.displayClientMessage(Tx.t(ChatFormatting.RED, "ext.noenergy"), true);
@@ -294,7 +294,7 @@ public final class ExtLogic {
             if (!d.eyeOn && eye == 4 && !d.active) p.removeEffect(MobEffects.NIGHT_VISION);
             SandevistanLogic.send(p, d);
         } else if (eye == 3 && d.laserCd <= 0f && d.laserCharge <= 0f) {
-            if (d.batEnergy < 400f * mult(d)) {
+            if (d.energyNow() < 400f * mult(d)) {
                 p.displayClientMessage(Tx.t(ChatFormatting.RED, "ext.noenergy"), true);
                 return;
             }
@@ -380,7 +380,8 @@ public final class ExtLogic {
 
     /** Solar (so de dia, ao ar livre) e Reator Arc (sempre) recarregam a bateria; aviso unico quando a energia acaba. */
     private static void energyTick(ServerPlayer p, SandevistanData d, float dt) {
-        if (d.batEnergy > d.batCap()) d.batEnergy = d.batCap();
+        if (d.batEnergy > d.batOnlyCap()) d.batEnergy = d.batOnlyCap();
+        if (d.reactorEnergy > d.reactorCap()) d.reactorEnergy = d.reactorCap();
         if (d.batCap() > 0) {
             float gain = 0f;
             int st = d.extTier(SandevistanData.EXT_SOLAR);

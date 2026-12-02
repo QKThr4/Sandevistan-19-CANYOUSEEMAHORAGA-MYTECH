@@ -513,7 +513,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (eyeOn ? 1 : 0);
         h = h * 31L + (long) Math.ceil(xrayOn);
         h = h * 31L + batType;
-        h = h * 31L + (batCap() == 0 ? 0 : batEnergy * 200L / batCap());
+        h = h * 31L + (batCap() == 0 ? 0 : energyNow() * 200L / batCap());
         h = h * 31L + doses.size();
         for (float[] ds : doses) h = h * 31L + (long) Math.ceil(ds[0]);
         return h;
@@ -711,12 +711,26 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         return t == 0 ? 0 : REACTOR_CAP[Math.min(3, t - 1)];
     }
 
+    /** Energia propria do Reator Arc: reserva extra usada quando a bateria normal acaba (ou nao existe); nao some ao trocar de bateria. */
+    public int reactorEnergy;
+
+    /** Capacidade so da bateria implantada. */
+    public int batOnlyCap() {
+        return batType != 0 ? BAT_CAP[Math.max(0, Math.min(BAT_TYPES, batType))] : 0;
+    }
+
+    /** Capacidade total: bateria + reserva do Reator. */
     public int batCap() {
-        return batType != 0 ? BAT_CAP[Math.max(0, Math.min(BAT_TYPES, batType))] : reactorCap();
+        return batOnlyCap() + reactorCap();
+    }
+
+    /** Energia total disponivel: bateria + reserva do Reator. */
+    public int energyNow() {
+        return batEnergy + reactorEnergy;
     }
 
     public boolean hasEnergy() {
-        return batCap() > 0 && batEnergy > 0;
+        return batCap() > 0 && energyNow() > 0;
     }
 
     @Override
@@ -756,6 +770,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putFloat("lost", mindLost);
         t.putInt("bat", batType);
         t.putInt("bate", batEnergy);
+        t.putInt("reac", reactorEnergy);
         t.putIntArray("ext", ext.clone());
         t.putInt("eyet", eyeType);
         t.putBoolean("injon", injOn);
@@ -832,7 +847,14 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         batEnergy = Math.max(0, t.getInt("bate"));
         int[] ex = t.getIntArray("ext");
         for (int i = 0; i < EXT_COUNT; i++) ext[i] = i < ex.length ? Math.max(0, Math.min(maxExtTier(i), ex[i])) : 0;
-        batEnergy = Math.min(batEnergy, batCap());
+        reactorEnergy = t.contains("reac") ? Math.max(0, t.getInt("reac")) : 0;
+        if (!t.contains("reac") && batType == 0) {
+            // dados antigos: a energia do reator ficava no campo da bateria
+            reactorEnergy = batEnergy;
+            batEnergy = 0;
+        }
+        batEnergy = Math.min(batEnergy, batOnlyCap());
+        reactorEnergy = Math.min(reactorEnergy, reactorCap());
         eyeType = ext[EXT_EYE] == 0 ? 0 : Math.max(1, Math.min(4, t.getInt("eyet")));
         eyeOn = t.getBoolean("eyeon") && eyeType >= 2;
         injOn = !t.contains("injon") || t.getBoolean("injon");

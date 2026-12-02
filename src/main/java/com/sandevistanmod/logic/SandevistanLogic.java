@@ -638,7 +638,10 @@ public final class SandevistanLogic {
         d.solarFrac += fe;
         int whole = (int) d.solarFrac;
         d.solarFrac -= whole;
-        d.batEnergy = Math.min(d.batCap(), d.batEnergy + whole);
+        // enche a bateria primeiro; o que sobra vai para a reserva do Reator
+        int toBat = Math.min(whole, Math.max(0, d.batOnlyCap() - d.batEnergy));
+        d.batEnergy += toBat;
+        d.reactorEnergy = Math.min(d.reactorCap(), d.reactorEnergy + (whole - toBat));
     }
 
     /** Gasta energia da bateria (fe pode ser fracionado). Devolve false se nao ha energia. */
@@ -647,7 +650,10 @@ public final class SandevistanLogic {
         d.batFrac += fe;
         int whole = (int) d.batFrac;
         d.batFrac -= whole;
-        d.batEnergy = Math.max(0, d.batEnergy - whole);
+        // gasta a bateria primeiro; quando ela acaba usa a reserva do Reator
+        int fromBat = Math.min(whole, d.batEnergy);
+        d.batEnergy -= fromBat;
+        d.reactorEnergy = Math.max(0, d.reactorEnergy - (whole - fromBat));
         return true;
     }
 

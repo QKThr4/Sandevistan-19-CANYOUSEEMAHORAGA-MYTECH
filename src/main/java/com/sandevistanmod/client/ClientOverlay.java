@@ -131,7 +131,7 @@ public final class ClientOverlay {
             }
         }
         if (d.batCap() > 0) {
-            bar(gg, 0, y, 110, 4, d.batEnergy / (float) d.batCap(), 0xFF33CCFF);
+            bar(gg, 0, y, 110, 4, d.energyNow() / (float) d.batCap(), 0xFF33CCFF);
             if (d.useShown > 0) {
                 String u = "-" + d.useShown + " FE/s  (" + String.format(java.util.Locale.ROOT, "%.1f", d.useShown / 20f) + "/t)";
                 gg.pose().pushPose();
