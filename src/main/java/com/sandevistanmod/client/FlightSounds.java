@@ -123,7 +123,13 @@ public final class FlightSounds {
             if ((k < 0 ? bootR : bootL)) {
                 double x = pl.getX() + rx * 0.12 * k;
                 double z = pl.getZ() + rz * 0.12 * k;
-                mc.level.addParticle(ParticleTypes.FLAME, x, pl.getY() + 0.05, z, (r.nextDouble() - 0.5) * 0.03, -0.14, (r.nextDouble() - 0.5) * 0.03);
+                net.minecraft.client.particle.Particle fp = mc.particleEngine.createParticle(ParticleTypes.FLAME, x, pl.getY() + 0.05, z,
+                        (r.nextDouble() - 0.5) * 0.03, -0.14, (r.nextDouble() - 0.5) * 0.03);
+                if (fp != null) {
+                    // vida curta: nao empilha numa coluna/bloco laranja que sobe e desce
+                    fp.setLifetime(4 + r.nextInt(3));
+                    fp.scale(0.75f);
+                }
             }
         }
     }
@@ -133,8 +139,8 @@ public final class FlightSounds {
         RandomSource r = pl.getRandom();
         if (r.nextInt(3) != 0) return;
         double yaw = Math.toRadians(pl.yBodyRot);
-        double x = pl.getX() + Math.sin(yaw) * 0.5;
-        double z = pl.getZ() - Math.cos(yaw) * 0.5;
+        double x = pl.getX() + Math.sin(yaw) * 0.3;
+        double z = pl.getZ() - Math.cos(yaw) * 0.3;
         double y = pl.getY() + 0.7 + r.nextDouble() * 0.7;
         net.minecraft.core.particles.DustParticleOptions o = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 1f, 1f), 0.675f);
         net.minecraft.client.particle.Particle p = mc.particleEngine.createParticle(o, x, y, z, 0, 0, 0);
