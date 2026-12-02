@@ -790,10 +790,8 @@ public final class SandevistanLogic {
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.sandevistanmod.net.IntroPayload());
             }
         }
-        // ligar a mao (T3/T4) gasta 5% da barra do Sandevistan; o reflexo nao gasta nada
-        float spent = d.reflex ? 0f : Math.min(ACTIVATE_COST / 100f, d.sand);
-        d.sand -= spent;
-        d.useAcc += spent * 100f;
+        // ligar (qualquer Sandevistan) gasta 5 de Mente ATUAL
+        d.useMind(ACTIVATE_COST);
         while (d.useAcc >= SandevistanData.PSY_USE_STEP) {
             d.useAcc -= SandevistanData.PSY_USE_STEP;
             gainIns(p, d, SandevistanData.PSY_PER_STEP);
@@ -953,6 +951,21 @@ public final class SandevistanLogic {
             d.mind = d.maxMind();
         }
         heatTick(p, d, 1f / rate);
+        if (d.active) {
+            // cada segundo com qualquer Sandevistan ligado (reflexo tambem) gasta 1 de Mente atual
+            d.mindDrainT += 1f / rate;
+            while (d.mindDrainT >= 1f) {
+                d.mindDrainT -= 1f;
+                d.useMind(1f);
+            }
+        } else {
+            d.mindDrainT = 0f;
+        }
+        // usar 50 de Mente atual tambem da +5 de insanidade (igual a 50% da barra do Sandevistan)
+        while (d.mindAcc >= SandevistanData.PSY_USE_STEP) {
+            d.mindAcc -= SandevistanData.PSY_USE_STEP;
+            gainIns(p, d, SandevistanData.PSY_PER_STEP);
+        }
         if (!d.implanted) {
             d.sand = 1f;
         } else if (d.isReflex()) {
@@ -1034,7 +1047,7 @@ public final class SandevistanLogic {
         d.heatT += dt;
         if (d.heatT >= SandevistanData.HEAT_PERIOD) {
             d.heatT -= SandevistanData.HEAT_PERIOD;
-            if (d.mind > 0f) d.mind = Math.max(0f, d.mind - 1f);
+            d.useMind(1f);
         }
         d.smokeT += dt;
         if (d.smokeT >= 0.2f && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
@@ -1042,7 +1055,9 @@ public final class SandevistanLogic {
             double a = Math.toRadians(p.yBodyRot);
             double bx = p.getX() + Math.sin(a) * 0.35;
             double bz = p.getZ() - Math.cos(a) * 0.35;
-            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, bx, p.getY() + 1.2, bz, 1, 0.12, 0.15, 0.12, 0.01);
+            // fumaca branca e pequena (1/3 do tamanho de antes)
+            sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 1f, 1f), 0.45f),
+                    bx, p.getY() + 1.2, bz, 1, 0.1, 0.12, 0.1, 0.0);
         }
     }
 

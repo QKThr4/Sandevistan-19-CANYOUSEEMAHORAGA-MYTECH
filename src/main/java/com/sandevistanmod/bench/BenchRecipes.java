@@ -330,23 +330,19 @@ public final class BenchRecipes {
         }
 
         // Sandevistan Apogee: tres pecas (9 itens cada) e a montagem final
-        out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 2), eng2, servo, cap, fluido, sol, chip));
+        out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.ENGRENAGENS, 4), i(ModRegistries.SERVO, 2), i(ModRegistries.CAPACITOR, 2),
+                i(ModRegistries.FLUIDO, 2), i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.NUCLEO_COMP, 1), liga));
         out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, i(ModRegistries.NUCLEO, 1), bat, liga, sol, chip));
         out.add(r(ModRegistries.NEURALINK.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, cristal, fibra, resina, sol, chip));
-        out.add(r(ModRegistries.SANDEVISTANS.get(0).get(), 1, i(ModRegistries.NEURALINK, 1), i(ModRegistries.ESPINHA, 1),
-                i(ModRegistries.ACELERADOR, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), liga, cap));
 
         // modelos coloridos: pigmento + item da assinatura do modelo + melhorados (Falcon, Dynalar, Zetatech, QianT)
         Req[] sig = {placa, cap, fluido, liga};
         for (int v = 0; v < ModRegistries.VARIANT_IDS.size(); v++) {
             Req base = i(ModRegistries.PIGMENTOS.get(v), 1);
             Req[] common = {base, sig[v], melh3, sol, chip};
-            out.add(new Recipe(Arrays.asList(cat(common, new Req[] {eng2})), new ItemStack(ModRegistries.VARIANT_ACELERADOR.get(v).get())));
+            out.add(new Recipe(Arrays.asList(cat(common, new Req[] {i(ModRegistries.ENGRENAGENS, 3), i(ModRegistries.SERVO, 1), i(ModRegistries.COMP_ALTA, 2)})), new ItemStack(ModRegistries.VARIANT_ACELERADOR.get(v).get())));
             out.add(new Recipe(Arrays.asList(cat(common, new Req[] {fios2})), new ItemStack(ModRegistries.VARIANT_ESPINHA.get(v).get())));
             out.add(new Recipe(Arrays.asList(cat(common, new Req[] {cristal, fibra})), new ItemStack(ModRegistries.VARIANT_NEURALINK.get(v).get())));
-            out.add(r(ModRegistries.SANDEVISTANS.get(v + 1).get(), 1, i(ModRegistries.VARIANT_NEURALINK.get(v), 1),
-                    i(ModRegistries.VARIANT_ESPINHA.get(v), 1), i(ModRegistries.VARIANT_ACELERADOR.get(v), 1), melh3,
-                    i(ModRegistries.NUCLEO_COMP, 1), sol, fluido));
         }
 
         // Sandevistan por tier: T1 (reflexo) -> T2 (reflexo) -> T3 (barra de 8 s) -> T4 (barra de 12 s), de cada modelo

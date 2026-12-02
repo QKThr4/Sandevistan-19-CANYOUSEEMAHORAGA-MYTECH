@@ -57,8 +57,9 @@ public final class ClientGameEvents {
         if (on) {
             // cair bem mais rapido (a gravidade do jogo ja esta no maximo, entao aceleramos a descida)
             Vec3 m = mc.player.getDeltaMovement();
-            double sc = ClientData.DATA.variant().scale();
-            if (!mc.player.onGround() && !mc.player.getAbilities().flying && !mc.player.isFallFlying()
+            double scale = ClientData.DATA.variant().scale();
+            double sc = scale * ClientData.DATA.variant().fallPull();
+            if (sc > 0.0 && !mc.player.onGround() && !mc.player.getAbilities().flying && !mc.player.isFallFlying()
                     && !mc.player.isInWater() && !mc.player.isInLava() && !mc.player.onClimbable() && m.y < 0) {
                 mc.player.setDeltaMovement(m.x,
                         Math.max(-FALL_CAP, m.y * (1.0 + (FALL_MULT - 1.0) * sc) - FALL_ADD * sc), m.z);
@@ -71,12 +72,18 @@ public final class ClientGameEvents {
                 Vec3 d = new Vec3(mc.player.getX() - mc.player.xo, mc.player.getY() - mc.player.yo,
                         mc.player.getZ() - mc.player.zo);
                 if (d.lengthSqr() > 1.0E-8) {
-                    double mh = stuck ? 3.0 * sc : 0.0;
-                    double mv = (stuck ? 9.0 : 5.0) * sc;
+                    double mh = stuck ? 3.0 * scale : 0.0;
+                    double mv = (stuck ? 9.0 : 5.0) * scale;
                     mc.player.move(MoverType.SELF, new Vec3(d.x * mh, d.y * mv, d.z * mh));
                 }
             }
-        } else if (wasActive) {
+        } else if (ClientData.DATA.glideOn && !mc.player.onGround() && !mc.player.getAbilities().flying && !mc.player.isInWater()) {
+            // bota unica planando: so desce devagar, nunca sobe (feito no cliente para nao travar o movimento)
+            Vec3 gm = mc.player.getDeltaMovement();
+            mc.player.setDeltaMovement(gm.x, Math.max(-0.12, Math.min(0.0, gm.y)), gm.z);
+            mc.player.fallDistance = 0f;
+        }
+        if (!on && wasActive) {
             // desligou: para no lugar
             mc.player.setDeltaMovement(Vec3.ZERO);
         }

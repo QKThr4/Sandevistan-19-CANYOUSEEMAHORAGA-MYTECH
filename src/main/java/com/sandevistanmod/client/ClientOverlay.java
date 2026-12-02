@@ -18,9 +18,20 @@ public final class ClientOverlay {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         SandevistanData d = ClientData.DATA;
-        if (!d.implanted || !d.active) return;
         int w = gg.guiWidth();
         int h = gg.guiHeight();
+        if (d.adrOn) {
+            // adrenalina: borda rosada em volta da tela, mais forte na beirada
+            for (int i = 0; i < 8; i++) {
+                int a = 0x70 - i * 0x0E;
+                int c = (a << 24) | 0xFF4F9A;
+                gg.fill(0, i * 2, w, i * 2 + 2, c);
+                gg.fill(0, h - i * 2 - 2, w, h - i * 2, c);
+                gg.fill(i * 2, i * 2 + 2, i * 2 + 2, h - i * 2 - 2, c);
+                gg.fill(w - i * 2 - 2, i * 2 + 2, w - i * 2, h - i * 2 - 2, c);
+            }
+        }
+        if (!d.implanted || !d.active) return;
         SandevistanVariant v = d.variant();
         gg.fill(0, 0, w, h, v.tint);
     }

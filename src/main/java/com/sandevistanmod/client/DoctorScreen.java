@@ -484,11 +484,6 @@ public class DoctorScreen extends Screen {
     private void drawImplants(GuiGraphics gg, int cx, int top, int mouseX, int mouseY) {
         SandevistanData d = ClientData.DATA;
         Minecraft mc = Minecraft.getInstance();
-        // o proprio jogador (o mesmo modelo do inventario)
-        if (mc.player != null) {
-            InventoryScreen.renderEntityInInventoryFollowsMouse(gg, cx - 40, top + 20, cx + 40, top + 98, 31, 0.0625f,
-                    mouseX, mouseY, mc.player);
-        }
         int hover = carrying ? slotAt(mouseX, mouseY) : -1;
         for (int s = 0; s < TOTAL; s++) {
             int x = slotX(s);

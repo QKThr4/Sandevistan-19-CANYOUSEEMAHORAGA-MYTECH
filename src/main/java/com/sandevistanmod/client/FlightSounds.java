@@ -121,7 +121,7 @@ public final class FlightSounds {
             if ((k < 0 ? bootR : bootL)) {
                 double x = pl.getX() + rx * 0.12 * k;
                 double z = pl.getZ() + rz * 0.12 * k;
-                mc.level.addParticle(ParticleTypes.FLAME, x, pl.getY() + 0.05, z, (r.nextDouble() - 0.5) * 0.03, -0.14, (r.nextDouble() - 0.5) * 0.03);
+                mc.level.addParticle(ParticleTypes.SMALL_FLAME, x, pl.getY() + 0.05, z, (r.nextDouble() - 0.5) * 0.03, -0.14, (r.nextDouble() - 0.5) * 0.03);
             }
         }
     }

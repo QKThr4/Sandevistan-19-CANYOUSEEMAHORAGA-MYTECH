@@ -268,11 +268,6 @@ public class SandevistanScreen extends Screen {
         SandevistanData d = ClientData.DATA;
         gg.drawCenteredString(this.font, Tx.t("implants.title"), cx, y0 + 7, 0x39FF14);
 
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) {
-            InventoryScreen.renderEntityInInventoryFollowsMouse(gg, cx - 45, y0 + 20, cx + 45, y0 + 98, 31,
-                    0.0625f, mouseX, mouseY, mc.player);
-        }
         for (int s = 0; s < ImplantLayout.TOTAL; s++) {
             int x = ImplantLayout.x(s, cx);
             int y = ImplantLayout.y(s, y0);
@@ -344,7 +339,7 @@ public class SandevistanScreen extends Screen {
         gg.drawCenteredString(this.font, has ? Tx.t("energy.bar", d.batEnergy, cap, Math.round(frac * 100f)) : Tx.t("energy.nobattery"),
                 cx, y + 53, has ? 0x66DDFF : 0x888888);
         gg.drawWordWrap(this.font, Tx.t("energy.hint"), cx - 150, y + 66, 300, 0x888888);
-        gg.drawCenteredString(this.font, Tx.t("ext.keys"), cx, y + 100, 0x777777);
+        gg.drawCenteredString(this.font, Tx.t("ext.keys"), cx, y + 124, 0x777777);
     }
 
     /** Aba de efeitos: o que cada implante instalado esta causando no corpo do jogador. */
@@ -358,6 +353,9 @@ public class SandevistanScreen extends Screen {
             gg.drawCenteredString(this.font, Tx.t("eff.none"), cx, y + 30, 0x999999);
             return;
         }
+        int effTop = y;
+        y -= effScroll;
+        gg.enableScissor(x - 6, effTop - 2, x + 388, y0 + 164);
         if (d.implanted) {
             var v = d.variant();
             effect(gg, x, y, SandevistanLogic.implantItem(SandevistanData.SLOT_BACK, d.variant, d.stier).getDescription(),
@@ -423,12 +421,39 @@ public class SandevistanScreen extends Screen {
                             .append(Component.literal(")")));
             y += 11;
         }
+        // implantes extras (botas, jetpack, XP, scanner, olhos, Mantis, canhao, solar, reator, injetor, pulmoes, sistema circulatorio...)
+        for (int i = 0; i < SandevistanData.EXT_COUNT; i++) {
+            if (d.ext[i] == 0) continue;
+            ItemStack st = implantStack(ImplantLayout.P + i);
+            if (st.isEmpty() || !(st.getItem() instanceof com.sandevistanmod.logic.ExtItem ei)) continue;
+            gg.drawString(this.font, st.getHoverName(), x, y, 0x55FF99);
+            y += 10;
+            for (var line : this.font.split(ei.tipComponent(), 360)) {
+                gg.drawString(this.font, line, x + 8, y, 0xCCCCCC);
+                y += 9;
+            }
+            y += 2;
+        }
+        effMax = Math.max(0, (y + effScroll) - effTop - (y0 + 164 - effTop));
+        gg.disableScissor();
         y = y0 + 168;
         float cap = d.capacity();
         gg.drawString(this.font, Tx.t("load.title", Math.round(cap)), x, y, cap > d.loadThreshold() ? 0xFFAA33 : 0x88FFAA);
         if (d.chipMind() > 0f) {
             gg.drawString(this.font, Tx.t("eff.mind", (int) d.chipMind()), x, y + 11, 0x55AAFF);
         }
+    }
+
+    private int effScroll;
+    private int effMax;
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (tab == 1 && effMax > 0) {
+            effScroll = Math.max(0, Math.min(effMax, effScroll - (int) Math.signum(scrollY) * 12));
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     private void effect(GuiGraphics gg, int x, int y, Component name, Component desc) {

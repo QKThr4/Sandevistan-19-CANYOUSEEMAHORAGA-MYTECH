@@ -7,7 +7,7 @@ modId="sandevistan"
 version="5.2.0"
 displayName="Sandevistan"
 credits="Jetpack model: Jetpack - Minecraft by ollypop567 (CC BY 4.0)"
-description='''Adds only the Sandevistan from Cyberpunk: Edgerunners: craft it, implant it, and slow the whole world down to 2 ticks per second while you move at absurd speed.'''
+description='''The Sandevistan from Cyberpunk: Edgerunners. Craft it, implant it, slow time and move at absurd speed. Adds cyberware implants, energy, robots and raids.'''
 
 [[dependencies.sandevistan]]
 modId="neoforge"

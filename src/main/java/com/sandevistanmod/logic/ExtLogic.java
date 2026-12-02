@@ -607,16 +607,15 @@ public final class ExtLogic {
         boolean one = (d.ext[SandevistanData.EXT_BOOT_R] != 0) != (d.ext[SandevistanData.EXT_BOOT_L] != 0);
         if (!one || !d.hasEnergy() || p.onGround() || p.isInWater() || p.getAbilities().flying) {
             d.glideOne = false;
+            d.glideOn = false;
             return;
         }
-        Vec3 m = p.getDeltaMovement();
-        double y = Math.max(-0.12, Math.min(0.0, m.y));
-        p.setDeltaMovement(m.x * 1.02, y, m.z * 1.02);
-        p.hurtMarked = true;
+        // o planeio em si (limite da velocidade de queda) roda no cliente, para nao travar o movimento
+        d.glideOn = true;
         p.fallDistance = 0f;
         drain(d, SandevistanData.BOOT_GLIDE_COST[Math.max(1, bootTier(d)) - 1], dt);
         if (p.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 0.1, p.getZ(), 2, 0.1, 0.02, 0.1, 0.01);
+            sl.sendParticles(ParticleTypes.SMALL_FLAME, p.getX(), p.getY() + 0.1, p.getZ(), 2, 0.1, 0.02, 0.1, 0.01);
         }
     }
 
@@ -634,7 +633,7 @@ public final class ExtLogic {
 
     /** ...e gasta. */
     static void spendMind(ServerPlayer p, SandevistanData d) {
-        if (!p.isCreative()) d.mind = Math.max(0f, d.mind - SandevistanData.WHEEL_COST);
+        if (!p.isCreative()) d.useMind(SandevistanData.WHEEL_COST);
     }
 
     static boolean payMind(ServerPlayer p, SandevistanData d) {
@@ -687,6 +686,7 @@ public final class ExtLogic {
         }
         // Velocidade II (+40%) e Forca I (+3) como atributos: nao ocupam o efeito de pocao
         boolean on = adren && d.adrT > 0f;
+        d.adrOn = on;
         SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, rl("adren_speed"), 0.4,
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, on);
         SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, rl("adren_str"), 3.0,

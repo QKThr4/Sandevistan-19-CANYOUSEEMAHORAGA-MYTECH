@@ -227,10 +227,23 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public float reflexT;
     public float reflexCd;
     public transient float heatT;
+    /** Mente atual gasta ainda nao convertida em insanidade (50 de Mente = +5 de insanidade) e relogio do gasto por segundo ligado. */
+    public transient float mindAcc;
+    public transient float mindDrainT;
+    /** Adrenalina ligada (sincronizada para a borda da tela) e planeio da bota unica (sincronizado para o cliente planar sem travar). */
+    public boolean adrOn;
+    public boolean glideOn;
+
+    /** Gasta Mente atual (nao passa de 0) e soma no contador que vira insanidade. */
+    public void useMind(float amount) {
+        float real = Math.min(Math.max(0f, amount), mind);
+        mind -= real;
+        mindAcc += real;
+    }
     public transient float smokeT;
     public static final float[] BAR_SECONDS = {0f, 0f, 8f, 12f};
     public static final float[] REFLEX_COOLDOWN = {30f, 25f};
-    public static final float REFLEX_MIN = 3f;
+    public static final float REFLEX_MIN = 4f;
     public static final float REFLEX_MAX = 8f;
     /** Seconds per 1 current Mind regenerated; seconds per 1 Mind lost overheating; Mind cost of a wheel ability. */
     public static final float MIND_REGEN_PERIOD = 5f;
@@ -468,6 +481,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (long) Math.floor(mindLost);
         h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0);
         h = h * 31L + (long) Math.floor(sand * 100f);
+        h = h * 31L + (adrOn ? 1 : 0) + (glideOn ? 2 : 0);
         h = h * 31L + (implanted ? 1 : 0) + (armR ? 2 : 0) + (armL ? 4 : 0) + (neural ? 8 : 0) + (armsVisible ? 16 : 0)
                 + (bone ? 32 : 0) + (nerve ? 64 : 0) + (heart ? 128 : 0) + (legR ? 256 : 0) + (legL ? 512 : 0) + (legsVisible ? 2048 : 0) + variant * 4096L;
         for (int i = 0; i < 2; i++) {
@@ -620,9 +634,9 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public transient float cannonCd;
     /** Adrenalina: tempo restante (s) e recarga; Bomba de Sangue: tempo, recarga e acumulador de cura; Respiracao: ar anterior. */
     public static final float ADREN_TIME = 20f;
-    public static final float ADREN_COOLDOWN = 20f;
+    public static final float ADREN_COOLDOWN = 60f;
     public static final float BLOOD_TIME = 5f;
-    public static final float BLOOD_COOLDOWN = 20f;
+    public static final float BLOOD_COOLDOWN = 60f;
     public static final float ATTACK_SPEED_MICRO = 0.15f;
     public static final float DOSE_BONUS = 0.30f;
     public static final int[] BREATH_MULT = {2, 5};
@@ -722,6 +736,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putFloat("sand", sand);
         t.putBoolean("ovh", ovh);
         t.putFloat("rcd", reflexCd);
+        t.putBoolean("adrn", adrOn);
+        t.putBoolean("glide", glideOn);
         t.putFloat("psy", psy);
         t.putFloat("ins", ins);
         t.putFloat("inscalm", insCalm);
@@ -794,6 +810,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         sand = t.contains("sand") ? Math.max(0f, Math.min(1f, t.getFloat("sand"))) : 1f;
         ovh = t.getBoolean("ovh");
         reflexCd = Math.max(0f, t.getFloat("rcd"));
+        adrOn = t.getBoolean("adrn");
+        glideOn = t.getBoolean("glide");
         psy = t.getFloat("psy");
         ins = Math.max(0f, Math.min(100f, t.getFloat("ins")));
         insCalm = Math.max(0f, t.getFloat("inscalm"));

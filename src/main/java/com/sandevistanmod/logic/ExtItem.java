@@ -43,6 +43,11 @@ public class ExtItem extends Item {
         };
     }
 
+    /** O texto do que o implante faz (usado no item e na aba de efeitos). */
+    public Component tipComponent() {
+        return Tx.t(ChatFormatting.AQUA, tip, tipArgs);
+    }
+
     public int slot() {
         return slot;
     }
@@ -63,7 +68,8 @@ public class ExtItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Tx.t(ChatFormatting.AQUA, tip, tipArgs));
+        tooltip.add(Tx.t(ChatFormatting.GREEN, "tooltip.1"));
+        tooltip.add(tipComponent());
         boolean energy = slot <= SandevistanData.EXT_XRAY || (slot == SandevistanData.EXT_EYE && eyeType >= 2);
         tooltip.add(Tx.t(ChatFormatting.GRAY, energy ? "tooltip.ext.energy" : "tooltip.ext.noenergy"));
         tooltip.add(Tx.t(ChatFormatting.GRAY, "tooltip.ext.load", Math.round(SandevistanData.extLoad(slot, tier, eyeType))));

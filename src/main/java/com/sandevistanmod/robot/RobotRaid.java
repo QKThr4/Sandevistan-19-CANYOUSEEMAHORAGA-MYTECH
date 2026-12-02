@@ -102,7 +102,7 @@ public final class RobotRaid {
         if (now < t.getLong(TAG_UNTIL)) return;
         if (now < t.getLong(TAG_READY)) return;
         e.setCanceled(true);
-        int secs = 3 + le.getRandom().nextInt(6);
+        int secs = 4 + le.getRandom().nextInt(5);
         t.putLong(TAG_UNTIL, now + secs * 20L);
         int cd = t.getInt(TAG_TIER) == 2 ? 25 : 30;
         t.putLong(TAG_READY, now + (secs + cd) * 20L);
