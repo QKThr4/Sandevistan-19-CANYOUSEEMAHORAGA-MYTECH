@@ -662,5 +662,9 @@
   "sandevistan.raid.fail": "The robot raid ended.",
   "sandevistan.raid.won": "%s survived the robot raid!",
   "sandevistan.raid.sandevistan": "Salvage found: %s!",
-  "sandevistan.tooltip.reactor.store": "Own storage when no battery is installed: 1500 / 3000 / 4500 / 6000 FE (tier I-IV)."
+  "sandevistan.tooltip.reactor.store": "Own storage when no battery is installed: 1500 / 3000 / 4500 / 6000 FE (tier I-IV).",
+  "sandevistan.need.neural": "You need the Neural Link implanted first.",
+  "sandevistan.remove.neural": "Remove these implants first: %s",
+  "sandevistan.neural.lost": "Neural Link missing: implants that need it were returned with their emeralds.",
+  "sandevistan.tooltip.needneural": "Requires the Neural Link implanted."
 }

@@ -65,6 +65,10 @@ public final class ExtLogic {
             SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "already"));
             return;
         }
+        if (SandevistanData.extNeedsNeural(slot) && !d.neural) {
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "need.neural"));
+            return;
+        }
         boolean creative = p.getAbilities().instabuild;
         net.minecraft.world.item.Item item = ModRegistries.extItem(slot, tier, eyeType);
         int cost = SandevistanData.extCost(slot, tier, eyeType);
@@ -120,6 +124,15 @@ public final class ExtLogic {
             SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "noimplant"));
             return;
         }
+        refundRemove(p, slot);
+        SandevistanLogic.send(p, d);
+        SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "removed"));
+        RipperdocTalk.afterRemove(p);
+    }
+
+    /** Tira o implante e devolve o item ao inventario (sem mensagens). */
+    static void refundRemove(ServerPlayer p, int slot) {
+        SandevistanData d = SandevistanData.get(p);
         ItemStack back = new ItemStack(ModRegistries.extItem(slot, d.ext[slot], d.eyeType));
         if (slot == SandevistanData.EXT_MANTIS_R || slot == SandevistanData.EXT_MANTIS_L) {
             int dur = d.mantisDur[slot == SandevistanData.EXT_MANTIS_R ? 0 : 1];
@@ -134,9 +147,6 @@ public final class ExtLogic {
             if (!d.active) p.removeEffect(MobEffects.NIGHT_VISION);
         }
         if (slot == SandevistanData.EXT_XRAY) d.xrayOn = 0f;
-        SandevistanLogic.send(p, d);
-        SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "removed"));
-        RipperdocTalk.afterRemove(p);
     }
 
     // ---------- energia ----------

@@ -662,5 +662,9 @@
   "sandevistan.raid.fail": "A raid de robôs acabou.",
   "sandevistan.raid.won": "%s sobreviveu à raid de robôs!",
   "sandevistan.raid.sandevistan": "Achado entre os destroços: %s!",
-  "sandevistan.tooltip.reactor.store": "Armazenamento próprio sem bateria instalada: 1500 / 3000 / 4500 / 6000 FE (tier I-IV)."
+  "sandevistan.tooltip.reactor.store": "Armazenamento próprio sem bateria instalada: 1500 / 3000 / 4500 / 6000 FE (tier I-IV).",
+  "sandevistan.need.neural": "Precisas do Link Neural implantado primeiro.",
+  "sandevistan.remove.neural": "Remove antes estes implantes: %s",
+  "sandevistan.neural.lost": "Sem Link Neural: os implantes que dependem dele foram devolvidos com as esmeraldas.",
+  "sandevistan.tooltip.needneural": "Requer o Link Neural implantado."
 }

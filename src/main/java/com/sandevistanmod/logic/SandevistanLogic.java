@@ -279,6 +279,10 @@ public final class SandevistanLogic {
             bar(p, Tx.t(ChatFormatting.RED, "already"));
             return false;
         }
+        if (slot == SandevistanData.SLOT_BACK && !d.neural) {
+            bar(p, Tx.t(ChatFormatting.RED, "need.neural"));
+            return false;
+        }
         boolean creative = p.getAbilities().instabuild;
         net.minecraft.world.item.Item item = implantItem(slot, variant, tier);
         if (!creative && !hasItem(p, item)) {
@@ -332,6 +336,10 @@ public final class SandevistanLogic {
             bar(p, Tx.t(ChatFormatting.RED, "already"));
             return false;
         }
+        if (slots.contains(SandevistanData.SLOT_BACK) && !d.neural && !slots.contains(SandevistanData.SLOT_NEURAL)) {
+            bar(p, Tx.t(ChatFormatting.RED, "need.neural"));
+            return false;
+        }
         boolean creative = p.getAbilities().instabuild;
         if (!creative) {
             // quantos itens de cada tipo a cirurgia consome (dois bracos ou duas pernas = dois itens)
@@ -382,6 +390,63 @@ public final class SandevistanLogic {
         return SandevistanData.slotHasTiers(slot) ? SandevistanData.clampTier(((packed >> (2 * slot)) & 3) + 1) : 1;
     }
 
+    /** Nomes dos implantes instalados que dependem do Link Neural (para avisar o que precisa sair antes). */
+    public static java.util.List<Component> neuralDependents(SandevistanData d) {
+        java.util.List<Component> out = new java.util.ArrayList<>();
+        if (d.implanted) out.add(new ItemStack(implantItem(SandevistanData.SLOT_BACK, d.variant, d.tierOf(SandevistanData.SLOT_BACK))).getHoverName());
+        for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
+            if (d.ext[e] != 0 && SandevistanData.extNeedsNeural(e)) {
+                out.add(new ItemStack(ModRegistries.extItem(e, d.ext[e], d.eyeType)).getHoverName());
+            }
+        }
+        return out;
+    }
+
+    public static Component joinNames(java.util.List<Component> names) {
+        net.minecraft.network.chat.MutableComponent c = Component.empty();
+        for (int i = 0; i < names.size(); i++) {
+            if (i > 0) c.append(", ");
+            c.append(names.get(i));
+        }
+        return c;
+    }
+
+    static void giveEmeralds(ServerPlayer p, int n) {
+        while (n > 0) {
+            int k = Math.min(64, n);
+            give(p, new ItemStack(net.minecraft.world.item.Items.EMERALD, k));
+            n -= k;
+        }
+    }
+
+    /** Sem Link Neural nenhum implante que dependa dele fica: devolve o item e as esmeraldas (custo = carga). */
+    public static void enforceNeural(ServerPlayer p, SandevistanData d) {
+        if (d.neural) return;
+        boolean changed = false;
+        if (d.implanted) {
+            int tier = d.tierOf(SandevistanData.SLOT_BACK);
+            if (d.active) deactivate(p, d, false);
+            give(p, new ItemStack(implantItem(SandevistanData.SLOT_BACK, d.variant, tier)));
+            giveEmeralds(p, SandevistanData.slotPrice(SandevistanData.SLOT_BACK, d.variant, tier));
+            d.set(SandevistanData.SLOT_BACK, false);
+            d.introSeen = false;
+            changed = true;
+        }
+        for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
+            if (d.ext[e] != 0 && SandevistanData.extNeedsNeural(e)) {
+                int cost = SandevistanData.extCost(e, d.ext[e], d.eyeType);
+                ExtLogic.refundRemove(p, e);
+                giveEmeralds(p, cost);
+                changed = true;
+            }
+        }
+        if (changed) {
+            send(p, d);
+            broadcastState(p, d);
+            bar(p, Tx.t(ChatFormatting.RED, "neural.lost"));
+        }
+    }
+
     /** Remover um implante so e possivel com o Ripperdoc. */
     public static void removeAt(ServerPlayer p, int slot) {
         SandevistanData d = SandevistanData.get(p);
@@ -396,6 +461,14 @@ public final class SandevistanLogic {
         if (slot == SandevistanData.SLOT_NEURAL && d.chips() > 0) {
             bar(p, Tx.t(ChatFormatting.RED, "remove.chips"));
             return;
+        }
+        if (slot == SandevistanData.SLOT_NEURAL) {
+            java.util.List<Component> dep = neuralDependents(d);
+            if (!dep.isEmpty()) {
+                bar(p, Tx.t(ChatFormatting.RED, "remove.neural", joinNames(dep)));
+                chat(p, Tx.t(ChatFormatting.RED, "remove.neural", joinNames(dep)));
+                return;
+            }
         }
         int oldTier = d.tierOf(slot);
         d.set(slot, false);
@@ -935,6 +1008,7 @@ public final class SandevistanLogic {
             DODGE_CLEAR.remove(p.getUUID());
             bar(p, Component.empty());
         }
+        if (!d.neural) enforceNeural(p, d);
         if (!d.implanted && d.active) deactivate(p, d, false);
         // sem controle: nao abre inventarios (so o menu)
         if (locked(d) && p.containerMenu != p.inventoryMenu) p.closeContainer();

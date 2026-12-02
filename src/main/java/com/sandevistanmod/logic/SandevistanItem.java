@@ -63,5 +63,6 @@ public class SandevistanItem extends Item {
             tooltip.add(Tx.t(ChatFormatting.RED, "implant.tip.4"));
         }
         tooltip.add(Tx.t(ChatFormatting.GOLD, "tooltip.load", Math.round(com.sandevistanmod.data.SandevistanData.sandLoad(variant, tier))));
+        tooltip.add(Tx.t(ChatFormatting.AQUA, "tooltip.needneural"));
     }
 }

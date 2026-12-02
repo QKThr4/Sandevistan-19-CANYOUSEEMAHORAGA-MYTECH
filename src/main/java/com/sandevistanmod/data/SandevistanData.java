@@ -320,6 +320,15 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         return p.getData(ModRegistries.SANDEVISTAN);
     }
 
+    /** Implantes comandados pela mente: so funcionam (e so podem ser implantados) com o Link Neural. */
+    public static boolean extNeedsNeural(int e) {
+        return switch (e) {
+            case EXT_BOOT_R, EXT_BOOT_L, EXT_JET, EXT_XRAY, EXT_EYE, EXT_MANTIS_R, EXT_MANTIS_L, EXT_CANNON_R, EXT_CANNON_L,
+                    EXT_BREATH, EXT_ADREN, EXT_BLOOD, EXT_MICRO, EXT_DOSE -> true;
+            default -> false;
+        };
+    }
+
     public boolean has(int slot) {
         return switch (slot) {
             case SLOT_BACK -> implanted;
