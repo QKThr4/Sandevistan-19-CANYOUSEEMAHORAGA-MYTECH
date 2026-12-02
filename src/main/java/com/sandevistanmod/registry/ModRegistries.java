@@ -171,6 +171,8 @@ public final class ModRegistries {
     }
 
     public static final DeferredItem<Item> SUCATA = plain("sucata");
+    public static final DeferredItem<Item> SINAL_ALERTA = ITEMS.register("sinal_de_alerta",
+            () -> new com.sandevistanmod.robot.AlertSignalItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
     public static final DeferredItem<Item> LINGOTE_ACO = plain("lingote_aco");
     public static final DeferredItem<Item> CARBONO = plain("carbono");
     public static final DeferredItem<Item> COMP_COMUM = plain("componente_comum");
@@ -618,6 +620,7 @@ public final class ModRegistries {
                         for (DeferredItem<Item> it : VARIANT_NEURALINK) out.accept(it.get());
                         for (DeferredItem<Item> it : VARIANT_ESPINHA) out.accept(it.get());
                         for (DeferredItem<Item> it : VARIANT_ACELERADOR) out.accept(it.get());
+                        out.accept(SINAL_ALERTA.get());
                         for (List<DeferredItem<SandevistanItem>> lst : SANDEVISTAN_TIERS) for (DeferredItem<SandevistanItem> it : lst) out.accept(it.get());
                         for (DeferredItem<SandevistanItem> it : SANDEVISTANS) out.accept(it.get());
                         out.accept(ESTRUTURA_OSSEA.get());

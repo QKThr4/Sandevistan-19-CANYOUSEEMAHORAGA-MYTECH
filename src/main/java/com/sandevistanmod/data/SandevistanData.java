@@ -488,7 +488,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (eyeOn ? 1 : 0);
         h = h * 31L + (long) Math.ceil(xrayOn);
         h = h * 31L + batType;
-        h = h * 31L + (batType == 0 ? 0 : batEnergy * 200L / BAT_CAP[batType]);
+        h = h * 31L + (batCap() == 0 ? 0 : batEnergy * 200L / batCap());
         h = h * 31L + doses.size();
         for (float[] ds : doses) h = h * 31L + (long) Math.ceil(ds[0]);
         return h;
@@ -678,12 +678,20 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public transient float feRate;
     public int useShown;
 
+    /** Armazenamento proprio do Reator Arc por tier (FE): so vale quando NAO ha bateria implantada; ele continua gerando. */
+    public static final int[] REACTOR_CAP = {1500, 3000, 4500, 6000};
+
+    public int reactorCap() {
+        int t = extTier(EXT_REACTOR);
+        return t == 0 ? 0 : REACTOR_CAP[Math.min(3, t - 1)];
+    }
+
     public int batCap() {
-        return BAT_CAP[Math.max(0, Math.min(BAT_TYPES, batType))];
+        return batType != 0 ? BAT_CAP[Math.max(0, Math.min(BAT_TYPES, batType))] : reactorCap();
     }
 
     public boolean hasEnergy() {
-        return batType != 0 && batEnergy > 0;
+        return batCap() > 0 && batEnergy > 0;
     }
 
     @Override
@@ -792,9 +800,10 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         insRate = t.contains("insr") ? Math.max(1f, t.getFloat("insr")) : 1f;
         mindLost = Math.max(0f, Math.min(MAX_MIND, t.getFloat("lost")));
         batType = Math.max(0, Math.min(BAT_TYPES, t.getInt("bat")));
-        batEnergy = batType == 0 ? 0 : Math.max(0, Math.min(BAT_CAP[batType], t.getInt("bate")));
+        batEnergy = Math.max(0, t.getInt("bate"));
         int[] ex = t.getIntArray("ext");
         for (int i = 0; i < EXT_COUNT; i++) ext[i] = i < ex.length ? Math.max(0, Math.min(maxExtTier(i), ex[i])) : 0;
+        batEnergy = Math.min(batEnergy, batCap());
         eyeType = ext[EXT_EYE] == 0 ? 0 : Math.max(1, Math.min(4, t.getInt("eyet")));
         eyeOn = t.getBoolean("eyeon") && eyeType >= 2;
         injOn = !t.contains("injon") || t.getBoolean("injon");

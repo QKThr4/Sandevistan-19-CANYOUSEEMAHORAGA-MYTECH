@@ -382,7 +382,7 @@
   "item.sandevistan.matriz_contencao": "Matriz de Contenção",
   "item.sandevistan.nucleo_estelar": "Núcleo Estelar",
   "sandevistan.tooltip.ext.solar": "Painel na cabeça: recarrega %s FE/s na bateria de dia e ao ar livre (metade na chuva).",
-  "sandevistan.tooltip.ext.reactor": "Reator no peito: recarrega %s FE/s na bateria o tempo todo, de dia ou de noite.",
+  "sandevistan.tooltip.ext.reactor": "Reator no peito: recarrega %s FE/s na bateria o tempo todo, de dia ou de noite. Guarda até 1500/3000/4500/6000 FE (tier I-IV) quando não há bateria instalada.",
   "sandevistan.tooltip.ext.mantis": "Lâmina no antebraço: %s de dano corpo a corpo (como uma espada) e as mãos continuam livres. Uma em cada braço soma +1.",
   "sandevistan.tooltip.ext.injector": "Aplica sozinho a Pílula (Insanidade a partir de %s) e o Imunossupressor (ciberpsicose a partir de %s), uma injeção por vez e com espera. Usa itens do seu inventário. Liga/desliga na roleta.",
   "sandevistan.ext.slot.6": "Solar",
@@ -650,5 +650,17 @@
   "sandevistan.hud.sand.ready": "Reflexo pronto",
   "sandevistan.hud.sand.cool": "Reflexo: superaquecido",
   "sandevistan.hud.sand.reflex": "REFLEXO!",
-  "sandevistan.mind.low": "Mente insuficiente (precisa de 5)."
+  "sandevistan.mind.low": "Mente insuficiente (precisa de 5).",
+  "item.sandevistan.sinal_de_alerta": "Sinal de Alerta",
+  "sandevistan.tooltip.signal.1": "Use para convocar uma raid de robôs (até 3 ondas).",
+  "sandevistan.tooltip.signal.2": "Não pode ser craftado. Dropa raramente dos robôs.",
+  "sandevistan.raid.title": "Raid de robôs - onda %s",
+  "sandevistan.raid.busy": "Já há uma raid de robôs acontecendo.",
+  "sandevistan.raid.dimension": "Só funciona no Overworld.",
+  "sandevistan.raid.start": "Uma raid de robôs vai atrás de %s!",
+  "sandevistan.raid.wave": "Onda %s de %s",
+  "sandevistan.raid.fail": "A raid de robôs acabou.",
+  "sandevistan.raid.won": "%s sobreviveu à raid de robôs!",
+  "sandevistan.raid.sandevistan": "Achado entre os destroços: %s!",
+  "sandevistan.tooltip.reactor.store": "Armazenamento próprio sem bateria instalada: 1500 / 3000 / 4500 / 6000 FE (tier I-IV)."
 }

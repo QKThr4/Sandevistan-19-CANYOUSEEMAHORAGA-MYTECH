@@ -322,7 +322,7 @@ public class SandevistanScreen extends Screen {
         gg.drawCenteredString(this.font, Tx.t("tab.energy.title"), cx, y0 + 10, 0x33CCFF);
         int x = batX();
         int y = batY();
-        boolean has = d.batType != 0;
+        boolean has = d.batCap() > 0;
         gg.fill(x - 1, y - 1, x + 19, y + 19, has ? 0xFF33CCFF : 0xFF666666);
         gg.fill(x, y, x + 18, y + 18, 0xFF1A1E22);
         if (has) gg.renderItem(SandevistanLogic.batteryStack(d), x + 1, y + 1);

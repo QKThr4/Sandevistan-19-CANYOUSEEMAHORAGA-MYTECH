@@ -67,10 +67,10 @@ public final class ClientOverlay {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
         SandevistanData d = ClientData.DATA;
-        if (!d.hasAny() && d.psy <= 0f && d.ins <= 0f && d.batType == 0) return;
+        if (!d.hasAny() && d.psy <= 0f && d.ins <= 0f && d.batCap() == 0) return;
         int sw = gg.guiWidth();
         int sh = gg.guiHeight();
-        int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batType != 0 ? 6 : 0)
+        int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batCap() > 0 ? 6 : 0)
                 + (d.implanted && !d.isReflex() ? 8 : 0));
         int[] mp = ClientLayout.mindPos(sw, sh, mh);
         block(gg, mp, () -> drawMind(gg, mc.font, d));
@@ -119,7 +119,7 @@ public final class ClientOverlay {
                 y += 8;
             }
         }
-        if (d.batType != 0) {
+        if (d.batCap() > 0) {
             bar(gg, 0, y, 110, 4, d.batEnergy / (float) d.batCap(), 0xFF33CCFF);
             if (d.useShown > 0) {
                 String u = "-" + d.useShown + " FE/s  (" + String.format(java.util.Locale.ROOT, "%.1f", d.useShown / 20f) + "/t)";

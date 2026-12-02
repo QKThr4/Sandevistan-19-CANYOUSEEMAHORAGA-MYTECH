@@ -561,7 +561,7 @@ public final class SandevistanLogic {
 
     /** Recarrega a bateria implantada (fe pode ser fracionado). */
     public static void addEnergy(SandevistanData d, float fe) {
-        if (d.batType == 0 || fe <= 0f) return;
+        if (d.batCap() == 0 || fe <= 0f) return;
         d.solarFrac += fe;
         int whole = (int) d.solarFrac;
         d.solarFrac -= whole;

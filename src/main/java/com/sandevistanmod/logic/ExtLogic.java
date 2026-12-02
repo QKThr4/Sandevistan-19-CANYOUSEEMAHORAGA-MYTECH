@@ -370,7 +370,8 @@ public final class ExtLogic {
 
     /** Solar (so de dia, ao ar livre) e Reator Arc (sempre) recarregam a bateria; aviso unico quando a energia acaba. */
     private static void energyTick(ServerPlayer p, SandevistanData d, float dt) {
-        if (d.batType != 0) {
+        if (d.batEnergy > d.batCap()) d.batEnergy = d.batCap();
+        if (d.batCap() > 0) {
             float gain = 0f;
             int st = d.extTier(SandevistanData.EXT_SOLAR);
             if (st != 0) {
@@ -384,7 +385,7 @@ public final class ExtLogic {
         }
         // aviso so quando a bateria estava com energia e acabou (sem HUD piscando, so uma mensagem no chat)
         boolean has = d.hasEnergy();
-        if (d.batType == 0) {
+        if (d.batCap() == 0) {
             d.lowWarned = false;
         } else if (has) {
             d.lowWarned = true;
