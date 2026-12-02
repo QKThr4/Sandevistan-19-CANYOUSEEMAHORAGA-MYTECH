@@ -83,11 +83,32 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         sync();
     }
 
+    private static final String[] ROMAN = {"", "I", "II", "III", "IV"};
+
+    /** Nome com o tier na frente (ex.: "IV Zoom Eyes"), para diferenciar nomes longos na lista de receitas. */
+    private static String label(net.minecraft.world.item.ItemStack st) {
+        String name = st.getHoverName().getString();
+        int tier = 0;
+        var it = st.getItem();
+        if (it instanceof com.sandevistanmod.logic.ExtItem e) {
+            if (com.sandevistanmod.data.SandevistanData.maxExtTier(e.slot()) > 1) tier = e.tier();
+        } else if (it instanceof com.sandevistanmod.logic.ImplantItem i) {
+            if (com.sandevistanmod.data.SandevistanData.slotHasTiers(i.slot())) tier = i.tier();
+        } else if (it instanceof com.sandevistanmod.logic.SandevistanItem s) {
+            tier = s.tier();
+        } else if (it instanceof com.sandevistanmod.logic.ChipItem c) {
+            if (com.sandevistanmod.data.SandevistanData.chipHasTiers(c.type())) tier = c.tier();
+        }
+        if (tier < 1 || tier > 4) return name;
+        for (int k = 1; k <= 4; k++) if (name.endsWith(" " + ROMAN[k])) return ROMAN[tier] + " " + name.substring(0, name.length() - ROMAN[k].length() - 1);
+        return ROMAN[tier] + " " + name;
+    }
+
     private void refilter() {
         vis = new ArrayList<>();
         List<BenchRecipes.Recipe> all = recipes();
         for (int i = 0; i < all.size(); i++) {
-            if (query.isEmpty() || all.get(i).out().getHoverName().getString().toLowerCase().contains(query)) vis.add(i);
+            if (query.isEmpty() || label(all.get(i).out()).toLowerCase().contains(query)) vis.add(i);
         }
     }
 
@@ -163,7 +184,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
             BenchRecipes.Recipe r = list.get(selected);
             gg.renderItem(r.out(), px + 4, topPos + 18);
             if (r.out().getCount() > 1) gg.renderItemDecorations(font, r.out(), px + 4, topPos + 18);
-            gg.drawString(font, font.plainSubstrByWidth(r.out().getHoverName().getString(), PANEL_W - 28), px + 24, topPos + 22, 0xFFFFFFFF, false);
+            gg.drawString(font, font.plainSubstrByWidth(label(r.out()), PANEL_W - 28), px + 24, topPos + 22, 0xFFFFFFFF, false);
             gg.drawString(font, Tx.t(ChatFormatting.GRAY, "bench.needs"), px + 4, topPos + 40, 0xFFFFFF, false);
             int total = r.in().size();
             int pages = Math.max(1, (total + PER_PAGE - 1) / PER_PAGE);
@@ -193,7 +214,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
             gg.fill(px + 2, ry, px + PANEL_W - 2, ry + ROW_H - 2, hover ? 0xFF4A6275 : 0xFF3A4C5B);
             gg.renderItem(r.out(), px + 4, ry + 2);
             if (r.out().getCount() > 1) gg.renderItemDecorations(font, r.out(), px + 4, ry + 2);
-            String name = font.plainSubstrByWidth(r.out().getHoverName().getString(), PANEL_W - 30);
+            String name = font.plainSubstrByWidth(label(r.out()), PANEL_W - 30);
             boolean lk = locked(r);
             gg.drawString(font, name, px + 24, ry + 7, lk ? 0xFF8A6A6A : canMake(r) ? 0xFF7CFFA0 : 0xFFC8D2DC, false);
             if (lk) gg.drawString(font, "\u00a7c#" + com.sandevistanmod.logic.Quests.needed(r.out()), px + PANEL_W - 18, ry + 7, 0xFFFFFF, false);
@@ -217,7 +238,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
             if (mouseX >= px && mouseX < px + PANEL_W && mouseY >= ry && mouseY < ry + ROW_H) {
                 BenchRecipes.Recipe r = list.get(vis.get(vi));
                 List<Component> tip = new ArrayList<>();
-                tip.add(r.out().getHoverName().copy().withStyle(ChatFormatting.WHITE));
+                tip.add(Component.literal(label(r.out())).withStyle(ChatFormatting.WHITE));
                 if (locked(r)) tip.add(Tx.t(ChatFormatting.RED, "bench.locked.tip", com.sandevistanmod.logic.Quests.needed(r.out())));
                 for (BenchRecipes.Req q : r.in()) {
                     Component name = q.key() != null ? Component.translatable("sandevistan." + q.key()) : q.icon().getHoverName();
