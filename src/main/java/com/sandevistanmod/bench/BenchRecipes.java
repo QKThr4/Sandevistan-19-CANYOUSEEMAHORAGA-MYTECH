@@ -363,10 +363,13 @@ public final class BenchRecipes {
             net.minecraft.world.item.Item sd2 = ModRegistries.sandevistanItem(v, 2);
             net.minecraft.world.item.Item sd3 = ModRegistries.sandevistanItem(v, 3);
             net.minecraft.world.item.Item sd4 = ModRegistries.sandevistanItem(v, 4);
-            out.add(r(sd1, 1, i(acc[v], 1), chip2, melh3, cap, servo, sol));
-            out.add(r(sd2, 1, i(sd1, 1), i(spn[v], 1), alta3, fluido, sol));
-            out.add(r(sd3, 1, i(sd2, 1), i(neu[v], 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), sol));
-            out.add(r(sd4, 1, i(sd3, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), liga, fluido, cap));
+            // T1 usa as TRES pecas do modelo (neuralink, espinha e acelerador); os tiers seguintes melhoram o anterior
+            out.add(r(sd1, 1, i(acc[v], 1), i(spn[v], 1), i(neu[v], 1), chip2, melh3, cap, servo, sol, alta3));
+            out.add(r(sd2, 1, i(sd1, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), i(ModRegistries.SERVO, 2), i(ModRegistries.CHIP, 2), fluido, i(ModRegistries.LIGA, 1), sol));
+            out.add(r(sd3, 1, i(sd2, 1), i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.NUCLEO_COMP, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.FLUIDO, 2),
+                    i(ModRegistries.LIGA, 2), i(ModRegistries.CAPACITOR, 2), i(ModRegistries.SOLDA, 2)));
+            out.add(r(sd4, 1, i(sd3, 1), i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.NUCLEO_COMP, 2), i(ModRegistries.LIGA, 3), i(ModRegistries.FLUIDO, 3),
+                    i(ModRegistries.CAPACITOR, 2), i(ModRegistries.SERVO, 2), i(Items.NETHERITE_INGOT, 1)));
         }
     }
 }

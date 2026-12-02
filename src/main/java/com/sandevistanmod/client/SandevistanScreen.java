@@ -334,11 +334,12 @@ public class SandevistanScreen extends Screen {
             gg.renderItemDecorations(this.font, st, px + 1, y + 1);
         }
         int cap = d.batCap();
-        float frac = cap > 0 ? d.batEnergy / (float) cap : 0f;
+        float frac = cap > 0 ? d.energyNow() / (float) cap : 0f;
         ClientOverlay.bar(gg, cx - 88, y + 40, 176, 9, frac, 0xFF33CCFF);
-        gg.drawCenteredString(this.font, has ? Tx.t("energy.bar", d.batEnergy, cap, Math.round(frac * 100f)) : Tx.t("energy.nobattery"),
+        gg.drawCenteredString(this.font, has ? Tx.t("energy.bar", d.energyNow(), cap, Math.round(frac * 100f)) : Tx.t("energy.nobattery"),
                 cx, y + 53, has ? 0x66DDFF : 0x888888);
-        gg.drawWordWrap(this.font, Tx.t("energy.hint"), cx - 150, y + 66, 300, 0x888888);
+        if (d.batCap() > 0) gg.drawCenteredString(this.font, Tx.t("energy.split", d.batEnergy, d.batOnlyCap(), d.reactorEnergy, d.reactorCap()), cx, y + 64, 0x5599AA);
+        gg.drawWordWrap(this.font, Tx.t("energy.hint"), cx - 150, y + 78, 300, 0x888888);
         gg.drawCenteredString(this.font, Tx.t("ext.keys"), cx, y + 124, 0x777777);
     }
 

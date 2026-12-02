@@ -666,5 +666,6 @@
   "sandevistan.need.neural": "Voce precisa do Link Neural implantado antes.",
   "sandevistan.remove.neural": "Remova antes estes implantes: %s",
   "sandevistan.neural.lost": "Sem Link Neural: os implantes que dependem dele foram devolvidos com as esmeraldas.",
-  "sandevistan.tooltip.needneural": "Requer o Link Neural implantado."
+  "sandevistan.tooltip.needneural": "Requer o Link Neural implantado.",
+  "sandevistan.energy.split": "Bateria %s/%s | Reator %s/%s"
 }
