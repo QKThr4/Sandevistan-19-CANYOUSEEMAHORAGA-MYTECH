@@ -614,9 +614,6 @@ public final class ExtLogic {
         d.glideOn = true;
         p.fallDistance = 0f;
         drain(d, SandevistanData.BOOT_GLIDE_COST[Math.max(1, bootTier(d)) - 1], dt);
-        if (p.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.SMALL_FLAME, p.getX(), p.getY() + 0.1, p.getZ(), 2, 0.1, 0.02, 0.1, 0.01);
-        }
     }
 
     // ---------- Sistema circulatorio, pulmoes ----------

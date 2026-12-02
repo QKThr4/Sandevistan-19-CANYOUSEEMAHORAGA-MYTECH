@@ -249,10 +249,11 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final float MIND_REGEN_PERIOD = 5f;
     public static final float HEAT_PERIOD = 3f;
     public static final float WHEEL_COST = 5f;
-    private static final float[] TIER_LOAD = {0.5f, 0.65f, 0.85f, 1f};
+    private static final float[][] SAND_LOAD = {
+            {20f, 23f, 25f, 27f}, {18f, 20f, 22f, 25f}, {15f, 17f, 18f, 20f}, {12f, 14f, 16f, 18f}, {10f, 12f, 14f, 16f}};
 
     public static float sandLoad(int variant, int tier) {
-        return SandevistanVariant.of(variant).load * TIER_LOAD[Math.max(1, Math.min(4, tier)) - 1];
+        return SAND_LOAD[Math.max(0, Math.min(4, variant))][Math.max(1, Math.min(4, tier)) - 1];
     }
 
     public boolean isReflex() {
@@ -466,7 +467,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
                 | ((variant & 7) << 14) | (legR ? 1 << 17 : 0) | (legL ? 1 << 18 : 0) | (legsVisible ? 1 << 19 : 0)
                 | (ext[EXT_JET] != 0 ? 1 << 20 : 0) | (ext[EXT_BOOT_R] != 0 ? 1 << 21 : 0) | (ext[EXT_BOOT_L] != 0 ? 1 << 22 : 0)
                 | (ext[EXT_SOLAR] != 0 ? 1 << 23 : 0) | (ext[EXT_REACTOR] != 0 ? 1 << 24 : 0) | (mantisOk(0) && mantisOn && hasEnergy() ? 1 << 25 : 0)
-                | (mantisOk(1) && mantisOn && hasEnergy() ? 1 << 26 : 0) | (ext[EXT_INJECTOR] != 0 ? 1 << 27 : 0) | (flyingNow ? 1 << 28 : 0);
+                | (mantisOk(1) && mantisOn && hasEnergy() ? 1 << 26 : 0) | (ext[EXT_INJECTOR] != 0 ? 1 << 27 : 0) | (flyingNow ? 1 << 28 : 0)
+                | (heated() && !active ? 1 << 29 : 0) | (glideOn ? 1 << 30 : 0);
     }
 
     /** Muda quando algo que o cliente precisa ver mudou (usado para decidir se reenvia os dados). */

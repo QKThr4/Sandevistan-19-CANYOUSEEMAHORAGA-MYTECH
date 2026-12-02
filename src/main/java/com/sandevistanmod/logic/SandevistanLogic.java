@@ -1049,16 +1049,6 @@ public final class SandevistanLogic {
             d.heatT -= SandevistanData.HEAT_PERIOD;
             d.useMind(1f);
         }
-        d.smokeT += dt;
-        if (d.smokeT >= 0.2f && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
-            d.smokeT = 0f;
-            double a = Math.toRadians(p.yBodyRot);
-            double bx = p.getX() + Math.sin(a) * 0.35;
-            double bz = p.getZ() - Math.cos(a) * 0.35;
-            // fumaca branca e pequena (1/3 do tamanho de antes)
-            sl.sendParticles(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 1f, 1f), 0.45f),
-                    bx, p.getY() + 1.2, bz, 1, 0.1, 0.12, 0.1, 0.0);
-        }
     }
 
     /** T1/T2: o reflexo dura um tempo aleatorio (3 a 8 s) e depois entra em recarga superaquecida. */
