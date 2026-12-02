@@ -121,9 +121,13 @@ public final class FlightSounds {
         }
         for (int k = -1; k <= 1; k += 2) {
             if ((k < 0 ? bootR : bootL)) {
-                double x = pl.getX() + rx * 0.12 * k;
-                double z = pl.getZ() + rz * 0.12 * k;
-                net.minecraft.client.particle.Particle fp = mc.particleEngine.createParticle(ParticleTypes.FLAME, x, pl.getY() + 0.05, z,
+                // segue o pe: a perna balanca com a animacao de andar (pivo a 0,75 do chao)
+                double th = Math.cos(pl.walkAnimation.position() * 0.6662 + (k < 0 ? 0.0 : Math.PI)) * 1.4 * pl.walkAnimation.speed();
+                double fwd = -0.75 * Math.sin(th);
+                double x = pl.getX() + rx * 0.12 * k + fx * fwd;
+                double z = pl.getZ() + rz * 0.12 * k + fz * fwd;
+                double y = pl.getY() + 0.75 - 0.75 * Math.cos(th) + 0.05;
+                net.minecraft.client.particle.Particle fp = mc.particleEngine.createParticle(ParticleTypes.FLAME, x, y, z,
                         (r.nextDouble() - 0.5) * 0.03, -0.14, (r.nextDouble() - 0.5) * 0.03);
                 if (fp != null) {
                     // vida curta: nao empilha numa coluna/bloco laranja que sobe e desce
@@ -139,8 +143,8 @@ public final class FlightSounds {
         RandomSource r = pl.getRandom();
         if (r.nextInt(3) != 0) return;
         double yaw = Math.toRadians(pl.yBodyRot);
-        double x = pl.getX() + Math.sin(yaw) * 0.3;
-        double z = pl.getZ() - Math.cos(yaw) * 0.3;
+        double x = pl.getX() + Math.sin(yaw) * 0.1;
+        double z = pl.getZ() - Math.cos(yaw) * 0.1;
         double y = pl.getY() + 0.7 + r.nextDouble() * 0.7;
         net.minecraft.core.particles.DustParticleOptions o = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1f, 1f, 1f), 0.675f);
         net.minecraft.client.particle.Particle p = mc.particleEngine.createParticle(o, x, y, z, 0, 0, 0);
