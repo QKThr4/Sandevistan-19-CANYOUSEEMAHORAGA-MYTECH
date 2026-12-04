@@ -33,6 +33,9 @@ public final class TaczCompat {
     private static Method getIGun;
     private static Method getFireMode;
     private static KeyMapping shootKey;
+    private static Method autoShoot;
+    private static Field boltField;
+    private static Method tickAutoBolt;
 
     private static void init() throws Exception {
         Class<?> player = LocalPlayer.class;
@@ -45,6 +48,18 @@ public final class TaczCompat {
                 }
             }
         }
+        for (Class<?> c = player; c != null && boltField == null; c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                if (f.getType().getName().equals("com.tacz.guns.client.gameplay.LocalPlayerBolt")) {
+                    f.setAccessible(true);
+                    boltField = f;
+                    break;
+                }
+            }
+        }
+        if (boltField != null) tickAutoBolt = boltField.getType().getMethod("tickAutoBolt");
+        Class<?> shootKeyClass = Class.forName("com.tacz.guns.client.input.ShootKey");
+        autoShoot = shootKeyClass.getMethod("autoShoot", net.neoforged.neoforge.client.event.ClientTickEvent.Post.class);
         Class<?> holder = Class.forName("com.tacz.guns.client.gameplay.LocalPlayerDataHolder");
         tickStateLock = holder.getMethod("tickStateLock");
         Class<?> op = Class.forName("com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator");
@@ -86,14 +101,15 @@ public final class TaczCompat {
                 Object holder = holderField.get(p);
                 if (holder != null) tickStateLock.invoke(holder);
             }
-            // 2) arma automatica: mantem o botao apertado = tenta atirar a cada quadro (o proprio TaCZ limita pela cadencia)
+            // 2) o TaCZ le o botao de tiro so uma vez por tick (pistola/shotgun: um clique rapido some; automatica: 1 tiro por tick).
+            //    Roda a mesma rotina dele a cada quadro: cobre automatica, semiautomatica e rajada.
             if (mc.screen == null && mc.mouseHandler.isMouseGrabbed()) {
-                KeyMapping key = shootKey != null ? shootKey : mc.options.keyAttack;
-                Object mode = getFireMode.invoke(gun, held);
-                if (key.isDown() && mode instanceof Enum<?> en && en.name().equals("AUTO")) {
-                    Object operator = fromLocalPlayer.invoke(null, p);
-                    if (operator != null) opShoot.invoke(operator);
-                }
+                autoShoot.invoke(null, new net.neoforged.neoforge.client.event.ClientTickEvent.Post());
+            }
+            // 3) bomba da shotgun / ferrolho: comeca na hora, sem esperar o tick
+            if (boltField != null) {
+                Object bolt = boltField.get(p);
+                if (bolt != null) tickAutoBolt.invoke(bolt);
             }
         } catch (Throwable t) {
             failed = true;
