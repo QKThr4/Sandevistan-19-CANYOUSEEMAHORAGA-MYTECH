@@ -11,26 +11,6 @@
         ]
       }
     },
-    "has_1": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:string"
-          }
-        ]
-      }
-    },
-    "has_2": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "minecraft:slime_ball"
-          }
-        ]
-      }
-    },
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
@@ -41,8 +21,6 @@
   "requirements": [
     [
       "has_0",
-      "has_1",
-      "has_2",
       "has_the_recipe"
     ]
   ],

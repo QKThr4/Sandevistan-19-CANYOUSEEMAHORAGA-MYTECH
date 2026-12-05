@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "sandevistan:minerio_litio",
+    "sandevistan:minerio_titanio",
+    "sandevistan:minerio_chumbo",
+    "sandevistan:minerio_bauxita"
+  ]
+}

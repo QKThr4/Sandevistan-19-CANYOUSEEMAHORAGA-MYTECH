@@ -3,17 +3,20 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:coal"
+      "item": "sandevistan:polimero"
     },
     {
-      "item": "minecraft:coal"
+      "item": "sandevistan:polimero"
     },
     {
-      "item": "minecraft:sugar"
+      "item": "sandevistan:polimero"
+    },
+    {
+      "item": "sandevistan:polimero"
     }
   ],
   "result": {
     "id": "sandevistan:plastico",
-    "count": 3
+    "count": 1
   }
 }

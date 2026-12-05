@@ -2,7 +2,7 @@
   "type": "minecraft:blasting",
   "category": "misc",
   "ingredient": {
-    "item": "minecraft:cobbled_deepslate"
+    "item": "sandevistan:chumbo_bruto"
   },
   "result": {
     "id": "sandevistan:chumbo"

@@ -2,7 +2,7 @@
   "type": "minecraft:blasting",
   "category": "misc",
   "ingredient": {
-    "item": "minecraft:sand"
+    "item": "sandevistan:silicio_bruto"
   },
   "result": {
     "id": "sandevistan:silicio"

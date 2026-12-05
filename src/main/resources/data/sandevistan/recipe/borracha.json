@@ -3,17 +3,20 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:slime_ball"
+      "item": "sandevistan:latex"
+    },
+    {
+      "item": "sandevistan:latex"
+    },
+    {
+      "item": "sandevistan:latex"
     },
     {
       "item": "minecraft:slime_ball"
-    },
-    {
-      "item": "minecraft:coal"
     }
   ],
   "result": {
     "id": "sandevistan:borracha",
-    "count": 2
+    "count": 3
   }
 }

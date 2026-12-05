@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sandevistan:titanio"
+    }
+  ],
+  "result": {
+    "id": "sandevistan:pepita_titanio",
+    "count": 9
+  }
+}
