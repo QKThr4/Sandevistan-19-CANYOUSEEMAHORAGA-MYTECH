@@ -287,14 +287,14 @@ public final class RobotRaid {
     public static void tick(ServerTickEvent.Post e) {
         var server = e.getServer();
         ServerLevel over = server.overworld();
-        // evento raro: so no 7o dia do mundo (de 7 em 7 dias), ao anoitecer, com 40% de chance
+        // evento raro: so no 7o dia do mundo (de 7 em 7 dias), ao anoitecer, com 15% de chance
         if (current == null && over.getGameTime() % 100L == 0L) {
             long dayTime = over.getDayTime() % 24000L;
             long day = over.getDayTime() / 24000L;
             if (day % 7L == 6L && dayTime >= 13000L && dayTime < 14000L && day != lastNightRoll) {
                 lastNightRoll = day;
                 var players = server.getPlayerList().getPlayers();
-                if (!players.isEmpty() && over.random.nextFloat() < 0.40f) {
+                if (!players.isEmpty() && over.random.nextFloat() < 0.15f) {
                     ServerPlayer p = players.get(over.random.nextInt(players.size()));
                     if (p.level() == over) start(over, p);
                 }

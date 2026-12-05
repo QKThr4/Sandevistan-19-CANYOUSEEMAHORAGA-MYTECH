@@ -1,0 +1,8 @@
+-proc:none
+-d
+/tmp/jx
+com/sandevistanmod/bench/BenchRecipes.java
+com/sandevistanmod/registry/ModRegistries.java
+com/sandevistanmod/robot/AntiRaidBlock.java
+com/sandevistanmod/logic/ExtLogic.java
+com/sandevistanmod/client/TaczCompat.java

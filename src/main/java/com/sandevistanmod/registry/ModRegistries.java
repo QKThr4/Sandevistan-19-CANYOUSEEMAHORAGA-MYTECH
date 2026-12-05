@@ -163,12 +163,43 @@ public final class ModRegistries {
                     holder -> holder.is(RIPPERDOC_POI_KEY), holder -> holder.is(RIPPERDOC_POI_KEY),
                     ImmutableSet.of(), ImmutableSet.of(), null));
 
-    public static final DeferredItem<Item> CRISTAL = ITEMS.registerSimpleItem("cristal_neural", new Item.Properties());
+    public static final DeferredItem<Item> WAFER = ITEMS.registerSimpleItem("wafer_silicio", new Item.Properties());
     public static final DeferredItem<Item> FIBRA = ITEMS.registerSimpleItem("fibra_sinaptica", new Item.Properties());
     public static final DeferredItem<Item> VENTOINHA = ITEMS.registerSimpleItem("ventoinha", new Item.Properties());
-    public static final DeferredItem<Item> NUCLEO = ITEMS.registerSimpleItem("nucleo", new Item.Properties());
-    public static final DeferredItem<Item> SERVO = ITEMS.registerSimpleItem("servo_motor", new Item.Properties());
     public static final DeferredItem<Item> BATERIA = ITEMS.registerSimpleItem("bateria_energia", new Item.Properties());
+    // ---- v5.3.0: materias-primas e componentes realistas ----
+    public static final DeferredItem<Item> ALUMINIO = plain("aluminio");
+    public static final DeferredItem<Item> LITIO = plain("litio");
+    public static final DeferredItem<Item> TITANIO = plain("titanio");
+    public static final DeferredItem<Item> CROMO = plain("cromo");
+    public static final DeferredItem<Item> TERRAS_RARAS = plain("terras_raras");
+    public static final DeferredItem<Item> SILICIO = plain("silicio");
+    public static final DeferredItem<Item> BORRACHA = plain("borracha");
+    public static final DeferredItem<Item> PLASTICO = plain("plastico");
+    public static final DeferredItem<Item> CHUMBO = plain("chumbo");
+    public static final DeferredItem<Item> LIGA_CARBONO = plain("liga_carbono");
+    public static final DeferredItem<Item> CHAPA_ACO = plain("chapa_aco");
+    public static final DeferredItem<Item> BARRA_ALUMINIO = plain("barra_aluminio");
+    public static final DeferredItem<Item> PLACA_ALUMINIO = plain("placa_aluminio");
+    public static final DeferredItem<Item> BOBINA = plain("bobina");
+    public static final DeferredItem<Item> FIBRA_OPTICA = plain("fibra_optica");
+    public static final DeferredItem<Item> CONTATOR = plain("contator");
+    public static final DeferredItem<Item> TRANSFORMADOR = plain("transformador");
+    public static final DeferredItem<Item> LED = plain("led");
+    public static final DeferredItem<Item> DIODO = plain("diodo");
+    public static final DeferredItem<Item> TRANSISTOR = plain("transistor");
+    public static final DeferredItem<Item> RELE = plain("rele");
+    public static final DeferredItem<Item> FUSIVEL = plain("fusivel");
+    public static final DeferredItem<Item> SENSOR = plain("sensor");
+    public static final DeferredItem<Item> MICRO_COMPUTADOR = plain("micro_computador");
+    public static final DeferredItem<Item> AMOSTRA_BIO = plain("amostra_biologica");
+    public static final DeferredItem<Item> ROLAMENTO = plain("rolamento");
+    public static final DeferredItem<Item> MOTOR = plain("motor_inducao");
+    public static final DeferredItem<Item> COOLER = plain("cooler");
+    public static final DeferredItem<Item> TURBINA_AR = plain("turbina_ar_condensado");
+    public static final DeferredItem<Item> TURBINA_JATO = plain("turbina_jato");
+    public static final DeferredItem<Item> BOBINA_SUPER = plain("bobina_supercondutora");
+    public static final List<DeferredItem<Item>> NOVOS = List.of(ALUMINIO, LITIO, TITANIO, CROMO, TERRAS_RARAS, SILICIO, BORRACHA, PLASTICO, CHUMBO, LIGA_CARBONO, CHAPA_ACO, BARRA_ALUMINIO, PLACA_ALUMINIO, BOBINA, FIBRA_OPTICA, CONTATOR, TRANSFORMADOR, LED, DIODO, TRANSISTOR, RELE, FUSIVEL, SENSOR, MICRO_COMPUTADOR, AMOSTRA_BIO, ROLAMENTO, MOTOR, COOLER, WAFER, BOBINA_SUPER, TURBINA_AR, TURBINA_JATO);
 
     // ---- Sucata, componentes e itens de montagem (v5.0.0) ----
     private static DeferredItem<Item> plain(String name) {
@@ -361,7 +392,6 @@ public final class ModRegistries {
     public static final List<DeferredItem<ExtItem>> JETPACKS = extTiers("jetpack", SandevistanData.EXT_JET, 0, "tooltip.ext.jet", null);
     public static final List<DeferredItem<ExtItem>> IMPLANTE_XP = extTiers("implante_xp", SandevistanData.EXT_XP, 0, "tooltip.ext.xp",
             new Object[][] {{20}, {30}, {40}});
-    public static final DeferredItem<Item> BOBINA_FUSAO = plain("bobina_fusao");
     public static final DeferredItem<Item> MATRIZ_CONTENCAO = plain("matriz_contencao");
     public static final DeferredItem<Item> NUCLEO_ESTELAR = ITEMS.register("nucleo_estelar",
             () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
@@ -583,11 +613,9 @@ public final class ModRegistries {
                     .icon(() -> new ItemStack(SANDEVISTAN_ITEM.get()))
                     .displayItems((params, out) -> {
                         out.accept(CHIP.get());
-                        out.accept(CRISTAL.get());
                         out.accept(FIBRA.get());
                         out.accept(VENTOINHA.get());
-                        out.accept(NUCLEO.get());
-                        out.accept(SERVO.get());
+                        for (DeferredItem<Item> it : NOVOS) out.accept(it.get());
                         out.accept(BATERIA.get());
                         out.accept(CLINICA_ITEM.get());
                         out.accept(ESTATUA_ANTIRAID_ITEM.get());
@@ -613,7 +641,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : INJETORES) out.accept(it.get());
                         for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
-                        out.accept(BOBINA_FUSAO.get());
+                        out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());
                         for (List<DeferredItem<ExtItem>> eyes : OLHOS) for (DeferredItem<ExtItem> it : eyes) out.accept(it.get());

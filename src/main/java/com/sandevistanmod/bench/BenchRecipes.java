@@ -91,12 +91,19 @@ public final class BenchRecipes {
             out.add(r(ModRegistries.CARBONO.get(), 2, i(Items.COAL, 1)));
             out.add(r(ModRegistries.LINGOTE_ACO.get(), 1, i(Items.IRON_INGOT, 1), i(ModRegistries.CARBONO, 2)));
             out.add(r(ModRegistries.COMP_COMUM.get(), 3, i(ModRegistries.LINGOTE_ACO, 2)));
-            out.add(r(ModRegistries.COMP_MELHORADO.get(), 2, i(ModRegistries.LINGOTE_ACO, 3), i(ModRegistries.COMP_COMUM, 2), i(ModRegistries.SOLDA, 1)));
+            out.add(r(ModRegistries.COMP_MELHORADO.get(), 2, i(ModRegistries.LINGOTE_ACO, 3), i(ModRegistries.COMP_COMUM, 2), i(ModRegistries.SOLDA, 1), i(ModRegistries.ALUMINIO, 1)));
             out.add(r(ModRegistries.COMP_ALTA.get(), 2, i(ModRegistries.LINGOTE_ACO, 4), i(ModRegistries.COMP_MELHORADO, 3),
-                    i(ModRegistries.CAPACITOR, 1), i(ModRegistries.FLUIDO, 1)));
+                    i(ModRegistries.CAPACITOR, 1), i(ModRegistries.FLUIDO, 1), i(ModRegistries.TITANIO, 1)));
             out.add(r(ModRegistries.ENGRENAGENS.get(), 2, i(ModRegistries.LINGOTE_ACO, 1), i(ModRegistries.COMP_COMUM, 2)));
-            out.add(r(ModRegistries.FIOS.get(), 3, i(ModRegistries.LINGOTE_ACO, 1), i(Items.COPPER_INGOT, 2)));
-            out.add(r(ModRegistries.LIGA.get(), 2, i(ModRegistries.LINGOTE_ACO, 2), i(Items.IRON_INGOT, 2)));
+            out.add(r(ModRegistries.FIOS.get(), 3, i(Items.COPPER_INGOT, 2), i(ModRegistries.BORRACHA, 1)));
+            out.add(r(ModRegistries.LIGA.get(), 2, i(ModRegistries.LINGOTE_ACO, 2), i(Items.IRON_INGOT, 1), i(ModRegistries.CROMO, 1)));
+            // refino de materias-primas (metalurgia e quimica)
+            out.add(r(ModRegistries.ALUMINIO.get(), 2, i(Items.CLAY_BALL, 4), i(ModRegistries.CARBONO, 2)));
+            out.add(r(ModRegistries.LITIO.get(), 2, i(Items.AMETHYST_SHARD, 1), i(Items.SAND, 2)));
+            out.add(r(ModRegistries.TITANIO.get(), 1, i(ModRegistries.LINGOTE_ACO, 2), i(Items.QUARTZ, 1), i(ModRegistries.CARBONO, 2)));
+            out.add(r(ModRegistries.CROMO.get(), 2, i(Items.EMERALD, 1), i(ModRegistries.CARBONO, 2)));
+            out.add(r(ModRegistries.TERRAS_RARAS.get(), 1, i(Items.LAPIS_LAZULI, 2), i(Items.GLOWSTONE_DUST, 2), i(ModRegistries.CARBONO, 1)));
+            out.add(r(ModRegistries.LIGA_CARBONO.get(), 1, i(ModRegistries.CARBONO, 3), i(ModRegistries.RESINA, 1)));
         } else {
             assembly(out);
         }
@@ -111,61 +118,74 @@ public final class BenchRecipes {
         Req cap = i(ModRegistries.CAPACITOR, 1);
         Req placa = i(ModRegistries.PLACA, 1);
         Req musc2 = i(ModRegistries.MUSCULO, 2);
-        Req servo = i(ModRegistries.SERVO, 1);
+        Req servo = i(ModRegistries.MOTOR, 1);
         Req bat = i(ModRegistries.BATERIA, 1);
         Req liga = i(ModRegistries.LIGA, 1);
         Req eng = i(ModRegistries.ENGRENAGENS, 1);
         Req eng2 = i(ModRegistries.ENGRENAGENS, 2);
         Req fios2 = i(ModRegistries.FIOS, 2);
         Req fibra = i(ModRegistries.FIBRA, 1);
-        Req cristal = i(ModRegistries.CRISTAL, 1);
+        Req cristal = i(ModRegistries.WAFER, 1);
         Req resina = i(ModRegistries.RESINA, 1);
         Req fluido = i(ModRegistries.FLUIDO, 1);
         Req chip = i(ModRegistries.CHIP, 1);
 
+        // componentes eletricos e mecanicos novos (v5.3.0)
+        out.add(r(ModRegistries.TRANSFORMADOR.get(), 1, i(ModRegistries.BOBINA, 2), i(ModRegistries.CHAPA_ACO, 2), i(ModRegistries.FIOS, 1)));
+        out.add(r(ModRegistries.CONTATOR.get(), 1, i(ModRegistries.BOBINA, 1), i(Items.COPPER_INGOT, 2), i(ModRegistries.PLASTICO, 1)));
+        out.add(r(ModRegistries.RELE.get(), 1, i(ModRegistries.BOBINA, 1), i(Items.IRON_NUGGET, 2), i(ModRegistries.PLASTICO, 1), i(Items.REDSTONE, 1)));
+        out.add(r(ModRegistries.MICRO_COMPUTADOR.get(), 1, i(ModRegistries.WAFER, 1), i(ModRegistries.PLACA, 1), i(ModRegistries.CHIP, 1),
+                i(ModRegistries.TRANSISTOR, 2), i(ModRegistries.PLASTICO, 1), sol));
+        out.add(r(ModRegistries.TURBINA_AR.get(), 1, i(ModRegistries.VENTOINHA, 2), i(ModRegistries.MOTOR, 1), i(ModRegistries.PLACA_ALUMINIO, 3),
+                i(ModRegistries.ROLAMENTO, 1), i(ModRegistries.FLUIDO, 1)));
+        out.add(r(ModRegistries.TURBINA_JATO.get(), 1, i(ModRegistries.TITANIO, 3), i(ModRegistries.MOTOR, 1), i(ModRegistries.VENTOINHA, 2),
+                i(ModRegistries.ROLAMENTO, 2), i(ModRegistries.LIGA_CARBONO, 1), i(ModRegistries.CHAPA_ACO, 3)));
+
         // componentes de computacao
-        out.add(r(ModRegistries.NUCLEO_COMP.get(), 1, i(ModRegistries.COMP_MELHORADO, 2), i(ModRegistries.PLACA, 2), cap));
+        out.add(r(ModRegistries.NUCLEO_COMP.get(), 1, i(ModRegistries.COMP_MELHORADO, 2), i(ModRegistries.PLACA, 2), cap, i(ModRegistries.WAFER, 1), i(ModRegistries.COOLER, 1)));
         out.add(r(ModRegistries.MODULO_RAM.get(), 1, i(ModRegistries.PLACA, 2), cap, i(ModRegistries.COMP_MELHORADO, 1)));
 
         // baterias (saem vazias; carregue no Carregador de Baterias)
         Req cap2 = i(ModRegistries.CAPACITOR, 2);
         Req bat2 = i(ModRegistries.BATERIA, 2);
-        out.add(new Recipe(Arrays.asList(comum3, bat, placa, sol), BatteryItem.empty(ModRegistries.battery(1))));
-        out.add(new Recipe(Arrays.asList(i(ModRegistries.COMP_COMUM, 2), i(ModRegistries.COMP_MELHORADO, 2), bat2, placa, sol, i(ModRegistries.battery(1), 1)),
+        Req litio2 = i(ModRegistries.LITIO, 2);
+        Req fus = i(ModRegistries.FUSIVEL, 1);
+        out.add(new Recipe(Arrays.asList(comum3, bat, placa, sol, litio2), BatteryItem.empty(ModRegistries.battery(1))));
+        out.add(new Recipe(Arrays.asList(i(ModRegistries.COMP_COMUM, 2), i(ModRegistries.COMP_MELHORADO, 2), bat2, placa, sol, litio2, i(ModRegistries.battery(1), 1)),
                 BatteryItem.empty(ModRegistries.battery(2))));
-        out.add(new Recipe(Arrays.asList(melh3, cap2, bat2, liga, sol, i(ModRegistries.battery(2), 1)), BatteryItem.empty(ModRegistries.battery(3))));
-        out.add(new Recipe(Arrays.asList(alta3, cap2, bat2, liga, fluido, i(ModRegistries.battery(3), 1)), BatteryItem.empty(ModRegistries.battery(4))));
-        out.add(new Recipe(Arrays.asList(alta3, i(ModRegistries.NUCLEO_COMP, 1), cap2, fluido, liga, bat, i(ModRegistries.battery(4), 1)),
+        out.add(new Recipe(Arrays.asList(melh3, cap2, bat2, liga, sol, litio2, fus, i(ModRegistries.battery(2), 1)), BatteryItem.empty(ModRegistries.battery(3))));
+        out.add(new Recipe(Arrays.asList(alta3, cap2, bat2, liga, fluido, i(ModRegistries.LITIO, 3), fus, i(ModRegistries.battery(3), 1)), BatteryItem.empty(ModRegistries.battery(4))));
+        out.add(new Recipe(Arrays.asList(alta3, i(ModRegistries.NUCLEO_COMP, 1), cap2, fluido, liga, bat, i(ModRegistries.LITIO, 4), fus, i(ModRegistries.battery(4), 1)),
                 BatteryItem.empty(ModRegistries.battery(5))));
 
         // implantes extras (3 tiers; o Ripperdoc instala). II = o anterior + melhorados; III = o anterior + alta precisao
-        Req cristal2 = i(ModRegistries.CRISTAL, 2);
+        Req cristal2 = i(ModRegistries.WAFER, 2);
         Req nucleo = i(ModRegistries.NUCLEO_COMP, 1);
         Req matriz1 = i(ModRegistries.MATRIZ_CONTENCAO, 1);
         Req olho = i(Items.SPIDER_EYE, 1);
         Req melh2 = i(ModRegistries.COMP_MELHORADO, 2);
         Req alta2 = i(ModRegistries.COMP_ALTA, 2);
         Req placa2 = i(ModRegistries.PLACA, 2);
-        out.add(r(ModRegistries.BOTAS.get(0).get(), 1, musc2, servo, i(ModRegistries.LIGA, 2), cap, melh2, i(Items.BLAZE_ROD, 2), i(Items.IRON_BLOCK, 1)));
-        out.add(r(ModRegistries.BOTAS.get(1).get(), 1, i(ModRegistries.BOTAS.get(0).get(), 1), musc2, melh3, cap, i(Items.BLAZE_ROD, 2), chip));
-        out.add(r(ModRegistries.BOTAS.get(2).get(), 1, i(ModRegistries.BOTAS.get(1).get(), 1), musc2, alta3, cap, i(Items.BLAZE_ROD, 2), chip));
-        out.add(r(ModRegistries.JETPACKS.get(0).get(), 1, i(ModRegistries.LIGA, 3), i(ModRegistries.SERVO, 2), fluido, cap2, melh3,
-                i(Items.BLAZE_ROD, 4), i(ModRegistries.FIOS, 1), i(ModRegistries.PLACA, 3), i(Items.IRON_BLOCK, 2)));
-        out.add(r(ModRegistries.JETPACKS.get(1).get(), 1, i(ModRegistries.JETPACKS.get(0).get(), 1), i(ModRegistries.LIGA, 2), alta2, fluido,
-                i(Items.BLAZE_ROD, 4), i(ModRegistries.FIOS, 1), i(ModRegistries.PLACA, 3), i(Items.IRON_BLOCK, 2), nucleo));
-        out.add(r(ModRegistries.JETPACKS.get(2).get(), 1, i(ModRegistries.JETPACKS.get(1).get(), 1), alta3, nucleo, cap2,
-                i(Items.BLAZE_ROD, 4), i(ModRegistries.FIOS, 1), i(ModRegistries.PLACA, 3), i(Items.IRON_BLOCK, 2)));
+        out.add(r(ModRegistries.BOTAS.get(0).get(), 1, musc2, servo, i(ModRegistries.TURBINA_AR, 1), i(ModRegistries.LIGA, 2), cap, melh2, i(Items.BLAZE_ROD, 2), i(ModRegistries.CHAPA_ACO, 3)));
+        out.add(r(ModRegistries.BOTAS.get(1).get(), 1, i(ModRegistries.BOTAS.get(0).get(), 1), musc2, melh3, cap, i(ModRegistries.TURBINA_AR, 1), i(Items.BLAZE_ROD, 2), chip));
+        out.add(r(ModRegistries.BOTAS.get(2).get(), 1, i(ModRegistries.BOTAS.get(1).get(), 1), musc2, alta3, cap, i(ModRegistries.TURBINA_AR, 1), i(Items.BLAZE_ROD, 2), chip));
+        out.add(r(ModRegistries.JETPACKS.get(0).get(), 1, i(ModRegistries.LIGA, 3), servo, i(ModRegistries.TURBINA_JATO, 1), fluido, cap2, melh3,
+                i(Items.BLAZE_ROD, 4), i(ModRegistries.FIOS, 1), i(ModRegistries.PLACA, 3), i(ModRegistries.CHAPA_ACO, 6)));
+        out.add(r(ModRegistries.JETPACKS.get(1).get(), 1, i(ModRegistries.JETPACKS.get(0).get(), 1), i(ModRegistries.LIGA, 2), alta2, fluido, i(ModRegistries.TURBINA_JATO, 1),
+                i(Items.BLAZE_ROD, 4), i(ModRegistries.FIOS, 1), i(ModRegistries.PLACA, 3), i(ModRegistries.CHAPA_ACO, 6), nucleo));
+        out.add(r(ModRegistries.JETPACKS.get(2).get(), 1, i(ModRegistries.JETPACKS.get(1).get(), 1), alta3, nucleo, cap2, i(ModRegistries.TURBINA_JATO, 1),
+                i(Items.BLAZE_ROD, 4), i(ModRegistries.FIOS, 1), i(ModRegistries.PLACA, 3), i(ModRegistries.CHAPA_ACO, 6)));
         out.add(r(ModRegistries.IMPLANTE_XP.get(0).get(), 1, cristal, placa, resina, comum3, i(Items.EXPERIENCE_BOTTLE, 1)));
         out.add(r(ModRegistries.IMPLANTE_XP.get(1).get(), 1, i(ModRegistries.IMPLANTE_XP.get(0).get(), 1), melh3, cap, i(Items.EXPERIENCE_BOTTLE, 1), chip));
         out.add(r(ModRegistries.IMPLANTE_XP.get(2).get(), 1, i(ModRegistries.IMPLANTE_XP.get(1).get(), 1), alta3, cap, i(Items.EXPERIENCE_BOTTLE, 1), chip));
-        out.add(r(ModRegistries.SCANNER.get(0).get(), 1, cristal2, placa2, melh2, cap, matriz1));
+        out.add(r(ModRegistries.SCANNER.get(0).get(), 1, cristal2, placa2, melh2, cap, matriz1, i(ModRegistries.SENSOR, 2), i(ModRegistries.FIBRA_OPTICA, 2)));
         out.add(r(ModRegistries.SCANNER.get(1).get(), 1, i(ModRegistries.SCANNER.get(0).get(), 1), alta2, cap, matriz1));
         out.add(r(ModRegistries.SCANNER.get(2).get(), 1, i(ModRegistries.SCANNER.get(1).get(), 1), alta3, nucleo, matriz1));
         // pares de olhos: tier I
-        out.add(r(ModRegistries.OLHOS.get(0).get(0).get(), 1, cristal2, servo, placa, comum3, olho));
-        out.add(r(ModRegistries.OLHOS.get(1).get(0).get(), 1, cristal, placa2, melh2, cap, fios2, olho));
-        out.add(r(ModRegistries.OLHOS.get(2).get(0).get(), 1, cristal2, cap2, melh3, placa, olho));
-        out.add(r(ModRegistries.OLHOS.get(3).get(0).get(), 1, cristal2, fluido, placa, melh2, fios2, olho));
+        out.add(r(ModRegistries.OLHOS.get(0).get(0).get(), 1, cristal2, servo, placa, comum3, olho, i(ModRegistries.SENSOR, 1), i(ModRegistries.FIBRA_OPTICA, 1)));
+        out.add(r(ModRegistries.OLHOS.get(1).get(0).get(), 1, cristal, placa2, melh2, cap, fios2, olho, i(ModRegistries.SENSOR, 1), i(ModRegistries.FIBRA_OPTICA, 1)));
+        out.add(r(ModRegistries.OLHOS.get(2).get(0).get(), 1, cristal2, cap2, melh3, placa, olho, i(ModRegistries.SENSOR, 1), i(ModRegistries.FIBRA_OPTICA, 1)));
+        out.add(r(ModRegistries.OLHOS.get(3).get(0).get(), 1, cristal2, fluido, placa, melh2, fios2, olho, i(ModRegistries.SENSOR, 1), i(ModRegistries.FIBRA_OPTICA, 1)));
         // olhos: tiers II e III
         Req[][] eyeT2 = {{cristal, melh2, servo}, {placa2, melh2, fios2}, {cap2, melh2, fluido}, {cristal, melh2, fluido}};
         Req[][] eyeT3 = {{cristal2, alta2, placa}, {alta2, cap2, nucleo}, {alta3, cap2, nucleo}, {alta2, placa2, nucleo}};
@@ -185,37 +205,37 @@ public final class BenchRecipes {
 
         // ---- itens dificeis: bobina, matriz e o Nucleo Estelar (Estrela do Nether + Sinalizador) ----
         Req cap2b = i(ModRegistries.CAPACITOR, 2);
-        Req bobina = i(ModRegistries.BOBINA_FUSAO, 1);
+        Req bobina = i(ModRegistries.BOBINA_SUPER, 1);
         Req matriz = i(ModRegistries.MATRIZ_CONTENCAO, 1);
         Req estrela = i(Items.NETHER_STAR, 1);
         Req sinal = i(Items.BEACON, 1);
         Req estelar = i(ModRegistries.NUCLEO_ESTELAR, 1);
-        out.add(r(ModRegistries.BOBINA_FUSAO.get(), 1, i(ModRegistries.battery(5), 1), nucleo, i(ModRegistries.LIGA, 3), cap2b, fluido));
-        out.add(r(ModRegistries.MATRIZ_CONTENCAO.get(), 1, alta3, nucleo, cristal2, cap2b, placa));
+        out.add(r(ModRegistries.BOBINA_SUPER.get(), 1, i(ModRegistries.TITANIO, 3), i(ModRegistries.BOBINA, 2), i(ModRegistries.TERRAS_RARAS, 2), cap2b, i(ModRegistries.FLUIDO, 2)));
+        out.add(r(ModRegistries.MATRIZ_CONTENCAO.get(), 1, alta3, nucleo, cristal2, cap2b, placa, i(ModRegistries.LIGA_CARBONO, 2)));
         out.add(r(ModRegistries.NUCLEO_ESTELAR.get(), 1, estrela, sinal, bobina, matriz, alta3));
         // Reator Arc (peito): I = Nucleo Estelar; II/III/IV pedem mais estrelas e pecas dificeis
-        out.add(r(ModRegistries.REATORES.get(0).get(), 1, estelar, matriz, i(ModRegistries.LIGA, 3), i(ModRegistries.FLUIDO, 2)));
+        out.add(r(ModRegistries.REATORES.get(0).get(), 1, estelar, matriz, i(ModRegistries.LIGA, 3), i(ModRegistries.FLUIDO, 2), i(ModRegistries.TRANSFORMADOR, 1), i(ModRegistries.CONTATOR, 1), fus));
         out.add(r(ModRegistries.REATORES.get(1).get(), 1, i(ModRegistries.REATORES.get(0).get(), 1), estrela, bobina, matriz));
         out.add(r(ModRegistries.REATORES.get(2).get(), 1, i(ModRegistries.REATORES.get(1).get(), 1), estrela, sinal,
-                i(ModRegistries.BOBINA_FUSAO, 2), i(ModRegistries.MATRIZ_CONTENCAO, 2)));
+                i(ModRegistries.BOBINA_SUPER, 2), i(ModRegistries.MATRIZ_CONTENCAO, 2)));
         out.add(r(ModRegistries.REATORES.get(3).get(), 1, i(ModRegistries.REATORES.get(2).get(), 1), i(ModRegistries.NUCLEO_ESTELAR, 2),
-                i(ModRegistries.BOBINA_FUSAO, 2), i(ModRegistries.MATRIZ_CONTENCAO, 2), alta3));
+                i(ModRegistries.BOBINA_SUPER, 2), i(ModRegistries.MATRIZ_CONTENCAO, 2), alta3));
         // Jetpack IV
-        out.add(r(ModRegistries.JETPACKS.get(3).get(), 1, i(ModRegistries.JETPACKS.get(2).get(), 1), estrela, bobina, matriz, alta3, nucleo));
+        out.add(r(ModRegistries.JETPACKS.get(3).get(), 1, i(ModRegistries.JETPACKS.get(2).get(), 1), estrela, bobina, matriz, alta3, nucleo, i(ModRegistries.TURBINA_JATO, 1)));
         // Implante Solar (cabeca)
         out.add(r(ModRegistries.SOLARES.get(0).get(), 1, i(ModRegistries.PAINEL_SOLAR, 1), placa2, cristal, melh2, cap));
         out.add(r(ModRegistries.SOLARES.get(1).get(), 1, i(ModRegistries.SOLARES.get(0).get(), 1), i(ModRegistries.PAINEL_SOLAR, 1), melh3, chip));
         out.add(r(ModRegistries.SOLARES.get(2).get(), 1, i(ModRegistries.SOLARES.get(1).get(), 1), i(ModRegistries.PAINEL_SOLAR, 1), alta3, cap, chip));
         // Laminas Mantis (a mesma receita serve para um braco; faca duas para os dois)
-        out.add(r(ModRegistries.MANTIS.get(0).get(), 1, i(ModRegistries.ESPADA_CIBER, 1), i(Items.IRON_INGOT, 5), i(ModRegistries.LIGA, 2), musc2, servo,
+        out.add(r(ModRegistries.MANTIS.get(0).get(), 1, i(ModRegistries.ESPADA_CIBER, 1), i(ModRegistries.CHAPA_ACO, 5), i(ModRegistries.LIGA, 2), musc2, servo,
                 i(ModRegistries.COMP_ALTA, 3), i(ModRegistries.CHIP, 3)));
         out.add(r(ModRegistries.MANTIS.get(1).get(), 1, i(ModRegistries.MANTIS.get(0).get(), 1), alta3, i(ModRegistries.LIGA, 2), servo,
                 i(ModRegistries.ESPADA_CIBER, 1), nucleo));
         out.add(r(ModRegistries.MANTIS.get(2).get(), 1, i(ModRegistries.MANTIS.get(1).get(), 1), alta3, i(ModRegistries.LIGA, 3), fluido));
-        out.add(r(ModRegistries.MANTIS.get(3).get(), 1, i(ModRegistries.MANTIS.get(2).get(), 1), i(Items.ECHO_SHARD, 3), alta3, matriz, nucleo,
+        out.add(r(ModRegistries.MANTIS.get(3).get(), 1, i(ModRegistries.MANTIS.get(2).get(), 1), i(Items.ECHO_SHARD, 3), i(ModRegistries.LIGA_CARBONO, 2), alta3, matriz, nucleo,
                 i(ModRegistries.LIGA, 3)));
         // Injetor automatico (ombro)
-        out.add(r(ModRegistries.INJETORES.get(0).get(), 1, i(ModRegistries.SERINGA, 2), servo, placa, resina, cap, melh2));
+        out.add(r(ModRegistries.INJETORES.get(0).get(), 1, i(ModRegistries.SERINGA, 2), servo, i(ModRegistries.RELE, 1), placa, resina, cap, melh2));
         out.add(r(ModRegistries.INJETORES.get(1).get(), 1, i(ModRegistries.INJETORES.get(0).get(), 1), melh3, cristal, chip));
         out.add(r(ModRegistries.INJETORES.get(2).get(), 1, i(ModRegistries.INJETORES.get(1).get(), 1), alta3, nucleo, chip));
         // Respiracao Aquatica (pulmoes)
@@ -228,7 +248,7 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.MICRORROTORES.get(0).get(), 1, i(ModRegistries.ENGRENAGENS, 2), servo, i(ModRegistries.FIOS, 2), melh2, cap));
         out.add(r(ModRegistries.REGULADOR.get(0).get(), 1, i(ModRegistries.SERINGA, 1), i(Items.GOLDEN_APPLE, 1), nucleo, melh3, chip));
         // Canhao de Braco (um por braco; faca duas para os dois)
-        out.add(r(ModRegistries.CANHOES.get(0).get(), 1, i(Items.DISPENSER, 1), i(ModRegistries.LINGOTE_ACO, 6), i(Items.TNT, 2), servo, cap, melh3, chip));
+        out.add(r(ModRegistries.CANHOES.get(0).get(), 1, i(Items.DISPENSER, 1), i(ModRegistries.CHAPA_ACO, 6), i(Items.TNT, 2), servo, i(ModRegistries.CONTATOR, 1), cap, melh3, chip));
         out.add(r(ModRegistries.CANHOES.get(1).get(), 1, i(ModRegistries.CANHOES.get(0).get(), 1), alta3, i(ModRegistries.LIGA, 3), servo, i(Items.TNT, 2)));
         out.add(r(ModRegistries.CANHOES.get(2).get(), 1, i(ModRegistries.CANHOES.get(1).get(), 1), alta3, i(ModRegistries.LIGA, 3), nucleo, i(Items.TNT, 4), chip));
 
@@ -266,17 +286,17 @@ public final class BenchRecipes {
                     new ItemStack(ModRegistries.tierImplant(slots[k], 3))));
         }
         // Link Neural (sem tiers)
-        out.add(r(ModRegistries.LINK_NEURAL.get(), 1, i(ModRegistries.CRISTAL, 2), i(ModRegistries.FIBRA, 2), resina, placa, chip, sol,
-                i(ModRegistries.COMP_COMUM, 1)));
+        out.add(r(ModRegistries.LINK_NEURAL.get(), 1, i(ModRegistries.WAFER, 2), i(ModRegistries.FIBRA, 2), resina, placa, chip, sol,
+                i(ModRegistries.COMP_COMUM, 1), i(ModRegistries.FIBRA_OPTICA, 2), i(ModRegistries.MICRO_COMPUTADOR, 1)));
 
         // chipware e chips
-        out.add(r(ModRegistries.CHIPWARE.get(), 1, chip, cristal, fibra, i(ModRegistries.PLACA, 2), i(ModRegistries.COMP_COMUM, 2), sol, cap));
+        out.add(r(ModRegistries.CHIPWARE.get(), 1, chip, i(ModRegistries.MICRO_COMPUTADOR, 1), cristal, fibra, i(ModRegistries.PLACA, 2), i(ModRegistries.COMP_COMUM, 2), sol, cap));
         Req chipware = i(ModRegistries.CHIPWARE, 1);
         Req comum2 = i(ModRegistries.COMP_COMUM, 2);
         Req[][] c1 = {
                 {i(ModRegistries.MUSCULO, 1), bat, cap, servo, sol, placa},
                 {i(ModRegistries.ESTABILIZADOR, 1), cristal, resina, placa, sol, fibra},
-                {servo, i(ModRegistries.NUCLEO, 1), eng2, liga, sol},
+                {servo, i(ModRegistries.COOLER, 1), eng2, liga, sol},
                 {servo, i(ModRegistries.MUSCULO, 1), eng, cap, sol, placa},
                 {i(ModRegistries.MODULO_RAM, 2), placa, cap, sol, bat}};
         int[] types = {SandevistanData.CHIP_MARTIAL, SandevistanData.CHIP_PAIN, SandevistanData.CHIP_MINING,
@@ -330,9 +350,9 @@ public final class BenchRecipes {
         }
 
         // Sandevistan Apogee: tres pecas (9 itens cada) e a montagem final
-        out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.ENGRENAGENS, 4), i(ModRegistries.SERVO, 2), i(ModRegistries.CAPACITOR, 2),
+        out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.ENGRENAGENS, 4), i(ModRegistries.MOTOR, 2), i(ModRegistries.CAPACITOR, 2),
                 i(ModRegistries.FLUIDO, 2), i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.NUCLEO_COMP, 1), liga, i(ModRegistries.PIGMENTO_APOGEE, 1)));
-        out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, i(ModRegistries.NUCLEO, 1), bat, liga, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
+        out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, i(ModRegistries.COOLER, 1), bat, liga, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
         out.add(r(ModRegistries.NEURALINK.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, cristal, fibra, resina, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
 
         // modelos coloridos: pigmento + item da assinatura do modelo + melhorados (Falcon, Dynalar, Zetatech, QianT)
@@ -340,7 +360,7 @@ public final class BenchRecipes {
         for (int v = 0; v < ModRegistries.VARIANT_IDS.size(); v++) {
             Req base = i(ModRegistries.PIGMENTOS.get(v), 1);
             Req[] common = {base, sig[v], melh3, sol, chip};
-            out.add(new Recipe(Arrays.asList(cat(common, new Req[] {i(ModRegistries.ENGRENAGENS, 3), i(ModRegistries.SERVO, 1), i(ModRegistries.COMP_ALTA, 2)})), new ItemStack(ModRegistries.VARIANT_ACELERADOR.get(v).get())));
+            out.add(new Recipe(Arrays.asList(cat(common, new Req[] {i(ModRegistries.ENGRENAGENS, 3), i(ModRegistries.MOTOR, 1), i(ModRegistries.COMP_ALTA, 2)})), new ItemStack(ModRegistries.VARIANT_ACELERADOR.get(v).get())));
             out.add(new Recipe(Arrays.asList(cat(common, new Req[] {fios2})), new ItemStack(ModRegistries.VARIANT_ESPINHA.get(v).get())));
             out.add(new Recipe(Arrays.asList(cat(common, new Req[] {cristal, fibra})), new ItemStack(ModRegistries.VARIANT_NEURALINK.get(v).get())));
         }
@@ -365,11 +385,11 @@ public final class BenchRecipes {
             net.minecraft.world.item.Item sd4 = ModRegistries.sandevistanItem(v, 4);
             // T1 usa as TRES pecas do modelo (neuralink, espinha e acelerador); os tiers seguintes melhoram o anterior
             out.add(r(sd1, 1, i(acc[v], 1), i(spn[v], 1), i(neu[v], 1), chip2, melh3, cap, servo, sol, alta3));
-            out.add(r(sd2, 1, i(sd1, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), i(ModRegistries.SERVO, 2), i(ModRegistries.CHIP, 2), fluido, i(ModRegistries.LIGA, 1), sol));
+            out.add(r(sd2, 1, i(sd1, 1), alta3, i(ModRegistries.NUCLEO_COMP, 1), i(ModRegistries.MOTOR, 2), i(ModRegistries.CHIP, 2), fluido, i(ModRegistries.LIGA, 1), sol));
             out.add(r(sd3, 1, i(sd2, 1), i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.NUCLEO_COMP, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.FLUIDO, 2),
                     i(ModRegistries.LIGA, 2), i(ModRegistries.CAPACITOR, 2), i(ModRegistries.SOLDA, 2)));
             out.add(r(sd4, 1, i(sd3, 1), i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.NUCLEO_COMP, 2), i(ModRegistries.LIGA, 3), i(ModRegistries.FLUIDO, 3),
-                    i(ModRegistries.CAPACITOR, 2), i(ModRegistries.SERVO, 2), i(Items.NETHERITE_INGOT, 1)));
+                    i(ModRegistries.CAPACITOR, 2), i(ModRegistries.MOTOR, 2), i(Items.NETHERITE_INGOT, 1)));
         }
     }
 }
