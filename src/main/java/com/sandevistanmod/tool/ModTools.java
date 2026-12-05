@@ -78,11 +78,11 @@ public final class ModTools {
         }
     }
 
-    // aco nao quebra obsidiana (como o ferro); Ciber quebra (como o diamante)
+    // aco nao quebra obsidiana (como o ferro); Ciber tem o nivel da netherite
     public static final ModTier STEEL = new ModTier(450, 6.5f, 2.5f, 12, BlockTags.INCORRECT_FOR_IRON_TOOL);
     public static final ModTier STEEL_MACE = new ModTier(600, 6.5f, 2.5f, 12, BlockTags.INCORRECT_FOR_IRON_TOOL);
-    public static final ModTier CYBER = new ModTier(1561, 8.0f, 3.0f, 0, BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
-    public static final ModTier CYBER_MACE = new ModTier(2000, 8.0f, 3.0f, 0, BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
+    public static final ModTier CYBER = new ModTier(2031, 9.0f, 4.0f, 15, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
+    public static final ModTier CYBER_MACE = new ModTier(2031, 9.0f, 4.0f, 15, BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
 
     private static Item.Properties sword(Tier t) {
         return new Item.Properties().attributes(SwordItem.createAttributes(t, 3, -2.4f));

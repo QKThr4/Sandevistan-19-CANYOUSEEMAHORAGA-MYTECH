@@ -172,7 +172,6 @@ public final class ModRegistries {
     public static final DeferredItem<Item> LITIO = plain("litio");
     public static final DeferredItem<Item> TITANIO = plain("titanio");
     public static final DeferredItem<Item> CROMO = plain("cromo");
-    public static final DeferredItem<Item> TERRAS_RARAS = plain("terras_raras");
     public static final DeferredItem<Item> SILICIO = plain("silicio");
     public static final DeferredItem<Item> BORRACHA = plain("borracha");
     public static final DeferredItem<Item> PLASTICO = plain("plastico");
@@ -198,8 +197,35 @@ public final class ModRegistries {
     public static final DeferredItem<Item> COOLER = plain("cooler");
     public static final DeferredItem<Item> TURBINA_AR = plain("turbina_ar_condensado");
     public static final DeferredItem<Item> TURBINA_JATO = plain("turbina_jato");
+    public static final DeferredItem<Item> LATEX = plain("latex");
+    public static final DeferredItem<Item> POLIMERO = plain("polimero");
+    public static final DeferredItem<Item> PEPITA_TITANIO = plain("pepita_titanio");
+    public static final DeferredItem<Item> SILICIO_BRUTO = plain("silicio_bruto");
+    public static final DeferredItem<Item> CHUMBO_BRUTO = plain("chumbo_bruto");
+    public static final DeferredItem<Item> BAUXITA = plain("bauxita");
+    public static final DeferredItem<Item> EXTRATOR_LATEX = ITEMS.register("extrator_latex",
+            () -> new com.sandevistanmod.tool.LatexExtractor(new Item.Properties().durability(64)));
+    private static DeferredBlock<net.minecraft.world.level.block.Block> ore(String name, int minXp, int maxXp) {
+        return BLOCKS.register(name, () -> new net.minecraft.world.level.block.DropExperienceBlock(
+                net.minecraft.util.valueproviders.UniformInt.of(minXp, maxXp),
+                BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.STONE).strength(3.0f, 3.0f)
+                        .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    }
+
+    private static DeferredItem<BlockItem> oreItem(DeferredBlock<net.minecraft.world.level.block.Block> b, String name) {
+        return ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
+    }
+
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MINERIO_LITIO = ore("minerio_litio", 2, 5);
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MINERIO_TITANIO = ore("minerio_titanio", 3, 7);
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MINERIO_CHUMBO = ore("minerio_chumbo", 0, 2);
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> MINERIO_BAUXITA = ore("minerio_bauxita", 0, 2);
+    public static final DeferredItem<BlockItem> MINERIO_LITIO_ITEM = oreItem(MINERIO_LITIO, "minerio_litio");
+    public static final DeferredItem<BlockItem> MINERIO_TITANIO_ITEM = oreItem(MINERIO_TITANIO, "minerio_titanio");
+    public static final DeferredItem<BlockItem> MINERIO_CHUMBO_ITEM = oreItem(MINERIO_CHUMBO, "minerio_chumbo");
+    public static final DeferredItem<BlockItem> MINERIO_BAUXITA_ITEM = oreItem(MINERIO_BAUXITA, "minerio_bauxita");
     public static final DeferredItem<Item> BOBINA_SUPER = plain("bobina_supercondutora");
-    public static final List<DeferredItem<Item>> NOVOS = List.of(ALUMINIO, LITIO, TITANIO, CROMO, TERRAS_RARAS, SILICIO, BORRACHA, PLASTICO, CHUMBO, LIGA_CARBONO, CHAPA_ACO, BARRA_ALUMINIO, PLACA_ALUMINIO, BOBINA, FIBRA_OPTICA, CONTATOR, TRANSFORMADOR, LED, DIODO, TRANSISTOR, RELE, FUSIVEL, SENSOR, MICRO_COMPUTADOR, AMOSTRA_BIO, ROLAMENTO, MOTOR, COOLER, WAFER, BOBINA_SUPER, TURBINA_AR, TURBINA_JATO);
+    public static final List<DeferredItem<Item>> NOVOS = List.of(LATEX, EXTRATOR_LATEX, POLIMERO, PEPITA_TITANIO, SILICIO_BRUTO, CHUMBO_BRUTO, BAUXITA, ALUMINIO, LITIO, TITANIO, CROMO, SILICIO, BORRACHA, PLASTICO, CHUMBO, LIGA_CARBONO, CHAPA_ACO, BARRA_ALUMINIO, PLACA_ALUMINIO, BOBINA, FIBRA_OPTICA, CONTATOR, TRANSFORMADOR, LED, DIODO, TRANSISTOR, RELE, FUSIVEL, SENSOR, MICRO_COMPUTADOR, AMOSTRA_BIO, ROLAMENTO, MOTOR, COOLER, WAFER, BOBINA_SUPER, TURBINA_AR, TURBINA_JATO);
 
     // ---- Sucata, componentes e itens de montagem (v5.0.0) ----
     private static DeferredItem<Item> plain(String name) {
@@ -619,6 +645,10 @@ public final class ModRegistries {
                         out.accept(BATERIA.get());
                         out.accept(CLINICA_ITEM.get());
                         out.accept(ESTATUA_ANTIRAID_ITEM.get());
+                        out.accept(MINERIO_LITIO_ITEM.get());
+                        out.accept(MINERIO_TITANIO_ITEM.get());
+                        out.accept(MINERIO_CHUMBO_ITEM.get());
+                        out.accept(MINERIO_BAUXITA_ITEM.get());
                         out.accept(BANCADA_MONTAGEM_ITEM.get());
                         out.accept(BANCADA_MEDICINAL_ITEM.get());
                         out.accept(RECICLADOR_ITEM.get());

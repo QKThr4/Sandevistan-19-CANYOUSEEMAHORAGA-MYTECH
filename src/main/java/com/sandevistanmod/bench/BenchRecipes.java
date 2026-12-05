@@ -98,11 +98,7 @@ public final class BenchRecipes {
             out.add(r(ModRegistries.FIOS.get(), 3, i(Items.COPPER_INGOT, 2), i(ModRegistries.BORRACHA, 1)));
             out.add(r(ModRegistries.LIGA.get(), 2, i(ModRegistries.LINGOTE_ACO, 2), i(Items.IRON_INGOT, 1), i(ModRegistries.CROMO, 1)));
             // refino de materias-primas (metalurgia e quimica)
-            out.add(r(ModRegistries.ALUMINIO.get(), 2, i(Items.CLAY_BALL, 4), i(ModRegistries.CARBONO, 2)));
-            out.add(r(ModRegistries.LITIO.get(), 2, i(Items.AMETHYST_SHARD, 1), i(Items.SAND, 2)));
-            out.add(r(ModRegistries.TITANIO.get(), 1, i(ModRegistries.LINGOTE_ACO, 2), i(Items.QUARTZ, 1), i(ModRegistries.CARBONO, 2)));
             out.add(r(ModRegistries.CROMO.get(), 2, i(Items.EMERALD, 1), i(ModRegistries.CARBONO, 2)));
-            out.add(r(ModRegistries.TERRAS_RARAS.get(), 1, i(Items.LAPIS_LAZULI, 2), i(Items.GLOWSTONE_DUST, 2), i(ModRegistries.CARBONO, 1)));
             out.add(r(ModRegistries.LIGA_CARBONO.get(), 1, i(ModRegistries.CARBONO, 3), i(ModRegistries.RESINA, 1)));
         } else {
             assembly(out);
@@ -134,12 +130,12 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.TRANSFORMADOR.get(), 1, i(ModRegistries.BOBINA, 2), i(ModRegistries.CHAPA_ACO, 2), i(ModRegistries.FIOS, 1)));
         out.add(r(ModRegistries.CONTATOR.get(), 1, i(ModRegistries.BOBINA, 1), i(Items.COPPER_INGOT, 2), i(ModRegistries.PLASTICO, 1)));
         out.add(r(ModRegistries.RELE.get(), 1, i(ModRegistries.BOBINA, 1), i(Items.IRON_NUGGET, 2), i(ModRegistries.PLASTICO, 1), i(Items.REDSTONE, 1)));
-        out.add(r(ModRegistries.MICRO_COMPUTADOR.get(), 1, i(ModRegistries.WAFER, 1), i(ModRegistries.PLACA, 1), i(ModRegistries.CHIP, 1),
+        out.add(r(ModRegistries.MICRO_COMPUTADOR.get(), 1, i(ModRegistries.NUCLEO_COMP, 1), i(ModRegistries.WAFER, 1), i(ModRegistries.PLACA, 1), i(ModRegistries.CHIP, 1),
                 i(ModRegistries.TRANSISTOR, 2), i(ModRegistries.PLASTICO, 1), sol));
         out.add(r(ModRegistries.TURBINA_AR.get(), 1, i(ModRegistries.VENTOINHA, 2), i(ModRegistries.MOTOR, 1), i(ModRegistries.PLACA_ALUMINIO, 3),
                 i(ModRegistries.ROLAMENTO, 1), i(ModRegistries.FLUIDO, 1)));
-        out.add(r(ModRegistries.TURBINA_JATO.get(), 1, i(ModRegistries.TITANIO, 3), i(ModRegistries.MOTOR, 1), i(ModRegistries.VENTOINHA, 2),
-                i(ModRegistries.ROLAMENTO, 2), i(ModRegistries.LIGA_CARBONO, 1), i(ModRegistries.CHAPA_ACO, 3)));
+        out.add(r(ModRegistries.TURBINA_JATO.get(), 1, i(ModRegistries.CROMO, 2), i(ModRegistries.MOTOR, 1), i(ModRegistries.VENTOINHA, 2),
+                i(ModRegistries.ROLAMENTO, 2), i(ModRegistries.LIGA_CARBONO, 3), i(ModRegistries.CHAPA_ACO, 3)));
 
         // componentes de computacao
         out.add(r(ModRegistries.NUCLEO_COMP.get(), 1, i(ModRegistries.COMP_MELHORADO, 2), i(ModRegistries.PLACA, 2), cap, i(ModRegistries.WAFER, 1), i(ModRegistries.COOLER, 1)));
@@ -210,7 +206,7 @@ public final class BenchRecipes {
         Req estrela = i(Items.NETHER_STAR, 1);
         Req sinal = i(Items.BEACON, 1);
         Req estelar = i(ModRegistries.NUCLEO_ESTELAR, 1);
-        out.add(r(ModRegistries.BOBINA_SUPER.get(), 1, i(ModRegistries.TITANIO, 3), i(ModRegistries.BOBINA, 2), i(ModRegistries.TERRAS_RARAS, 2), cap2b, i(ModRegistries.FLUIDO, 2)));
+        out.add(r(ModRegistries.BOBINA_SUPER.get(), 1, i(ModRegistries.CROMO, 3), i(ModRegistries.BOBINA, 2), i(ModRegistries.LIGA_CARBONO, 1), cap2b, i(ModRegistries.FLUIDO, 2)));
         out.add(r(ModRegistries.MATRIZ_CONTENCAO.get(), 1, alta3, nucleo, cristal2, cap2b, placa, i(ModRegistries.LIGA_CARBONO, 2)));
         out.add(r(ModRegistries.NUCLEO_ESTELAR.get(), 1, estrela, sinal, bobina, matriz, alta3));
         // Reator Arc (peito): I = Nucleo Estelar; II/III/IV pedem mais estrelas e pecas dificeis
@@ -346,7 +342,7 @@ public final class BenchRecipes {
                 i(ModRegistries.LINGOTE_ACO, 4), i(ModRegistries.LIGA, 2)));
         for (int k = 0; k < ModRegistries.FERRAMENTAS_CIBER.size(); k++) {
             out.add(r(ModRegistries.FERRAMENTAS_CIBER.get(k).get(), 1, i(ModRegistries.FERRAMENTAS_ACO.get(k), 1), i(ModRegistries.COMP_ALTA, 3),
-                    i(ModRegistries.NUCLEO_COMP, 1), chip));
+                    i(ModRegistries.MICRO_COMPUTADOR, 1), chip));
         }
 
         // Sandevistan Apogee: tres pecas (9 itens cada) e a montagem final
