@@ -14,7 +14,7 @@
       "item": "minecraft:lava_bucket"
     },
     "S": {
-      "item": "sandevistan:servo_motor"
+      "item": "sandevistan:motor_inducao"
     },
     "C": {
       "item": "sandevistan:capacitor"

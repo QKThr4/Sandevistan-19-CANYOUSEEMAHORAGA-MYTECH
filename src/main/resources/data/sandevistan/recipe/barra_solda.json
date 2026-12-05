@@ -3,13 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:copper_ingot"
+      "item": "sandevistan:chumbo"
     },
     {
       "item": "minecraft:iron_nugget"
     },
     {
-      "item": "minecraft:redstone"
+      "item": "minecraft:iron_nugget"
     }
   ],
   "result": {

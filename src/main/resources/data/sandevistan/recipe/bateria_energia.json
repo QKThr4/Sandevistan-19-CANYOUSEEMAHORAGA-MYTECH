@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ACA",
+    "LCL",
     "CRC",
-    "ACA"
+    "LCL"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:amethyst_shard"
+    "L": {
+      "item": "sandevistan:litio"
     },
     "C": {
       "item": "minecraft:copper_ingot"
     },
     "R": {
-      "item": "minecraft:redstone_block"
+      "item": "minecraft:redstone"
     }
   },
   "result": {

@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
+    "BBB",
     "CCC",
-    "RRR",
-    "CCC"
+    "BBB"
   ],
   "key": {
+    "B": {
+      "item": "sandevistan:borracha"
+    },
     "C": {
       "item": "minecraft:copper_ingot"
-    },
-    "R": {
-      "item": "minecraft:redstone"
     }
   },
   "result": {

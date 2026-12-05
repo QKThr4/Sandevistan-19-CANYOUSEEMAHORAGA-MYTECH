@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "sandevistan:aluminio"
+    }
+  },
+  "result": {
+    "id": "sandevistan:placa_aluminio",
+    "count": 3
+  }
+}

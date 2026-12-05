@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sandevistan:aluminio"
+    }
+  ],
+  "result": {
+    "id": "sandevistan:barra_aluminio",
+    "count": 2
+  }
+}

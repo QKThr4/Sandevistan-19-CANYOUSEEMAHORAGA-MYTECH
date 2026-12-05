@@ -2,14 +2,25 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "ER",
+    "CR",
     "IN"
   ],
   "key": {
-    "E": { "item": "minecraft:emerald" },
-    "R": { "item": "minecraft:redstone" },
-    "I": { "item": "minecraft:iron_ingot" },
-    "N": { "item": "minecraft:gold_nugget" }
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    }
   },
-  "result": { "id": "sandevistan:chip", "count": 1 }
+  "result": {
+    "id": "sandevistan:chip",
+    "count": 2
+  }
 }

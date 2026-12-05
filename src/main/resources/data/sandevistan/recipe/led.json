@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sandevistan:diodo"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "sandevistan:plastico"
+    }
+  ],
+  "result": {
+    "id": "sandevistan:led",
+    "count": 2
+  }
+}

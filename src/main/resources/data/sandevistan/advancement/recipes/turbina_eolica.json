@@ -16,7 +16,7 @@
       "conditions": {
         "items": [
           {
-            "items": "sandevistan:servo_motor"
+            "items": "sandevistan:motor_inducao"
           }
         ]
       }

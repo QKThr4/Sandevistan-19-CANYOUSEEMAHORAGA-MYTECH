@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "PVP"
+  ],
+  "key": {
+    "B": {
+      "item": "sandevistan:barra_aluminio"
+    },
+    "V": {
+      "item": "sandevistan:ventoinha"
+    },
+    "P": {
+      "item": "sandevistan:placa_aluminio"
+    }
+  },
+  "result": {
+    "id": "sandevistan:cooler",
+    "count": 1
+  }
+}

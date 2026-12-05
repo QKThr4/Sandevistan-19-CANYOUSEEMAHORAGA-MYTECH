@@ -3,15 +3,15 @@
   "category": "misc",
   "pattern": [
     "I I",
-    " N ",
+    " B ",
     "I I"
   ],
   "key": {
     "I": {
       "item": "minecraft:iron_ingot"
     },
-    "N": {
-      "item": "minecraft:iron_nugget"
+    "B": {
+      "item": "sandevistan:rolamento"
     }
   },
   "result": {

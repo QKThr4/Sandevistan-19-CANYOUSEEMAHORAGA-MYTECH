@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "sandevistan:silicio"
+    },
+    {
+      "item": "sandevistan:silicio"
+    },
+    {
+      "item": "sandevistan:silicio"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "result": {
+    "id": "sandevistan:wafer_silicio",
+    "count": 1
+  }
+}

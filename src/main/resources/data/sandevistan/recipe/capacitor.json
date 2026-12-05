@@ -3,13 +3,13 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:iron_ingot"
+      "item": "sandevistan:placa_aluminio"
     },
     {
-      "item": "minecraft:redstone"
+      "item": "sandevistan:placa_aluminio"
     },
     {
-      "item": "minecraft:amethyst_shard"
+      "item": "sandevistan:plastico"
     },
     {
       "item": "sandevistan:barra_solda"

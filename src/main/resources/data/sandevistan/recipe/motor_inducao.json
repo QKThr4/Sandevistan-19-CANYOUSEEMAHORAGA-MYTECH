@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "III"
+  ],
+  "key": {
+    "B": {
+      "item": "sandevistan:bobina"
+    },
+    "R": {
+      "item": "sandevistan:rolamento"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "sandevistan:motor_inducao",
+    "count": 1
+  }
+}
