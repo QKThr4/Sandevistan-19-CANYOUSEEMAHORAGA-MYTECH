@@ -273,12 +273,16 @@ public final class ExtLogic {
     // ---------- acoes do jogador ----------
     public static void xray(ServerPlayer p, SandevistanData d) {
         int tier = d.extTier(SandevistanData.EXT_XRAY);
-        if (tier == 0 || d.xrayCd > 0f || d.xrayOn > 0f) return;
+        if (tier == 0 || d.xrayOn > 0f) return;
+        if (d.xrayCd > 0f) {
+            p.displayClientMessage(Tx.t(ChatFormatting.RED, "xray.cd", (int) Math.ceil(d.xrayCd)), true);
+            return;
+        }
         if (!pay(d, 300f)) {
             p.displayClientMessage(Tx.t(ChatFormatting.RED, "ext.noenergy"), true);
             return;
         }
-        d.xrayOn = 10f;
+        d.xrayOn = 20f;
         d.xrayCd = SandevistanData.XRAY_COOLDOWN[tier - 1];
         SandevistanLogic.send(p, d);
     }

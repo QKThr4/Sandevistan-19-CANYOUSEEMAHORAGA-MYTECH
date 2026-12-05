@@ -173,6 +173,10 @@ public final class RobotRaid {
             p.displayClientMessage(Tx.t(ChatFormatting.RED, "raid.dimension"), true);
             return false;
         }
+        if (AntiRaidBlock.protectedAt(level, p.blockPosition())) {
+            p.displayClientMessage(Tx.t(ChatFormatting.GREEN, "raid.blocked"), true);
+            return false;
+        }
         current = new Raid(level, p.blockPosition(), p.getUUID());
         level.getServer().getPlayerList().broadcastSystemMessage(Tx.t(ChatFormatting.RED, "raid.start", p.getDisplayName()), false);
         level.playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 4.0f, 0.8f);
@@ -283,14 +287,14 @@ public final class RobotRaid {
     public static void tick(ServerTickEvent.Post e) {
         var server = e.getServer();
         ServerLevel over = server.overworld();
-        // evento raro a noite: cerca de 1 vez a cada 4 dias
+        // evento raro: so no 7o dia do mundo (de 7 em 7 dias), ao anoitecer, com 40% de chance
         if (current == null && over.getGameTime() % 100L == 0L) {
             long dayTime = over.getDayTime() % 24000L;
             long day = over.getDayTime() / 24000L;
-            if (dayTime >= 13000L && dayTime < 14000L && day != lastNightRoll) {
+            if (day % 7L == 6L && dayTime >= 13000L && dayTime < 14000L && day != lastNightRoll) {
                 lastNightRoll = day;
                 var players = server.getPlayerList().getPlayers();
-                if (!players.isEmpty() && over.random.nextFloat() < 0.25f) {
+                if (!players.isEmpty() && over.random.nextFloat() < 0.40f) {
                     ServerPlayer p = players.get(over.random.nextInt(players.size()));
                     if (p.level() == over) start(over, p);
                 }

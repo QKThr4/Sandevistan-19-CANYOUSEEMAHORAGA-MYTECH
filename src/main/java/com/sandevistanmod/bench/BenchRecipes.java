@@ -294,7 +294,7 @@ public final class BenchRecipes {
 
         // Ferramenta Multiuso e modulos da Mesa de Upgrades (3 tiers por modulo)
         Req nucleo2 = i(ModRegistries.NUCLEO_COMP, 1);
-        out.add(r(ModRegistries.MULTITOOL.get(), 1, i(ModRegistries.PICARETA_ACO, 1), i(ModRegistries.MACHADO_ACO, 1), i(ModRegistries.PA_ACO, 1),
+        out.add(r(ModRegistries.MULTITOOL.get(), 1, i(ModRegistries.PICARETA_CIBER, 1), i(ModRegistries.MACHADO_CIBER, 1), i(ModRegistries.PA_CIBER, 1),
                 i(Items.DIAMOND, 3), i(ModRegistries.LIGA, 3), i(ModRegistries.LINGOTE_ACO, 4), i(ModRegistries.NUCLEO_COMP, 1)));
         out.add(r(ModRegistries.MOD_VELOCIDADE.get(0).get(), 1, servo, cap, i(ModRegistries.LINGOTE_ACO, 2), chip, i(Items.REDSTONE, 4)));
         out.add(r(ModRegistries.MOD_DANO.get(0).get(), 1, i(ModRegistries.LIGA, 2), fios2, i(ModRegistries.LINGOTE_ACO, 2), chip, i(Items.DIAMOND, 1)));
@@ -331,9 +331,9 @@ public final class BenchRecipes {
 
         // Sandevistan Apogee: tres pecas (9 itens cada) e a montagem final
         out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.ENGRENAGENS, 4), i(ModRegistries.SERVO, 2), i(ModRegistries.CAPACITOR, 2),
-                i(ModRegistries.FLUIDO, 2), i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.NUCLEO_COMP, 1), liga));
-        out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, i(ModRegistries.NUCLEO, 1), bat, liga, sol, chip));
-        out.add(r(ModRegistries.NEURALINK.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, cristal, fibra, resina, sol, chip));
+                i(ModRegistries.FLUIDO, 2), i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.NUCLEO_COMP, 1), liga, i(ModRegistries.PIGMENTO_APOGEE, 1)));
+        out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, i(ModRegistries.NUCLEO, 1), bat, liga, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
+        out.add(r(ModRegistries.NEURALINK.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, cristal, fibra, resina, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
 
         // modelos coloridos: pigmento + item da assinatura do modelo + melhorados (Falcon, Dynalar, Zetatech, QianT)
         Req[] sig = {placa, cap, fluido, liga};

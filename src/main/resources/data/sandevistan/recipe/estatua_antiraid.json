@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "EAE",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stone_bricks"
+    },
+    "C": {
+      "item": "sandevistan:chip"
+    },
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "A": {
+      "item": "sandevistan:sinal_de_alerta"
+    }
+  },
+  "result": {
+    "id": "sandevistan:estatua_antiraid",
+    "count": 1
+  }
+}

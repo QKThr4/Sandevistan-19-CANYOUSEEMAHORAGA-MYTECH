@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
  * Compatibilidade com o TaCZ (Timeless and Classics Zero), por reflexao (o mod nao e necessario).
  * Com o Sandevistan ligado o jogo inteiro (inclusive o cliente) roda em poucos ticks por segundo. O TaCZ trava o proximo
  * tiro ate o proximo tick do cliente e dispara a arma automatica uma vez por tick, entao a cadencia caia junto.
- * Aqui o destravamento e o tiro automatico passam a ser checados a cada quadro: a arma atira na cadencia normal,
+ * Aqui o destravamento e o tiro automatico passam a ser checados 20 vezes por segundo de tempo real (como o TaCZ espera): a arma atira na cadencia normal,
  * enquanto a bala continua lenta (ela e simulada pelo servidor).
  */
 @EventBusSubscriber(modid = SandevistanMod.MODID, value = Dist.CLIENT)
@@ -36,6 +36,8 @@ public final class TaczCompat {
     private static Method autoShoot;
     private static Field boltField;
     private static Method tickAutoBolt;
+    /** Ultimo passo de 20 Hz (tempo real): o TaCZ foi feito para rodar 20x por segundo, nao a cada quadro. */
+    private static long lastStep;
 
     private static void init() throws Exception {
         Class<?> player = LocalPlayer.class;
@@ -95,7 +97,13 @@ public final class TaczCompat {
             }
             ItemStack held = p.getMainHandItem();
             Object gun = getIGun.invoke(null, held);
-            if (gun == null) return;
+            if (gun == null) {
+                lastStep = 0L;
+                return;
+            }
+            long now = System.nanoTime();
+            if (now - lastStep < 50_000_000L) return;
+            lastStep = lastStep == 0L || now - lastStep > 150_000_000L ? now : lastStep + 50_000_000L;
             // 1) destrava o proximo tiro sem esperar o proximo tick do cliente
             if (holderField != null) {
                 Object holder = holderField.get(p);

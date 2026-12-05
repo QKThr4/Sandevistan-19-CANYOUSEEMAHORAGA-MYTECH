@@ -145,6 +145,11 @@ public final class ModRegistries {
     public static final DeferredBlock<ClinicBlock> CLINICA = BLOCKS.register("clinica_ripperdoc",
             () -> new ClinicBlock(BlockBehaviour.Properties.of().strength(3.0f, 6.0f).sound(SoundType.METAL)
                     .lightLevel(s -> 7)));
+    public static final DeferredBlock<com.sandevistanmod.robot.AntiRaidBlock> ESTATUA_ANTIRAID = BLOCKS.register("estatua_antiraid",
+            () -> new com.sandevistanmod.robot.AntiRaidBlock(BlockBehaviour.Properties.of().strength(3.0f, 9.0f).sound(SoundType.STONE)
+                    .lightLevel(s -> 5).noOcclusion()));
+    public static final DeferredItem<BlockItem> ESTATUA_ANTIRAID_ITEM = ITEMS.register("estatua_antiraid",
+            () -> new BlockItem(ESTATUA_ANTIRAID.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> CLINICA_ITEM = ITEMS.register("clinica_ripperdoc",
             () -> new BlockItem(CLINICA.get(), new Item.Properties()));
 
@@ -192,6 +197,8 @@ public final class ModRegistries {
     /** Pigmentos dos modelos coloridos, na mesma ordem de VARIANT_IDS (Falcon, Dynalar, Zetatech, QianT). */
     public static final List<DeferredItem<Item>> PIGMENTOS = List.of(plain("pigmento_falcon"), plain("pigmento_dynalar"),
             plain("pigmento_zetatech"), plain("pigmento_qiant"));
+    /** Pigmento verde-claro do Sandevistan Apogee (pecas base). */
+    public static final DeferredItem<Item> PIGMENTO_APOGEE = plain("pigmento_apogee");
 
     // ---- Bancadas e minerio ----
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
@@ -583,6 +590,7 @@ public final class ModRegistries {
                         out.accept(SERVO.get());
                         out.accept(BATERIA.get());
                         out.accept(CLINICA_ITEM.get());
+                        out.accept(ESTATUA_ANTIRAID_ITEM.get());
                         out.accept(BANCADA_MONTAGEM_ITEM.get());
                         out.accept(BANCADA_MEDICINAL_ITEM.get());
                         out.accept(RECICLADOR_ITEM.get());
@@ -614,6 +622,7 @@ public final class ModRegistries {
                         for (DeferredItem<Item> it : List.of(SUCATA, LINGOTE_ACO, CARBONO, COMP_COMUM, COMP_MELHORADO, COMP_ALTA, ENGRENAGENS, FIOS,
                                 NUCLEO_COMP, MODULO_RAM, SOLDA, PLACA, CAPACITOR, MUSCULO, RESINA, LIGA, FLUIDO)) out.accept(it.get());
                         for (DeferredItem<Item> it : PIGMENTOS) out.accept(it.get());
+                        out.accept(PIGMENTO_APOGEE.get());
                         out.accept(NEURALINK.get());
                         out.accept(ESPINHA.get());
                         out.accept(ACELERADOR.get());
