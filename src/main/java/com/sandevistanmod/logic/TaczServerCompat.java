@@ -5,6 +5,9 @@ import java.lang.reflect.Method;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.ModList;
@@ -24,6 +27,28 @@ public final class TaczServerCompat {
     private TaczServerCompat() {}
 
     private static boolean registered;
+
+    /**
+     * Correcao do desvio da bala com o tempo desacelerado. O EntityKineticBullet do TaCZ (a) soma a velocidade do
+     * atirador a bala (shootFromRotation, como uma flecha vanilla) e (b) nasce no ponto medio entre a posicao antiga e a
+     * atual do atirador. Com um Sandevistan forte o jogador anda muito por tick, entao a bala nascia atras e desviava
+     * para o lado. Aqui desfazemos as duas coisas, so quando o mundo esta desacelerado.
+     */
+    @SubscribeEvent
+    public static void onBulletJoin(EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Projectile p)) return;
+        if (!e.getEntity().getClass().getName().startsWith("com.tacz.guns.entity.")) return;
+        if (!(p.getOwner() instanceof ServerPlayer sp)) return;
+        if (sp.server.tickRateManager().tickrate() >= 19.9f) return;
+        if (p.getPersistentData().getBoolean("sandevistan_fixed")) return;
+        p.getPersistentData().putBoolean("sandevistan_fixed", true);
+        Vec3 d = sp.getDeltaMovement();
+        p.setDeltaMovement(p.getDeltaMovement().subtract(d.x, sp.onGround() ? 0.0 : d.y, d.z));
+        p.setPos(p.getX() + (sp.getX() - sp.xOld) / 2.0, p.getY() + (sp.getY() - sp.yOld) / 2.0, p.getZ() + (sp.getZ() - sp.zOld) / 2.0);
+        p.xo = p.getX();
+        p.yo = p.getY();
+        p.zo = p.getZ();
+    }
 
     @SubscribeEvent
     @SuppressWarnings({"unchecked", "rawtypes"})
