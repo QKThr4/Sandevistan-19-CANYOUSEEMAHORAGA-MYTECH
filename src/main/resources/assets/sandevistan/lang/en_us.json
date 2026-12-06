@@ -658,7 +658,7 @@
   "item.sandevistan.machado_titanio": "Titanium Axe",
   "item.sandevistan.pa_titanio": "Titanium Shovel",
   "item.sandevistan.enxada_titanio": "Titanium Hoe",
-  "sandevistan.tooltip.ext.skin": "Skin plating: reduces damage taken by %s%% (uses %s%% of the load limit).",
+  "sandevistan.tooltip.ext.skin": "Skin plating: reduces damage taken by %s%% (uses %s%% of the load).",
   "item.sandevistan.regulador_dosagem": "Dosage Regulator Implant",
   "sandevistan.tooltip.ext.breath": "Underwater air lasts %s.",
   "sandevistan.breath.x2": "2x longer",

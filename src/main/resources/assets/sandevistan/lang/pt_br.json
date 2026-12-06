@@ -658,7 +658,7 @@
   "item.sandevistan.machado_titanio": "Machado de Titânio",
   "item.sandevistan.pa_titanio": "Pá de Titânio",
   "item.sandevistan.enxada_titanio": "Enxada de Titânio",
-  "sandevistan.tooltip.ext.skin": "Revestimento de pele: reduz o dano recebido em %s%% (usa %s%% do limite de carga).",
+  "sandevistan.tooltip.ext.skin": "Revestimento de pele: reduz o dano recebido em %s%% (usa %s%% da carga).",
   "item.sandevistan.regulador_dosagem": "Implante Regulador de Dosagem",
   "sandevistan.tooltip.ext.breath": "O ar debaixo d'água dura %s.",
   "sandevistan.breath.x2": "2x mais",
