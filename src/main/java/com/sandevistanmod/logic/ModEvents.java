@@ -300,7 +300,7 @@ public final class ModEvents {
 
     @SubscribeEvent
     public static void logout(PlayerEvent.PlayerLoggedOutEvent e) {
-        if (e.getEntity() instanceof ServerPlayer sp) SandevistanLogic.onLogout(sp);
+        if (e.getEntity() instanceof ServerPlayer sp) { SandevistanLogic.onLogout(sp); LiveAim.clear(sp.getUUID()); }
     }
 
     @SubscribeEvent

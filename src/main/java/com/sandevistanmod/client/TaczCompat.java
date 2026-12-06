@@ -38,6 +38,7 @@ public final class TaczCompat {
     private static Method tickAutoBolt;
     /** Ultimo passo de 20 Hz (tempo real): o TaCZ foi feito para rodar 20x por segundo, nao a cada quadro. */
     private static long lastStep;
+    private static long lastLive;
 
     private static void init() throws Exception {
         Class<?> player = LocalPlayer.class;
@@ -102,6 +103,14 @@ public final class TaczCompat {
                 return;
             }
             long now = System.nanoTime();
+            // mira e posicao reais para o servidor corrigir a bala (ele so conhece as do ultimo tick lento): ate 60 vezes por segundo
+            if (now - lastLive >= 16_000_000L) {
+                lastLive = now;
+                float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
+                net.minecraft.world.phys.Vec3 pos = p.getPosition(pt);
+                net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                        new com.sandevistanmod.net.LiveAimPayload(p.getYRot(), p.getXRot(), pos.x, pos.y, pos.z));
+            }
             if (now - lastStep < 50_000_000L) return;
             lastStep = lastStep == 0L || now - lastStep > 150_000_000L ? now : lastStep + 50_000_000L;
             // 1) destrava o proximo tiro sem esperar o proximo tick do cliente

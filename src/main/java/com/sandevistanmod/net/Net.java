@@ -40,6 +40,12 @@ public final class Net {
                         m.fill(ctx.player(), payload.index());
                     }
                 }));
+        reg.playToServer(LiveAimPayload.TYPE, LiveAimPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) {
+                        com.sandevistanmod.logic.LiveAim.put(sp, payload.yaw(), payload.pitch(), payload.x(), payload.y(), payload.z());
+                    }
+                }));
         reg.playToServer(ActionPayload.TYPE, ActionPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) {
