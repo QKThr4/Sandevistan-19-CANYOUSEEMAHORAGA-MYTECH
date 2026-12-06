@@ -3,16 +3,16 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:fios_eletronicos"
+      "item": "sandevistan:amostra_biologica"
     },
     {
-      "item": "minecraft:fios_eletronicos"
+      "item": "sandevistan:fios_eletronicos"
     },
     {
-      "item": "minecraft:amostra_biologica"
+      "item": "minecraft:string"
     },
     {
-      "item": "minecraft:amostra_biologica"
+      "item": "minecraft:slime_ball"
     }
   ],
   "result": {

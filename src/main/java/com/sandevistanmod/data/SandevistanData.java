@@ -539,7 +539,9 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int EXT_BLOOD = 15;
     public static final int EXT_MICRO = 16;
     public static final int EXT_DOSE = 17;
-    public static final int EXT_COUNT = 18;
+    /** Implante de pele (6 tiers de material): reduz o dano recebido. */
+    public static final int EXT_SKIN = 18;
+    public static final int EXT_COUNT = 19;
     /** 0 = vazio; senao o tier (1 a 4) do implante naquele encaixe. */
     public final int[] ext = new int[EXT_COUNT];
     /** Tipo do par de olhos: 1 Zoom, 2 Tatico, 3 Laser, 4 Visao Noturna/Termica (0 sem olhos). */
@@ -567,7 +569,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     }
 
     /** Tier maximo dos implantes extras: so Jetpack, Reator Arc e Laminas Mantis chegam ao tier IV. */
-    public static final int MAX_EXT_TIER = 4;
+    public static final int MAX_EXT_TIER = 6;
 
     public static int clampExtTier(int t) {
         return Math.max(1, Math.min(MAX_EXT_TIER, t));
@@ -575,6 +577,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     public static int maxExtTier(int slot) {
         if (slot == EXT_ADREN || slot == EXT_BLOOD || slot == EXT_MICRO || slot == EXT_DOSE) return 1;
+        if (slot == EXT_SKIN) return 6;
         return slot == EXT_JET || slot == EXT_REACTOR || slot == EXT_MANTIS_R || slot == EXT_MANTIS_L ? 4 : 3;
     }
 
@@ -589,6 +592,9 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int[] XRAY_RADIUS = {8, 12, 16};
     public static final float[] XRAY_COOLDOWN = {35f, 30f, 25f};
     public static final float[] ZOOM_MAX = {8f, 12f, 16f};
+    /** Pele de Ferro, Chumbo, Aco, Diamante, Titanio e Netherite: resistencia a dano e carga (em % do limite base de carga). */
+    public static final float[] SKIN_RESIST = {0.10f, 0.15f, 0.20f, 0.25f, 0.30f, 0.35f};
+    public static final int[] SKIN_LOAD_PCT = {5, 6, 8, 10, 11, 12};
     public static final int[] TACTICAL_RANGE = {24, 32, 48};
     public static final float[] LASER_DAMAGE = {7f, 8f, 9f};
     public static final float[] LASER_CHARGE = {1.5f, 1.2f, 0.9f};
@@ -596,7 +602,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     private static final float[][] EXT_LOAD = {{3f, 4f, 5f, 5f}, {3f, 4f, 5f, 5f}, {7f, 8f, 10f, 13f}, {2f, 3f, 4f, 4f}, {4f, 5f, 6f, 6f},
             {0f, 0f, 0f, 0f}, {2f, 3f, 4f, 4f}, {7f, 8f, 10f, 13f}, {6f, 7f, 8f, 9f}, {6f, 7f, 8f, 9f}, {2f, 3f, 4f, 4f},
             {8f, 9f, 9f, 9f}, {8f, 9f, 9f, 9f},
-            {4f, 6f, 8f, 8f}, {3f, 3f, 3f, 3f}, {3f, 3f, 3f, 3f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f}};
+            {4f, 6f, 8f, 8f}, {3f, 3f, 3f, 3f}, {3f, 3f, 3f, 3f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f},
+            {3.5f, 4.2f, 5.6f, 7f, 7.7f, 8.4f}};
     private static final float[][] EYE_LOAD = {{2f, 2f, 3f, 3f}, {4f, 4f, 4f, 4f}, {4f, 5f, 6f, 6f}, {3f, 4f, 4f, 4f}};
     private static final int[][] EXT_COST = {{10, 14, 18, 18}, {10, 14, 18, 18}, {16, 22, 28, 64}, {8, 12, 16, 16}, {10, 14, 18, 18},
             {0, 0, 0, 0}, {10, 14, 18, 18}, {30, 40, 50, 120}, {14, 18, 22, 48}, {14, 18, 22, 48}, {10, 14, 18, 18}};

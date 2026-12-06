@@ -126,6 +126,14 @@ public final class BenchRecipes {
         Req fluido = i(ModRegistries.FLUIDO, 1);
         Req chip = i(ModRegistries.CHIP, 1);
 
+        // implantes de pele (v5.3.0): borracha + fios + resina + o material do tier
+        out.add(r(ModRegistries.PELES.get(0).get(), 1, i(Items.IRON_INGOT, 6), i(ModRegistries.BORRACHA, 2), i(ModRegistries.FIOS, 2), i(ModRegistries.RESINA, 1)));
+        out.add(r(ModRegistries.PELES.get(1).get(), 1, i(ModRegistries.CHUMBO, 6), i(ModRegistries.BORRACHA, 3), i(ModRegistries.FIOS, 2), i(ModRegistries.RESINA, 1)));
+        out.add(r(ModRegistries.PELES.get(2).get(), 1, i(ModRegistries.LINGOTE_ACO, 6), i(ModRegistries.BORRACHA, 3), i(ModRegistries.FIOS, 3), i(ModRegistries.RESINA, 2), i(ModRegistries.COMP_COMUM, 2)));
+        out.add(r(ModRegistries.PELES.get(3).get(), 1, i(Items.DIAMOND, 4), i(ModRegistries.BORRACHA, 4), i(ModRegistries.FIOS, 3), i(ModRegistries.RESINA, 2), i(ModRegistries.COMP_MELHORADO, 2)));
+        out.add(r(ModRegistries.PELES.get(4).get(), 1, i(ModRegistries.TITANIO, 6), i(ModRegistries.BORRACHA, 4), i(ModRegistries.FIOS, 4), i(ModRegistries.RESINA, 3), i(ModRegistries.COMP_ALTA, 2)));
+        out.add(r(ModRegistries.PELES.get(5).get(), 1, i(Items.NETHERITE_INGOT, 2), i(ModRegistries.LIGA_CARBONO, 2), i(ModRegistries.BORRACHA, 5), i(ModRegistries.FIOS, 4), i(ModRegistries.RESINA, 3), i(ModRegistries.COMP_ALTA, 3)));
+
         // componentes eletricos e mecanicos novos (v5.3.0)
         out.add(r(ModRegistries.TRANSFORMADOR.get(), 1, i(ModRegistries.BOBINA, 2), i(ModRegistries.CHAPA_ACO, 2), i(ModRegistries.FIOS, 1)));
         out.add(r(ModRegistries.CONTATOR.get(), 1, i(ModRegistries.BOBINA, 1), i(Items.COPPER_INGOT, 2), i(ModRegistries.PLASTICO, 1)));

@@ -91,7 +91,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         int tier = 0;
         var it = st.getItem();
         if (it instanceof com.sandevistanmod.logic.ExtItem e) {
-            if (com.sandevistanmod.data.SandevistanData.maxExtTier(e.slot()) > 1) tier = e.tier();
+            if (com.sandevistanmod.data.SandevistanData.maxExtTier(e.slot()) > 1 && e.slot() != com.sandevistanmod.data.SandevistanData.EXT_SKIN) tier = e.tier();
         } else if (it instanceof com.sandevistanmod.logic.ImplantItem i) {
             if (com.sandevistanmod.data.SandevistanData.slotHasTiers(i.slot())) tier = i.tier();
         } else if (it instanceof com.sandevistanmod.logic.SandevistanItem s) {

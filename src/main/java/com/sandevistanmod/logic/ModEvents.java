@@ -60,6 +60,15 @@ public final class ModEvents {
         }
     }
 
+    /** Implante de pele: reduz o dano recebido (nao reduz dano que ignora tudo, como o vazio e /kill). */
+    @SubscribeEvent
+    public static void skinResist(LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer sp) || e.getAmount() <= 0f) return;
+        int t = SandevistanData.get(sp).extTier(SandevistanData.EXT_SKIN);
+        if (t <= 0 || e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        e.setAmount(e.getAmount() * (1f - SandevistanData.SKIN_RESIST[t - 1]));
+    }
+
     /** Durabilidade dos chips: Artes Marciais perde 1 por golpe, Supressao de Dor 1 por dano recebido. */
     @SubscribeEvent
     public static void chipDamage(LivingIncomingDamageEvent e) {

@@ -59,6 +59,9 @@ public final class ToolClient {
             for (int i = 0; i < steel.length; i++) steel[i] = ModRegistries.FERRAMENTAS_ACO.get(i).get();
             // tridente e desenhado por nos (sem tinta)
             e.register((st, idx) -> idx == 0 ? 0xFFA9BCD0 : -1, steel[0], steel[1], steel[2], steel[3], steel[4], steel[5], steel[6], steel[8], steel[9]);
+            Item[] ti = new Item[ModRegistries.FERRAMENTAS_TITANIO.size()];
+            for (int i = 0; i < ti.length; i++) ti[i] = ModRegistries.FERRAMENTAS_TITANIO.get(i).get();
+            e.register((st, idx) -> idx == 0 ? 0xFF9098B8 : -1, ti);
             Item[] cy = new Item[ModRegistries.FERRAMENTAS_CIBER.size()];
             for (int i = 0; i < cy.length; i++) cy[i] = ModRegistries.FERRAMENTAS_CIBER.get(i).get();
             e.register((st, idx) -> idx == 0 ? 0xFF565B6E : -1, cy[0], cy[1], cy[2], cy[3], cy[4], cy[5], cy[6], cy[8]);

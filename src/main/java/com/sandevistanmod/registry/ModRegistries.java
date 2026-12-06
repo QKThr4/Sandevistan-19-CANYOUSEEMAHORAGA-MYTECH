@@ -318,6 +318,12 @@ public final class ModRegistries {
     public static final DeferredItem<Item> TRIDENTE_CIBER = ITEMS.register("tridente_ciber", com.sandevistanmod.tool.ModTools.CyTrident::new);
     public static final DeferredItem<Item> MACA_CIBER = ITEMS.register("maca_ciber", com.sandevistanmod.tool.ModTools.CyMace::new);
     /** Aco: espada, picareta, machado, pa, enxada, arco, besta, tridente, maca, flecha; Ciber: os mesmos 9 sem a flecha. */
+    public static final DeferredItem<Item> ESPADA_TITANIO = ITEMS.register("espada_titanio", com.sandevistanmod.tool.ModTools::titaniumSword);
+    public static final DeferredItem<Item> PICARETA_TITANIO = ITEMS.register("picareta_titanio", com.sandevistanmod.tool.ModTools::titaniumPick);
+    public static final DeferredItem<Item> MACHADO_TITANIO = ITEMS.register("machado_titanio", com.sandevistanmod.tool.ModTools::titaniumAxe);
+    public static final DeferredItem<Item> PA_TITANIO = ITEMS.register("pa_titanio", com.sandevistanmod.tool.ModTools::titaniumShovel);
+    public static final DeferredItem<Item> ENXADA_TITANIO = ITEMS.register("enxada_titanio", com.sandevistanmod.tool.ModTools::titaniumHoe);
+    public static final List<DeferredItem<Item>> FERRAMENTAS_TITANIO = List.of(ESPADA_TITANIO, PICARETA_TITANIO, MACHADO_TITANIO, PA_TITANIO, ENXADA_TITANIO);
     public static final List<DeferredItem<Item>> FERRAMENTAS_ACO = List.of(ESPADA_ACO, PICARETA_ACO, MACHADO_ACO, PA_ACO, ENXADA_ACO,
             ARCO_ACO, BESTA_ACO, TRIDENTE_ACO, MACA_ACO, FLECHA_ACO);
     public static final List<DeferredItem<Item>> FERRAMENTAS_CIBER = List.of(ESPADA_CIBER, PICARETA_CIBER, MACHADO_CIBER, PA_CIBER, ENXADA_CIBER,
@@ -405,8 +411,13 @@ public final class ModRegistries {
             out.add(ITEMS.register(tierId(base, t), () -> {
                 Item.Properties pr = new Item.Properties();
                 if (blade) pr.durability(SandevistanData.MANTIS_MAX); else pr.stacksTo(1);
-                pr.rarity(tier == 4 ? Rarity.EPIC : tier == 3 ? Rarity.RARE : Rarity.UNCOMMON);
-                if (tier == 4) pr.fireResistant();
+                if (slot == SandevistanData.EXT_SKIN) {
+                    pr.rarity(tier >= 5 ? Rarity.EPIC : tier >= 3 ? Rarity.RARE : Rarity.UNCOMMON);
+                    if (tier == 6) pr.fireResistant();
+                } else {
+                    pr.rarity(tier == 4 ? Rarity.EPIC : tier == 3 ? Rarity.RARE : Rarity.UNCOMMON);
+                    if (tier == 4) pr.fireResistant();
+                }
                 return new ExtItem(pr, slot, tier, eyeType, tip, a);
             }));
         }
@@ -438,6 +449,8 @@ public final class ModRegistries {
     public static final List<DeferredItem<ExtItem>> ADRENALINA = extTiers("adrenalina", SandevistanData.EXT_ADREN, 0, "tooltip.ext.adren", null);
     public static final List<DeferredItem<ExtItem>> BOMBA_SANGUE = extTiers("bomba_de_sangue", SandevistanData.EXT_BLOOD, 0, "tooltip.ext.blood", null);
     public static final List<DeferredItem<ExtItem>> MICRORROTORES = extTiers("microrrotores", SandevistanData.EXT_MICRO, 0, "tooltip.ext.micro", null);
+    public static final List<DeferredItem<ExtItem>> PELES = extTiers("implante_pele", SandevistanData.EXT_SKIN, 0, "tooltip.ext.skin",
+            new Object[][] {{10, 5}, {15, 6}, {20, 8}, {25, 10}, {30, 11}, {35, 12}});
     public static final List<DeferredItem<ExtItem>> REGULADOR = extTiers("regulador_dosagem", SandevistanData.EXT_DOSE, 0, "tooltip.ext.dose", null);
     /** Pares de olhos: indice 0 Zoom, 1 Tatico, 2 Laser, 3 Visao Noturna/Termica. */
     public static final List<List<DeferredItem<ExtItem>>> OLHOS = List.of(
@@ -478,6 +491,8 @@ public final class ModRegistries {
                 return MICRORROTORES.get(0).get();
             case SandevistanData.EXT_DOSE:
                 return REGULADOR.get(0).get();
+            case SandevistanData.EXT_SKIN:
+                return PELES.get(Math.min(i, PELES.size() - 1)).get();
             default:
                 return OLHOS.get(Math.max(1, Math.min(4, eyeType)) - 1).get(Math.min(i, 2)).get();
         }
@@ -657,6 +672,7 @@ public final class ModRegistries {
                         for (List<DeferredItem<Item>> mods : MODULOS) for (DeferredItem<Item> it : mods) out.accept(it.get());
                         out.accept(MOD_ENCANTO.get());
                         for (DeferredItem<Item> it : FERRAMENTAS_ACO) out.accept(it.get());
+                        for (DeferredItem<Item> it : FERRAMENTAS_TITANIO) out.accept(it.get());
                         for (DeferredItem<Item> it : FERRAMENTAS_CIBER) out.accept(it.get());
                         for (DeferredItem<BlockItem> it : ENERGY_ITEMS) out.accept(it.get());
                         out.accept(CABO_ITEM.get());
@@ -670,6 +686,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : MANTIS) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : INJETORES) out.accept(it.get());
+                        for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
                         for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
