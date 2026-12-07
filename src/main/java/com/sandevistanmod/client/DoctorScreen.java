@@ -330,7 +330,7 @@ public class DoctorScreen extends Screen {
             com.sandevistanmod.logic.ImplantCatalog.Entry en = stockEntry(i);
             buyImp[i].visible = en != null;
             buyImp[i].active = en != null && (stockMask & (1 << i)) == 0 && (creative()
-                    || count(Items.EMERALD) >= com.sandevistanmod.logic.ImplantCatalog.price(en, com.sandevistanmod.logic.ImplantCatalog.RIPPERDOC_MULT));
+                    || count(Items.EMERALD) >= com.sandevistanmod.logic.ImplantCatalog.ripperdocPrice(en));
         }
         if (buy3 != null) buy3.active = creative() || count(Items.EMERALD) >= SandevistanLogic.PILL_PRICE;
     }
@@ -608,7 +608,7 @@ public class DoctorScreen extends Screen {
                 gg.drawString(this.font, Tx.t("doc.shop.sold"), cx - 96, y + 8, 0x888888);
             } else {
                 shopRow(gg, cx, top + 184 + i * 36, en.copy(),
-                        com.sandevistanmod.logic.ImplantCatalog.price(en, com.sandevistanmod.logic.ImplantCatalog.RIPPERDOC_MULT));
+                        com.sandevistanmod.logic.ImplantCatalog.ripperdocPrice(en));
             }
         }
     }

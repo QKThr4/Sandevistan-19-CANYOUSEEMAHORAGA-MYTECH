@@ -27,6 +27,10 @@ public final class MeshModel {
     private static final Map<String, MeshModel> CACHE = new HashMap<>();
     private final List<Part> parts = new ArrayList<>();
 
+    public boolean isLoaded() {
+        return !parts.isEmpty();
+    }
+
     public static MeshModel get(String name) {
         return CACHE.computeIfAbsent(name, MeshModel::load);
     }

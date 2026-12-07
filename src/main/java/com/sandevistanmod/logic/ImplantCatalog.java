@@ -74,6 +74,11 @@ public final class ImplantCatalog {
         out.add(new Entry(st, load, tier, Math.max(0.3, 200.0 / (l * l * tier))));
     }
 
+    /** Preco no Ripperdoc: 3x a carga, +20 esmeraldas nos implantes de menos de 15% de carga. */
+    public static int ripperdocPrice(Entry e) {
+        return price(e, RIPPERDOC_MULT) + (e.load() < 15f ? 20 : 0);
+    }
+
     public static int price(Entry e, double mult) {
         return Math.max(1, (int) Math.round(e.load() * mult));
     }
@@ -134,7 +139,7 @@ public final class ImplantCatalog {
             int mask = boughtMask(p);
             if ((mask & (1 << idx)) != 0) return;
             Entry e = all().get(stock(p.server)[idx]);
-            int price = price(e, RIPPERDOC_MULT);
+            int price = ripperdocPrice(e);
             boolean creative = p.getAbilities().instabuild;
             if (!creative && SandevistanLogic.countEmeralds(p) < price) {
                 SandevistanLogic.bar(p, com.sandevistanmod.data.Tx.t(ChatFormatting.RED, "shop.noemerald", price));

@@ -23,6 +23,8 @@ public class BackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
             ResourceLocation.fromNamespaceAndPath(SandevistanMod.MODID, "textures/entity/sandevistan_back_zetatech.png"),
             ResourceLocation.fromNamespaceAndPath(SandevistanMod.MODID, "textures/entity/sandevistan_back_qiant.png")};
 
+    private static final String[] MESH = {"sandevistan", "falcon", "dynalar", "zetatech", "qiant"};
+
     public BackLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
     }
@@ -34,10 +36,18 @@ public class BackLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
         int code = ClientState.get(player.getUUID());
         if ((code & 1) == 0 || player.isInvisible() || player.isSpectator()) return;
 
-        VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(
-                TEX[Math.min(TEX.length - 1, (code >> 14) & 7)]));
+        int variant = Math.min(TEX.length - 1, (code >> 14) & 7);
+        VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(TEX[variant]));
         poseStack.pushPose();
         this.getParentModel().body.translateAndRotate(poseStack);
+        MeshModel mesh = MeshModel.get("sandevistan_back_" + MESH[variant]);
+        if (mesh.isLoaded()) {
+            // modelo 3D de cada Sandevistan; com peitoral ele sobe um pouco para ficar por cima da armadura
+            if (!player.getItemBySlot(EquipmentSlot.CHEST).isEmpty()) poseStack.translate(0f, 0f, 0.9f / 16.0f);
+            mesh.render(poseStack, buffer, (code & 2) != 0 ? LightTexture.FULL_BRIGHT : packedLight);
+            poseStack.popPose();
+            return;
+        }
         PoseStack.Pose pose = poseStack.last();
         // a placa de peito do armor chega a z = 3: sem armor fica colada no corpo, com armor fica por cima
         float z = (player.getItemBySlot(EquipmentSlot.CHEST).isEmpty() ? 2.45f : 3.1f) / 16.0f;
