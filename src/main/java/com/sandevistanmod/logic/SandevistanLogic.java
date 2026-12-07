@@ -56,8 +56,7 @@ public final class SandevistanLogic {
         Boost[] b = BOOSTS[v.ordinal()];
         if (b == null) {
             b = new Boost[] {
-                    new Boost(Attributes.JUMP_STRENGTH, rl("jump"), v.jumpAdd(), AttributeModifier.Operation.ADD_VALUE),
-                    new Boost(Attributes.GRAVITY, rl("gravity"), v.gravityAdd(), AttributeModifier.Operation.ADD_VALUE),
+                    // pulo, gravidade e velocidade NAO sao mais compensados: o cliente simula o jogador em sub-passos (ClientGameEvents.subStep)
                     new Boost(Attributes.ATTACK_SPEED, rl("attack_speed"), v.factor() - 1.0,
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
                     new Boost(Attributes.BLOCK_BREAK_SPEED, rl("break_speed"), v.speedMult() - 1.0,
@@ -904,7 +903,6 @@ public final class SandevistanLogic {
                 inst.addTransientModifier(new AttributeModifier(b.id(), b.amount(), b.op()));
             }
         }
-        ensure(p, MobEffects.MOVEMENT_SPEED, 100, 200, v.speedAmp(), true);
         if (v.resist >= 0) ensure(p, MobEffects.DAMAGE_RESISTANCE, 100, 200, v.resist, true);
         ensure(p, MobEffects.NIGHT_VISION, 300, 400, 0);
         if (v.strength >= 0) ensure(p, MobEffects.DAMAGE_BOOST, 100, 200, v.strength);
