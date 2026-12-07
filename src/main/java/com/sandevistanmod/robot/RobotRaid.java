@@ -106,7 +106,7 @@ public final class RobotRaid {
         t.putLong(TAG_UNTIL, now + secs * 20L);
         int cd = t.getInt(TAG_TIER) == 2 ? 25 : 30;
         t.putLong(TAG_READY, now + (secs + cd) * 20L);
-        le.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, secs * 20, 3, false, false));
+        if (!(le instanceof RoboCreeper)) le.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, secs * 20, 3, false, false));
         le.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, secs * 20, 1, false, false));
         if (le.level() instanceof ServerLevel sl) {
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.LARGE_SMOKE, le.getX(), le.getY() + 1.0, le.getZ(), 8, 0.3, 0.5, 0.3, 0.02);

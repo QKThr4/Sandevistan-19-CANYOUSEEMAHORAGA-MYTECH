@@ -112,6 +112,8 @@
   "sandevistan.doc.btn.back": "< Voltar",
   "sandevistan.doc.btn.buy": "Comprar",
   "sandevistan.doc.place": "Arrasta um implante do inventário até um slot",
+  "sandevistan.doc.shop.implants": "Implantes à venda (renova em %s dias)",
+  "sandevistan.doc.shop.sold": "Esgotado",
   "sandevistan.doc.shop.have": "Tens %s esmeraldas",
   "sandevistan.shop.noemerald": "Precisas de %s esmeraldas.",
   "sandevistan.shop.bought": "Compra feita.",

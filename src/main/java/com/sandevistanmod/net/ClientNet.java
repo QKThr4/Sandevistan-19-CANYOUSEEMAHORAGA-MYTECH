@@ -10,6 +10,10 @@ public final class ClientNet {
         net.minecraft.client.Minecraft.getInstance().setScreen(new com.sandevistanmod.client.DoctorScreen());
     }
 
+    public static void shopStock(ShopStockPayload p) {
+        com.sandevistanmod.client.DoctorScreen.setStock(new int[] {p.a(), p.b(), p.c()}, p.mask(), p.days());
+    }
+
     public static void handleSync(SyncPayload payload) {
         ClientData.DATA.deserializeNBT(RegistryAccess.EMPTY, payload.tag());
     }

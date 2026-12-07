@@ -16,6 +16,9 @@ import net.minecraft.world.phys.Vec3;
 
 /** Raio eletrico disparado pelos robos: reto, sem gravidade, causa dano magico. */
 public class ElectricBolt extends ThrowableProjectile {
+    /** Mesmo dano de uma flecha de esqueleto; bloqueavel por escudo e reduzido por armadura. */
+    private static final float DAMAGE = 3.0f;
+
     public ElectricBolt(EntityType<? extends ThrowableProjectile> type, Level level) {
         super(type, level);
     }
@@ -53,7 +56,7 @@ public class ElectricBolt extends ThrowableProjectile {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
-        if (!level().isClientSide) result.getEntity().hurt(damageSources().indirectMagic(this, getOwner()), 4.0f);
+        if (!level().isClientSide) result.getEntity().hurt(damageSources().thrown(this, getOwner()), DAMAGE);
     }
 
     @Override

@@ -34,6 +34,14 @@ public final class Net {
                         SandevistanLogic.doctorAction(sp, payload.action());
                     }
                 }));
+        reg.playToClient(ShopStockPayload.TYPE, ShopStockPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> ClientNet.shopStock(payload)));
+        reg.playToServer(ShopBuyPayload.TYPE, ShopBuyPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) {
+                        com.sandevistanmod.logic.ImplantCatalog.buy(sp, payload.slot());
+                    }
+                }));
         reg.playToServer(BenchFillPayload.TYPE, BenchFillPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player().containerMenu instanceof com.sandevistanmod.bench.BenchMenu m) {

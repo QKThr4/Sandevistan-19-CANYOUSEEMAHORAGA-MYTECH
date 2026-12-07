@@ -16,7 +16,7 @@ public class RoboZombie extends Zombie {
 
     public static AttributeSupplier.Builder attrs() {
         return Zombie.createAttributes().add(Attributes.MAX_HEALTH, 30.0).add(Attributes.ARMOR, 4.0)
-                .add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0.0);
+                .add(Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0.0);
     }
 
     @Override
