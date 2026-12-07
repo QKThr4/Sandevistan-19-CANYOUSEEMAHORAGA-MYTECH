@@ -82,7 +82,7 @@ public class SandevistanScreen extends Screen {
                 .bounds(bx + 176, y + 222, 86, 20).build()));
         page0.add(addRenderableWidget(Button.builder(Tx.t("btn.close"), b -> onClose())
                 .bounds(bx + 264, y + 222, 86, 20).build()));
-        volSlider = addRenderableWidget(new net.minecraft.client.gui.components.AbstractSliderButton(bx, y + 246, 350, 20,
+        volSlider = addRenderableWidget(new net.minecraft.client.gui.components.AbstractSliderButton(bx, y + 246, 170, 20,
                 volLabel(ClientLayout.musicVol), ClientLayout.musicVol) {
             @Override
             protected void updateMessage() {
@@ -95,7 +95,16 @@ public class SandevistanScreen extends Screen {
                 ClientLayout.save();
             }
         });
+        page0.add(addRenderableWidget(Button.builder(introLabel(), b -> {
+                    ClientLayout.nextIntro();
+                    b.setMessage(introLabel());
+                })
+                .bounds(bx + 174, y + 246, 176, 20).build()));
         updateWidgets();
+    }
+
+    private static Component introLabel() {
+        return Tx.t("btn.intro", Tx.t("intro." + ClientLayout.intro));
     }
 
     private net.minecraft.client.gui.components.AbstractSliderButton volSlider;

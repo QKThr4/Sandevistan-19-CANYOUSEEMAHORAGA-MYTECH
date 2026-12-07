@@ -210,7 +210,11 @@ public final class Quests {
     /** Tier de craft exigido para este item (1 se nao for implante de tier). */
     public static int needed(ItemStack st) {
         Item it = st.getItem();
-        if (it instanceof ExtItem e) return e.tier();
+        if (it instanceof ExtItem e) {
+            // peles: ferro e chumbo livres, aco e diamante pedem a licenca II, titanio e netherite a III
+            if (e.slot() == com.sandevistanmod.data.SandevistanData.EXT_SKIN) return (e.tier() + 1) / 2;
+            return e.tier();
+        }
         if (it instanceof ImplantItem im) return im.tier();
         if (it instanceof ChipItem c) return c.tier();
         if (it instanceof MedTier m) return m.tier();

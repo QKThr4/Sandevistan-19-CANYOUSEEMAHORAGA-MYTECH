@@ -862,12 +862,10 @@ public final class SandevistanLogic {
 
     private static void activate(ServerPlayer p, SandevistanData d) {
         d.active = true;
-        if (!d.introSeen) {
-            d.introSeen = true;
-            // o video da primeira vez e so do Militech Apogee
-            if (d.variant == 0) {
-                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.sandevistanmod.net.IntroPayload());
-            }
+        d.introSeen = true;
+        // a animacao do Militech Apogee toca toda vez que liga (o jogador escolhe normal, rapida ou nenhuma na aba J)
+        if (d.variant == 0) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.sandevistanmod.net.IntroPayload());
         }
         // ligar (qualquer Sandevistan) gasta 5 de Mente ATUAL
         d.useMind(ACTIVATE_COST);

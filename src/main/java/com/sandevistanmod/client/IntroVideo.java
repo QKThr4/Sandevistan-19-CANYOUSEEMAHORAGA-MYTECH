@@ -15,6 +15,7 @@ public final class IntroVideo {
 
     private static final int FRAMES = 38;
     private static final double FPS = 30.0;
+    private static double speed = 1.0;
     private static final int TEX_W = 854;
     private static final int TEX_H = 480;
     private static final ResourceLocation[] TEX = new ResourceLocation[FRAMES];
@@ -29,6 +30,8 @@ public final class IntroVideo {
     private static long startNanos = -1L;
 
     public static void start() {
+        if (ClientLayout.intro == 2) return;
+        speed = ClientLayout.intro == 1 ? 2.0 : 1.0;
         Minecraft mc = Minecraft.getInstance();
         try {
             for (ResourceLocation rl : TEX) mc.getTextureManager().getTexture(rl);
@@ -45,7 +48,7 @@ public final class IntroVideo {
     public static void render(GuiGraphics gg, DeltaTracker delta) {
         if (startNanos < 0L) return;
         double t = (System.nanoTime() - startNanos) / 1.0e9;
-        int frame = (int) (t * FPS);
+        int frame = (int) (t * FPS * speed);
         if (frame >= FRAMES) {
             startNanos = -1L;
             return;

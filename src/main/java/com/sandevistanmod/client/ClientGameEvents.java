@@ -46,6 +46,7 @@ public final class ClientGameEvents {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post e) {
+        syncWalkAnimation();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             wasActive = false;
@@ -195,6 +196,24 @@ public final class ClientGameEvents {
         e.setRoll(e.getRoll() + PsychosisFx.shake(psy, 90.0) * 0.8f);
         e.setPitch(e.getPitch() + PsychosisFx.shake(psy, 57.0) * 0.4f);
         e.setYaw(e.getYaw() + PsychosisFx.shake(psy, 73.0) * 0.4f);
+    }
+
+    /**
+     * Com o tempo lento os ticks do cliente ficam raros e a animacao de andar (que avanca por tick) parece em camera lenta
+     * mesmo com o jogador correndo. Para quem esta com o Sandevistan ligado, adianta a animacao na mesma proporcao.
+     */
+    private static void syncWalkAnimation() {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.level == null || mc.isPaused()) return;
+        float rate = mc.level.tickRateManager().tickrate();
+        if (rate >= 19.5f) return;
+        int extra = Math.min(8, Math.round(20f / Math.max(1f, rate)) - 1);
+        if (extra <= 0) return;
+        for (net.minecraft.client.player.AbstractClientPlayer pl : mc.level.players()) {
+            if ((ClientState.get(pl.getUUID()) & 2) == 0) continue;
+            float sp = pl.walkAnimation.speed();
+            for (int i = 0; i < extra; i++) pl.walkAnimation.update(sp, 0f);
+        }
     }
 
     /** Ao sair do mundo, limpa o estado do cliente para nao vazar para o proximo mundo. */
