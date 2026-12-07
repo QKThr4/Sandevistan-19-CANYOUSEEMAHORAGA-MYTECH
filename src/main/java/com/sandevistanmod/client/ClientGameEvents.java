@@ -41,7 +41,7 @@ public final class ClientGameEvents {
 
     /** Soma na velocidade vertical por tick para cancelar a gravidade extra dentro da agua (gravidade extra / 16). */
     private static double waterGravityFix() {
-        return 0.0;
+        return ClientData.DATA.variant().gravityAdd() / 16.0;
     }
 
     @SubscribeEvent
@@ -109,33 +109,12 @@ public final class ClientGameEvents {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || e.getEntity() != mc.player || !ClientState.active(mc.player.getUUID())) return;
         for (int i = 0; i < extraTicks(); i++) mc.player.getCooldowns().tick();
-        subStep(mc);
         if (mc.player.isInWater() && !mc.player.getAbilities().flying) {
             Vec3 m = mc.player.getDeltaMovement();
             double y = m.y + waterGravityFix();
             if (mc.options.keyJump.isDown()) y = Math.min(0.6, Math.max(y, 0.0) + 0.3);
             else if (mc.options.keyShift.isDown()) y = Math.max(-0.6, y - 0.2);
             mc.player.setDeltaMovement(m.x, y, m.z);
-        }
-    }
-
-    private static boolean stepping;
-
-    /**
-     * Com o tick lento o jogador anda por cliente: roda a fisica dele varias vezes por tick lento
-     * (sub-passos) para ele se mover na velocidade normal em tempo real. O pacote de posicao sai depois disso.
-     */
-    private static void subStep(Minecraft mc) {
-        if (stepping) return;
-        var pl = mc.player;
-        float rate = mc.level.tickRateManager().tickrate();
-        if (rate >= 19.5f || pl.isPassenger() || pl.isFallFlying() || pl.isSpectator()) return;
-        int extra = Math.min(12, Math.round(20f / Math.max(1f, rate)) - 1);
-        stepping = true;
-        try {
-            for (int i = 0; i < extra; i++) pl.aiStep();
-        } finally {
-            stepping = false;
         }
     }
 
