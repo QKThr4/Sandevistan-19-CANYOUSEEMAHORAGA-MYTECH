@@ -446,6 +446,9 @@ public final class ModRegistries {
             new Object[][] {{8, 35}, {12, 30}, {16, 25}});
     public static final List<DeferredItem<ExtItem>> RESPIRACAO = extTiers("respiracao_aquatica", SandevistanData.EXT_BREATH, 0, "tooltip.ext.breath",
             new Object[][] {{com.sandevistanmod.data.Tx.t("breath.x2")}, {com.sandevistanmod.data.Tx.t("breath.x5")}, {com.sandevistanmod.data.Tx.t("breath.inf")}});
+    /** Pulmao Reforcado: ocupa o mesmo encaixe da Respiracao Aquatica (o jogador escolhe um dos dois). */
+    public static final List<DeferredItem<ExtItem>> PULMAO = extTiers("pulmao_reforcado", SandevistanData.EXT_BREATH, 1, "tooltip.ext.lung",
+            new Object[][] {{5, 10}, {10, 20}, {15, 30}});
     public static final List<DeferredItem<ExtItem>> ADRENALINA = extTiers("adrenalina", SandevistanData.EXT_ADREN, 0, "tooltip.ext.adren", null);
     public static final List<DeferredItem<ExtItem>> BOMBA_SANGUE = extTiers("bomba_de_sangue", SandevistanData.EXT_BLOOD, 0, "tooltip.ext.blood", null);
     public static final List<DeferredItem<ExtItem>> MICRORROTORES = extTiers("microrrotores", SandevistanData.EXT_MICRO, 0, "tooltip.ext.micro", null);
@@ -482,6 +485,7 @@ public final class ModRegistries {
             case SandevistanData.EXT_INJECTOR:
                 return INJETORES.get(Math.min(i, INJETORES.size() - 1)).get();
             case SandevistanData.EXT_BREATH:
+                if (eyeType == 1) return PULMAO.get(Math.min(i, PULMAO.size() - 1)).get();
                 return RESPIRACAO.get(Math.min(i, RESPIRACAO.size() - 1)).get();
             case SandevistanData.EXT_ADREN:
                 return ADRENALINA.get(0).get();
@@ -494,7 +498,7 @@ public final class ModRegistries {
             case SandevistanData.EXT_SKIN:
                 return PELES.get(Math.min(i, PELES.size() - 1)).get();
             default:
-                return OLHOS.get(Math.max(1, Math.min(4, eyeType)) - 1).get(Math.min(i, 2)).get();
+                return OLHOS.get(Math.max(1, Math.min(4, eyeType)) - 1).get(Math.min(i, eyeType == 4 ? 0 : 2)).get();
         }
     }
 
@@ -687,11 +691,11 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : INJETORES) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
-                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
+                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());
-                        for (List<DeferredItem<ExtItem>> eyes : OLHOS) for (DeferredItem<ExtItem> it : eyes) out.accept(it.get());
+                        for (int ei = 0; ei < OLHOS.size(); ei++) for (int et = 0; et < (ei == 3 ? 1 : OLHOS.get(ei).size()); et++) out.accept(OLHOS.get(ei).get(et).get());
                         for (DeferredItem<Item> it : ROBOT_EGGS) out.accept(it.get());
                         for (DeferredItem<BatteryItem> it : BATERIAS) out.accept(BatteryItem.empty(it.get()));
                         for (DeferredItem<Item> it : List.of(SUCATA, LINGOTE_ACO, CARBONO, COMP_COMUM, COMP_MELHORADO, COMP_ALTA, ENGRENAGENS, FIOS,

@@ -48,10 +48,20 @@ public final class ImplantCatalog {
                 add(out, new ItemStack(ModRegistries.extItem(e, t, 0)), SandevistanData.extLoad(e, t, 0), t);
             }
         }
+        for (int t = 1; t <= 3; t++) {
+            add(out, new ItemStack(ModRegistries.extItem(SandevistanData.EXT_BREATH, t, 1)),
+                    SandevistanData.extLoad(SandevistanData.EXT_BREATH, t, 1), t);
+        }
         for (int type = 1; type <= 4; type++) {
-            for (int t = 1; t <= 3; t++) {
+            for (int t = 1; t <= (type == 4 ? 1 : 3); t++) {
                 add(out, new ItemStack(ModRegistries.extItem(SandevistanData.EXT_EYE, t, type)),
                         SandevistanData.extLoad(SandevistanData.EXT_EYE, t, type), t);
+            }
+        }
+        // os Sandevistans (5 modelos x 4 tiers) tambem entram, mas sao bem raros
+        for (int v = 0; v < 5; v++) {
+            for (int t = 1; t <= 4; t++) {
+                out.add(new Entry(new ItemStack(ModRegistries.sandevistanItem(v, t)), SandevistanData.sandLoad(v, t), t, 0.06 / t));
             }
         }
         list = out;

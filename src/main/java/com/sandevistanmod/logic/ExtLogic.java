@@ -61,6 +61,8 @@ public final class ExtLogic {
         SandevistanData d = SandevistanData.get(p);
         if (slot < 0 || slot >= SandevistanData.EXT_COUNT || tier < 1 || tier > SandevistanData.maxExtTier(slot)) return;
         if (slot == SandevistanData.EXT_EYE && (eyeType < 1 || eyeType > 4)) return;
+        if (slot == SandevistanData.EXT_EYE && eyeType == 4 && tier > 1) return;
+        if (slot == SandevistanData.EXT_BREATH && (eyeType < 0 || eyeType > 1)) return;
         if (d.ext[slot] != 0) {
             SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "already"));
             return;
@@ -98,6 +100,7 @@ public final class ExtLogic {
             d.eyeType = eyeType;
             d.eyeOn = false;
         }
+        if (slot == SandevistanData.EXT_BREATH) d.lungType = eyeType;
         SandevistanLogic.send(p, d);
         SandevistanLogic.bar(p, Tx.t(ChatFormatting.GREEN, "implanted.short"));
         RipperdocTalk.afterImplant(p, d);
@@ -133,7 +136,7 @@ public final class ExtLogic {
     /** Tira o implante e devolve o item ao inventario (sem mensagens). */
     static void refundRemove(ServerPlayer p, int slot) {
         SandevistanData d = SandevistanData.get(p);
-        ItemStack back = new ItemStack(ModRegistries.extItem(slot, d.ext[slot], d.eyeType));
+        ItemStack back = new ItemStack(ModRegistries.extItem(slot, d.ext[slot], d.sub(slot)));
         if (slot == SandevistanData.EXT_MANTIS_R || slot == SandevistanData.EXT_MANTIS_L) {
             int dur = d.mantisDur[slot == SandevistanData.EXT_MANTIS_R ? 0 : 1];
             back.setDamageValue(SandevistanData.MANTIS_MAX - Math.max(0, dur));
@@ -146,6 +149,7 @@ public final class ExtLogic {
             d.laserCharge = 0f;
             if (!d.active) p.removeEffect(MobEffects.NIGHT_VISION);
         }
+        if (slot == SandevistanData.EXT_BREATH) d.lungType = 0;
         if (slot == SandevistanData.EXT_XRAY) d.xrayOn = 0f;
     }
 
@@ -364,7 +368,9 @@ public final class ExtLogic {
         glide(p, d, dt);
         glideOne(p, d, dt);
         circulatoryTick(p, d, dt);
+        legacyEye(p, d);
         breathTick(p, d);
+        lungTick(p, d);
         eyeTick(p, d, dt);
         laserTick(p, d, dt);
         d.useShown = Math.round(d.feRate);
@@ -728,7 +734,7 @@ public final class ExtLogic {
 
     /** Respiracao Aquatica: ar dura 2x / 5x mais (tier I / II) ou nunca acaba (tier III). */
     private static void breathTick(ServerPlayer p, SandevistanData d) {
-        int t = d.extTier(SandevistanData.EXT_BREATH);
+        int t = d.lungType == 0 ? d.extTier(SandevistanData.EXT_BREATH) : 0;
         if (t == 0) {
             d.lastAir = -999;
             d.airAcc = 0;
@@ -745,6 +751,48 @@ public final class ExtLogic {
             p.setAirSupply(d.lastAir - real);
         }
         d.lastAir = p.getAirSupply();
+    }
+
+    /** Pulmao Reforcado: mais velocidade e menos gasto de fome. */
+    private static void lungTick(ServerPlayer p, SandevistanData d) {
+        int t = d.lungType == 1 ? d.extTier(SandevistanData.EXT_BREATH) : 0;
+        SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, rl("lung_speed"),
+                t == 0 ? 0 : SandevistanData.LUNG_SPEED[Math.min(2, t - 1)],
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, t != 0);
+        net.minecraft.world.food.FoodData fd = p.getFoodData();
+        float ex = fd.getExhaustionLevel();
+        if (t != 0 && d.lastExh >= 0f && ex > d.lastExh) {
+            float cut = (ex - d.lastExh) * SandevistanData.LUNG_HUNGER[Math.min(2, t - 1)];
+            fd.setExhaustion(Math.max(d.lastExh, ex - cut));
+        }
+        d.lastExh = fd.getExhaustionLevel();
+    }
+
+    /** Olhos de Visao: so existe o tier I. Quem tinha tier II ou III recebe os materiais de volta (o implante continua, como tier I). */
+    private static void legacyEye(ServerPlayer p, SandevistanData d) {
+        if (p.tickCount % 20 != 0) return;
+        boolean changed = false;
+        if (d.ext[SandevistanData.EXT_EYE] > 1 && d.eyeType == 4) {
+            giveEyeRefund(p, d.ext[SandevistanData.EXT_EYE]);
+            d.ext[SandevistanData.EXT_EYE] = 1;
+            changed = true;
+        }
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            ItemStack st = p.getInventory().getItem(i);
+            if (st.getItem() instanceof ExtItem x && x.slot() == SandevistanData.EXT_EYE && x.eyeType() == 4 && x.tier() > 1) {
+                int n = st.getCount();
+                p.getInventory().setItem(i, ItemStack.EMPTY);
+                for (int k = 0; k < n; k++) {
+                    giveEyeRefund(p, x.tier());
+                    SandevistanLogic.give(p, new ItemStack(ModRegistries.OLHOS.get(3).get(0).get()));
+                }
+            }
+        }
+        if (changed) SandevistanLogic.send(p, d);
+    }
+
+    private static void giveEyeRefund(ServerPlayer p, int tier) {
+        for (ItemStack st : com.sandevistanmod.bench.BenchRecipes.eyeNightRefund(tier)) SandevistanLogic.give(p, st);
     }
 
     /** Botas: planar ao cair de longe (efeito de queda lenta), gastando energia. */

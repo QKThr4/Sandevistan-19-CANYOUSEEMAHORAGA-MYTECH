@@ -38,6 +38,11 @@ public class DoctorScreen extends Screen {
     }
     /** Tipo do par de olhos colocado no encaixe de olhos (1 a 4). */
     private int placedEye = 1;
+    private int placedLung;
+
+    private int subOf(int e) {
+        return e == SandevistanData.EXT_EYE ? placedEye : e == SandevistanData.EXT_BREATH ? placedLung : 0;
+    }
     private ItemStack carried = ItemStack.EMPTY;
     private Button implantBtn;
     private Button removeBtn;
@@ -90,7 +95,7 @@ public class DoctorScreen extends Screen {
 
     /** Item que o encaixe consome agora (com o tier colocado). */
     private net.minecraft.world.item.Item itemFor(int slot) {
-        if (isExt(slot)) return ModRegistries.extItem(extIdx(slot), placedTier[slot], placedEye);
+        if (isExt(slot)) return ModRegistries.extItem(extIdx(slot), placedTier[slot], subOf(extIdx(slot)));
         return SandevistanLogic.implantItem(slot, slot == SandevistanData.SLOT_BACK ? sandVar() : 0, placedTier[slot]);
     }
 
@@ -131,7 +136,7 @@ public class DoctorScreen extends Screen {
         for (int s = 0; s < SandevistanData.SLOT_COUNT; s++) if ((pendingMask() & (1 << s)) != 0) sum += SandevistanData.slotPrice(s, placedVar, placedTier[s]);
         for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
             int s = SandevistanData.SLOT_COUNT + e;
-            if (placed[s] && ClientData.DATA.ext[e] == 0) sum += SandevistanData.extCost(e, placedTier[s], placedEye);
+            if (placed[s] && ClientData.DATA.ext[e] == 0) sum += SandevistanData.extCost(e, placedTier[s], subOf(e));
         }
         return sum;
     }
@@ -146,7 +151,7 @@ public class DoctorScreen extends Screen {
         }
         for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
             int s = SandevistanData.SLOT_COUNT + e;
-            if (placed[s] && ClientData.DATA.ext[e] == 0) sum += SandevistanData.extLoad(e, placedTier[s], placedEye);
+            if (placed[s] && ClientData.DATA.ext[e] == 0) sum += SandevistanData.extLoad(e, placedTier[s], subOf(e));
         }
         return sum;
     }
@@ -159,6 +164,7 @@ public class DoctorScreen extends Screen {
         if (st.isEmpty()) return false;
         if (isExt(slot)) {
             if (!(st.getItem() instanceof com.sandevistanmod.logic.ExtItem x)) return false;
+            if (x.slot() == SandevistanData.EXT_EYE && x.eyeType() == 4 && x.tier() > 1) return false;
             int e = extIdx(slot);
             if (e == SandevistanData.EXT_BOOT_R || e == SandevistanData.EXT_BOOT_L) {
                 return x.slot() == SandevistanData.EXT_BOOT_R;
@@ -234,7 +240,7 @@ public class DoctorScreen extends Screen {
                             int s = SandevistanData.SLOT_COUNT + e;
                             if (placed[s] && ClientData.DATA.ext[e] == 0) {
                                 PacketDistributor.sendToServer(new DoctorActionPayload(
-                                        com.sandevistanmod.logic.ExtLogic.installCode(e, placedTier[s], e == SandevistanData.EXT_EYE ? placedEye : 0)));
+                                        com.sandevistanmod.logic.ExtLogic.installCode(e, placedTier[s], subOf(e))));
                             }
                         }
                     })
@@ -408,6 +414,7 @@ public class DoctorScreen extends Screen {
             if (isExt(s) && carried.getItem() instanceof com.sandevistanmod.logic.ExtItem x) {
                 placedTier[s] = x.tier();
                 if (extIdx(s) == SandevistanData.EXT_EYE) placedEye = x.eyeType();
+                if (extIdx(s) == SandevistanData.EXT_BREATH) placedLung = x.eyeType();
             } else {
                 placedTier[s] = s == SandevistanData.SLOT_BACK && carried.getItem() instanceof com.sandevistanmod.logic.SandevistanItem si ? si.tier()
                         : !isExt(s) && SandevistanData.slotHasTiers(s) ? SandevistanLogic.tierOfStack(carried) : 1;
@@ -498,7 +505,7 @@ public class DoctorScreen extends Screen {
     }
 
     private ItemStack shownStack(int s) {
-        if (isExt(s)) return new ItemStack(ModRegistries.extItem(extIdx(s), shownTier(s), shownEye()));
+        if (isExt(s)) return new ItemStack(ModRegistries.extItem(extIdx(s), shownTier(s), ClientData.DATA.ext[extIdx(s)] != 0 ? ClientData.DATA.sub(extIdx(s)) : subOf(extIdx(s))));
         return new ItemStack(SandevistanLogic.implantItem(s, shownVar(s), shownTier(s)));
     }
 

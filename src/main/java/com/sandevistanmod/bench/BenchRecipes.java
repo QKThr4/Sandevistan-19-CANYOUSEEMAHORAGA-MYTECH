@@ -47,6 +47,25 @@ public final class BenchRecipes {
         return new Recipe(Arrays.asList(in), new ItemStack(out.asItem(), n));
     }
 
+    /** Materiais de volta de quem tinha Olhos de Visao tier II (2) ou III (3), sem contar o implante do tier anterior. */
+    public static List<ItemStack> eyeNightRefund(int tier) {
+        List<ItemStack> out = new ArrayList<>();
+        if (tier >= 2) {
+            out.add(new ItemStack(ModRegistries.WAFER.get(), 1));
+            out.add(new ItemStack(ModRegistries.COMP_MELHORADO.get(), 2));
+            out.add(new ItemStack(ModRegistries.FLUIDO.get(), 1));
+            out.add(new ItemStack(Items.SPIDER_EYE, 1));
+        }
+        if (tier >= 3) {
+            out.add(new ItemStack(ModRegistries.COMP_ALTA.get(), 2));
+            out.add(new ItemStack(ModRegistries.PLACA.get(), 2));
+            out.add(new ItemStack(ModRegistries.NUCLEO_COMP.get(), 1));
+            out.add(new ItemStack(Items.SPIDER_EYE, 1));
+            out.add(new ItemStack(ModRegistries.CHIP.get(), 1));
+        }
+        return out;
+    }
+
     private static Req[] join(Req first, Req... rest) {
         Req[] out = new Req[rest.length + 1];
         out[0] = first;
@@ -132,7 +151,7 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.PELES.get(2).get(), 1, i(ModRegistries.LINGOTE_ACO, 6), i(ModRegistries.BORRACHA, 3), i(ModRegistries.FIOS, 3), i(ModRegistries.RESINA, 2), i(ModRegistries.COMP_COMUM, 2)));
         out.add(r(ModRegistries.PELES.get(3).get(), 1, i(Items.DIAMOND, 4), i(ModRegistries.BORRACHA, 4), i(ModRegistries.FIOS, 3), i(ModRegistries.RESINA, 2), i(ModRegistries.COMP_MELHORADO, 2)));
         out.add(r(ModRegistries.PELES.get(4).get(), 1, i(ModRegistries.TITANIO, 6), i(ModRegistries.BORRACHA, 4), i(ModRegistries.FIOS, 4), i(ModRegistries.RESINA, 3), i(ModRegistries.COMP_ALTA, 2)));
-        out.add(r(ModRegistries.PELES.get(5).get(), 1, i(Items.NETHERITE_INGOT, 2), i(ModRegistries.LIGA_CARBONO, 2), i(ModRegistries.BORRACHA, 5), i(ModRegistries.FIOS, 4), i(ModRegistries.RESINA, 3), i(ModRegistries.COMP_ALTA, 3)));
+        out.add(r(ModRegistries.PELES.get(5).get(), 1, i(Items.NETHERITE_INGOT, 2), i(ModRegistries.LIGA_CARBONO, 2), i(ModRegistries.BORRACHA, 5), i(ModRegistries.FIOS, 4), i(ModRegistries.RESINA, 3), i(ModRegistries.COMP_ALTA, 2)));
 
         // componentes eletricos e mecanicos novos (v5.3.0)
         out.add(r(ModRegistries.TRANSFORMADOR.get(), 1, i(ModRegistries.BOBINA, 2), i(ModRegistries.CHAPA_ACO, 2), i(ModRegistries.FIOS, 1)));
@@ -193,7 +212,7 @@ public final class BenchRecipes {
         // olhos: tiers II e III
         Req[][] eyeT2 = {{cristal, melh2, servo}, {placa2, melh2, fios2}, {cap2, melh2, fluido}, {cristal, melh2, fluido}};
         Req[][] eyeT3 = {{cristal2, alta2, placa}, {alta2, cap2, nucleo}, {alta3, cap2, nucleo}, {alta2, placa2, nucleo}};
-        for (int e = 0; e < 4; e++) {
+        for (int e = 0; e < 3; e++) { // a Visao Noturna/Termica (indice 3) so tem o tier I
             List<Req> two = new java.util.ArrayList<>();
             two.add(i(ModRegistries.OLHOS.get(e).get(0).get(), 1));
             two.addAll(Arrays.asList(eyeT2[e]));
@@ -220,10 +239,10 @@ public final class BenchRecipes {
         // Reator Arc (peito): I = Nucleo Estelar; II/III/IV pedem mais estrelas e pecas dificeis
         out.add(r(ModRegistries.REATORES.get(0).get(), 1, estelar, matriz, i(ModRegistries.LIGA, 3), i(ModRegistries.FLUIDO, 2), i(ModRegistries.TRANSFORMADOR, 1), i(ModRegistries.CONTATOR, 1), fus));
         out.add(r(ModRegistries.REATORES.get(1).get(), 1, i(ModRegistries.REATORES.get(0).get(), 1), estrela, bobina, matriz));
-        out.add(r(ModRegistries.REATORES.get(2).get(), 1, i(ModRegistries.REATORES.get(1).get(), 1), estrela, sinal,
+        out.add(r(ModRegistries.REATORES.get(2).get(), 1, i(ModRegistries.REATORES.get(1).get(), 1), estrela,
                 i(ModRegistries.BOBINA_SUPER, 2), i(ModRegistries.MATRIZ_CONTENCAO, 2)));
         out.add(r(ModRegistries.REATORES.get(3).get(), 1, i(ModRegistries.REATORES.get(2).get(), 1), i(ModRegistries.NUCLEO_ESTELAR, 2),
-                i(ModRegistries.BOBINA_SUPER, 2), i(ModRegistries.MATRIZ_CONTENCAO, 2), alta3));
+                i(ModRegistries.BOBINA_SUPER, 2), i(ModRegistries.MATRIZ_CONTENCAO, 1), alta3));
         // Jetpack IV
         out.add(r(ModRegistries.JETPACKS.get(3).get(), 1, i(ModRegistries.JETPACKS.get(2).get(), 1), estrela, bobina, matriz, alta3, nucleo, i(ModRegistries.TURBINA_JATO, 1)));
         // Implante Solar (cabeca)
@@ -232,7 +251,7 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.SOLARES.get(2).get(), 1, i(ModRegistries.SOLARES.get(1).get(), 1), i(ModRegistries.PAINEL_SOLAR, 1), alta3, cap, chip));
         // Laminas Mantis (a mesma receita serve para um braco; faca duas para os dois)
         out.add(r(ModRegistries.MANTIS.get(0).get(), 1, i(ModRegistries.ESPADA_CIBER, 1), i(ModRegistries.CHAPA_ACO, 5), i(ModRegistries.LIGA, 2), musc2, servo,
-                i(ModRegistries.COMP_ALTA, 3), i(ModRegistries.CHIP, 3)));
+                i(ModRegistries.COMP_ALTA, 2), i(ModRegistries.CHIP, 3)));
         out.add(r(ModRegistries.MANTIS.get(1).get(), 1, i(ModRegistries.MANTIS.get(0).get(), 1), alta3, i(ModRegistries.LIGA, 2), servo,
                 i(ModRegistries.ESPADA_CIBER, 1), nucleo));
         out.add(r(ModRegistries.MANTIS.get(2).get(), 1, i(ModRegistries.MANTIS.get(1).get(), 1), alta3, i(ModRegistries.LIGA, 3), fluido));
@@ -245,7 +264,7 @@ public final class BenchRecipes {
         // Respiracao Aquatica (pulmoes)
         out.add(r(ModRegistries.RESPIRACAO.get(0).get(), 1, i(Items.PRISMARINE_SHARD, 4), i(Items.GLASS_BOTTLE, 2), servo, placa, melh2, cap));
         out.add(r(ModRegistries.RESPIRACAO.get(1).get(), 1, i(ModRegistries.RESPIRACAO.get(0).get(), 1), i(Items.HEART_OF_THE_SEA, 1), melh3, fluido, chip));
-        out.add(r(ModRegistries.RESPIRACAO.get(2).get(), 1, i(ModRegistries.RESPIRACAO.get(1).get(), 1), i(Items.CONDUIT, 1), alta3, nucleo, chip));
+        out.add(r(ModRegistries.RESPIRACAO.get(2).get(), 1, i(ModRegistries.RESPIRACAO.get(1).get(), 1), i(Items.HEART_OF_THE_SEA, 1), alta3, nucleo, chip));
         // Sistema circulatorio
         out.add(r(ModRegistries.ADRENALINA.get(0).get(), 1, i(ModRegistries.SERINGA, 2), i(Items.GLOWSTONE_DUST, 4), i(Items.REDSTONE, 4), servo, melh2, cap));
         out.add(r(ModRegistries.BOMBA_SANGUE.get(0).get(), 1, i(ModRegistries.CORACAO_FERRO, 1), i(Items.GHAST_TEAR, 1), servo, melh3, fluido));
@@ -290,7 +309,7 @@ public final class BenchRecipes {
                     new ItemStack(ModRegistries.tierImplant(slots[k], 3))));
         }
         // Link Neural (sem tiers)
-        out.add(r(ModRegistries.LINK_NEURAL.get(), 1, i(ModRegistries.WAFER, 2), i(ModRegistries.FIBRA, 2), resina, placa, chip, sol,
+        out.add(r(ModRegistries.LINK_NEURAL.get(), 1, i(ModRegistries.FIBRA, 2), resina, placa, chip, sol,
                 i(ModRegistries.COMP_COMUM, 1), i(ModRegistries.FIBRA_OPTICA, 2), i(ModRegistries.MICRO_COMPUTADOR, 1)));
 
         // chipware e chips

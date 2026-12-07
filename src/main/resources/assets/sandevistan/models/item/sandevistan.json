@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "sandevistan:item/sandevistan"
-  }
+  "parent": "sandevistan:item/sandevistan_3d_sandevistan"
 }

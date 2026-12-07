@@ -182,7 +182,7 @@ public class SandevistanScreen extends Screen {
         SandevistanData d = ClientData.DATA;
         if (s < ImplantLayout.P) return slotStack(s);
         int i = s - ImplantLayout.P;
-        return new ItemStack(ModRegistries.extItem(i, d.ext[i], d.eyeType));
+        return new ItemStack(ModRegistries.extItem(i, d.ext[i], d.sub(i)));
     }
 
     private static ItemStack chipStack(SandevistanData d, int i) {

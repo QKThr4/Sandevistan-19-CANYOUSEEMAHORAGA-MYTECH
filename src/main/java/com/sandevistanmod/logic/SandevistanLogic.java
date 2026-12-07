@@ -396,7 +396,7 @@ public final class SandevistanLogic {
         if (d.implanted) out.add(new ItemStack(implantItem(SandevistanData.SLOT_BACK, d.variant, d.tierOf(SandevistanData.SLOT_BACK))).getHoverName());
         for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
             if (d.ext[e] != 0 && SandevistanData.extNeedsNeural(e)) {
-                out.add(new ItemStack(ModRegistries.extItem(e, d.ext[e], d.eyeType)).getHoverName());
+                out.add(new ItemStack(ModRegistries.extItem(e, d.ext[e], d.sub(e))).getHoverName());
             }
         }
         return out;
@@ -434,7 +434,7 @@ public final class SandevistanLogic {
         }
         for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
             if (d.ext[e] != 0 && SandevistanData.extNeedsNeural(e)) {
-                int cost = SandevistanData.extCost(e, d.ext[e], d.eyeType);
+                int cost = SandevistanData.extCost(e, d.ext[e], d.sub(e));
                 ExtLogic.refundRemove(p, e);
                 giveEmeralds(p, cost);
                 changed = true;

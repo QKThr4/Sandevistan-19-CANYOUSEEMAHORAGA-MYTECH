@@ -421,7 +421,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         float sum = implanted ? sandLoad(variant, stier) : 0f;
         for (int i = 0; i < 2; i++) if (chip[i] != 0) sum += chipLoadOf(chip[i]);
         for (int s = 1; s < SLOT_COUNT; s++) if (has(s)) sum += loadOf(s, tierOf(s));
-        for (int s = 0; s < EXT_COUNT; s++) if (ext[s] != 0) sum += extLoad(s, ext[s], eyeType);
+        for (int s = 0; s < EXT_COUNT; s++) if (ext[s] != 0) sum += extLoad(s, ext[s], sub(s));
         return sum;
     }
 
@@ -504,6 +504,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         for (int s = 0; s < SLOT_COUNT; s++) h = h * 31L + tier[s];
         for (int i = 0; i < EXT_COUNT; i++) h = h * 31L + ext[i];
         h = h * 31L + eyeType;
+        h = h * 31L + lungType;
         h = h * 31L + (injOn ? 1 : 0);
         h = h * 31L + (mantisOn ? 1 : 0);
         h = h * 31L + mantisDur[0] * 2003L + mantisDur[1];
@@ -546,6 +547,19 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public final int[] ext = new int[EXT_COUNT];
     /** Tipo do par de olhos: 1 Zoom, 2 Tatico, 3 Laser, 4 Visao Noturna/Termica (0 sem olhos). */
     public int eyeType;
+    /** Tipo de pulmao instalado: 0 Respiracao Aquatica, 1 Pulmao Reforcado. */
+    public int lungType;
+    public transient float lastExh = -1f;
+
+    /** Subtipo do implante deste encaixe (tipo dos olhos ou dos pulmoes; 0 nos outros). */
+    public int sub(int slot) {
+        return slot == EXT_EYE ? eyeType : slot == EXT_BREATH ? lungType : 0;
+    }
+
+    /** Carga do Pulmao Reforcado por tier (% da carga maxima). */
+    public static final float[] LUNG_LOAD = {5f, 7f, 8f};
+    public static final float[] LUNG_SPEED = {0.05f, 0.10f, 0.15f};
+    public static final float[] LUNG_HUNGER = {0.10f, 0.20f, 0.30f};
     /** Olho tatico/termico ligado. */
     public boolean eyeOn;
     /** Segundos restantes do Scanner de Minerios ativo; recargas so no servidor. */
@@ -672,7 +686,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     /** Carga Cibernetica de um implante extra (o par de olhos depende do tipo). */
     public static float extLoad(int slot, int tier, int eyeType) {
         int i = clampExtTier(tier) - 1;
-        if (slot == EXT_EYE) return EYE_LOAD[Math.max(1, Math.min(4, eyeType)) - 1][i];
+        if (slot == EXT_EYE) return EYE_LOAD[Math.max(1, Math.min(4, eyeType)) - 1][eyeType == 4 ? 0 : i];
+        if (slot == EXT_BREATH && eyeType == 1) return LUNG_LOAD[Math.min(2, i)];
         return EXT_LOAD[Math.max(0, Math.min(EXT_COUNT - 1, slot))][i];
     }
 
@@ -780,6 +795,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putInt("reac", reactorEnergy);
         t.putIntArray("ext", ext.clone());
         t.putInt("eyet", eyeType);
+        t.putInt("lungt", lungType);
         t.putBoolean("injon", injOn);
         t.putBoolean("mantison", mantisOn);
         t.putIntArray("mantisdur", mantisDur.clone());
@@ -864,6 +880,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         reactorEnergy = Math.min(reactorEnergy, reactorCap());
         eyeType = ext[EXT_EYE] == 0 ? 0 : Math.max(1, Math.min(4, t.getInt("eyet")));
         eyeOn = t.getBoolean("eyeon") && eyeType >= 2;
+        lungType = ext[EXT_BREATH] == 0 ? 0 : Math.max(0, Math.min(1, t.getInt("lungt")));
         injOn = !t.contains("injon") || t.getBoolean("injon");
         mantisOn = !t.contains("mantison") || t.getBoolean("mantison");
         useShown = t.getInt("useshown");

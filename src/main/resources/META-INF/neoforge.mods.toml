@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="sandevistan"
-version="6.0.0"
+version="6.1.0"
 displayName="Sandevistan"
 credits="Jetpack model: Jetpack - Minecraft by ollypop567 (CC BY 4.0)"
 description='''The Sandevistan from Cyberpunk: Edgerunners. Craft it, implant it, slow time and move at absurd speed. Adds cyberware implants, energy, robots and raids.'''
