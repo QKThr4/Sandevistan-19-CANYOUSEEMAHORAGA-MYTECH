@@ -62,6 +62,7 @@ public final class ExtLogic {
         if (slot < 0 || slot >= SandevistanData.EXT_COUNT || tier < 1 || tier > SandevistanData.maxExtTier(slot)) return;
         if (slot == SandevistanData.EXT_EYE && (eyeType < 1 || eyeType > 4)) return;
         if (slot == SandevistanData.EXT_EYE && eyeType == 4 && tier > 1) return;
+        if (slot == SandevistanData.EXT_INJECTOR && tier > 1) return;
         if (slot == SandevistanData.EXT_BREATH && (eyeType < 0 || eyeType > 1)) return;
         if (d.ext[slot] != 0) {
             SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "already"));
@@ -516,17 +517,17 @@ public final class ExtLogic {
      */
     private static void injectorTick(ServerPlayer p, SandevistanData d, float dt) {
         if (d.injPillCd > 0f) d.injPillCd = Math.max(0f, d.injPillCd - dt);
-        if (d.injImmunoCd > 0f) d.injImmunoCd = Math.max(0f, d.injImmunoCd - dt);
-        if (d.injStabCd > 0f) d.injStabCd = Math.max(0f, d.injStabCd - dt);
         int t = d.extTier(SandevistanData.EXT_INJECTOR);
         if (t == 0 || !d.injOn) return;
         d.injT += dt;
         if (d.injT < 1f) return;
         d.injT = 0f;
-        if (d.psy > 0f && d.psy >= d.injImmunoAt && d.injImmunoCd <= 0f) {
+        // espera unica de 20 s entre qualquer injecao; so um remedio por vez
+        if (d.injPillCd > 0f) return;
+        if (d.psy > 0f && d.psy >= d.injImmunoAt) {
             ItemStack syr = findBox(d, ImmunoItem.class);
             if (syr != null) {
-                d.injImmunoCd = 30f;
+                d.injPillCd = 20f;
                 if (SandevistanLogic.takeImmuno(p, ((ImmunoItem) syr.getItem()).tier())) {
                     syr.shrink(1);
                     SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));
@@ -536,10 +537,10 @@ public final class ExtLogic {
                 }
             }
         }
-        if (d.ins > 0f && d.ins >= d.injPillAt && d.insCalm <= 0f && d.injPillCd <= 0f) {
+        if (d.injPillCd <= 0f && d.ins > 0f && d.ins >= d.injPillAt && d.insCalm <= 0f) {
             ItemStack pill = findBox(d, PillItem.class);
             if (pill != null) {
-                d.injPillCd = 40f;
+                d.injPillCd = 20f;
                 if (SandevistanLogic.takePill(p, ((PillItem) pill.getItem()).tier())) {
                     pill.shrink(1);
                     d.injBox.setChanged();
@@ -548,10 +549,10 @@ public final class ExtLogic {
                 }
             }
         }
-        if (d.mind <= d.injStabAt && d.goodMind <= 0f && d.injStabCd <= 0f) {
+        if (d.injPillCd <= 0f && d.mind <= d.injStabAt && d.goodMind <= 0f) {
             ItemStack stab = findBox(d, StabilizerItem.class);
             if (stab != null) {
-                d.injStabCd = 60f;
+                d.injPillCd = 20f;
                 if (SandevistanLogic.takeRemedy(p, ((StabilizerItem) stab.getItem()).tier())) {
                     stab.shrink(1);
                     SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));
@@ -613,7 +614,7 @@ public final class ExtLogic {
         boolean jet = jt != 0;
         boolean boots = d.ext[SandevistanData.EXT_BOOT_R] != 0 && d.ext[SandevistanData.EXT_BOOT_L] != 0;
         boolean oneBoot = !jet && !boots && (d.ext[SandevistanData.EXT_BOOT_R] != 0 || d.ext[SandevistanData.EXT_BOOT_L] != 0);
-        boolean can = d.hasEnergy() && (jet || boots || oneBoot);
+        boolean can = d.hasEnergy() && (jet || boots || oneBoot) && !p.isInWater();
         Abilities ab = p.getAbilities();
         if (can) {
             // bota unica: o segundo pulo no ar nao voa, so planeia (sem subir)
@@ -800,6 +801,23 @@ public final class ExtLogic {
     private static void legacyEye(ServerPlayer p, SandevistanData d) {
         if (p.tickCount % 20 != 0) return;
         boolean changed = false;
+        int inj = d.ext[SandevistanData.EXT_INJECTOR];
+        if (inj > 1) {
+            for (ItemStack st : com.sandevistanmod.bench.BenchRecipes.injectorRefund(inj)) SandevistanLogic.give(p, st);
+            d.ext[SandevistanData.EXT_INJECTOR] = 1;
+            changed = true;
+        }
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            ItemStack st = p.getInventory().getItem(i);
+            if (st.getItem() instanceof ExtItem x && x.slot() == SandevistanData.EXT_INJECTOR && x.tier() > 1) {
+                int n = st.getCount();
+                p.getInventory().setItem(i, ItemStack.EMPTY);
+                for (int k = 0; k < n; k++) {
+                    for (ItemStack rf : com.sandevistanmod.bench.BenchRecipes.injectorRefund(x.tier())) SandevistanLogic.give(p, rf);
+                    SandevistanLogic.give(p, new ItemStack(ModRegistries.INJETORES.get(0).get()));
+                }
+            }
+        }
         if (d.ext[SandevistanData.EXT_EYE] > 1 && d.eyeType == 4) {
             giveEyeRefund(p, d.ext[SandevistanData.EXT_EYE]);
             d.ext[SandevistanData.EXT_EYE] = 1;

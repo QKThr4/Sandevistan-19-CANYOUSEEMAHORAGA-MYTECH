@@ -165,6 +165,7 @@ public class DoctorScreen extends Screen {
         if (isExt(slot)) {
             if (!(st.getItem() instanceof com.sandevistanmod.logic.ExtItem x)) return false;
             if (x.slot() == SandevistanData.EXT_EYE && x.eyeType() == 4 && x.tier() > 1) return false;
+            if (x.slot() == SandevistanData.EXT_INJECTOR && x.tier() > 1) return false;
             int e = extIdx(slot);
             if (e == SandevistanData.EXT_BOOT_R || e == SandevistanData.EXT_BOOT_L) {
                 return x.slot() == SandevistanData.EXT_BOOT_R;

@@ -65,12 +65,12 @@ public final class Quests {
 
     private static Quest[] build() {
         return new Quest[] {
-                new Quest(2, List.of(robots(12), item(ModRegistries.LINGOTE_ACO, 16), item(ModRegistries.COMP_MELHORADO, 6),
+                new Quest(2, List.of(robots(10), item(ModRegistries.LINGOTE_ACO, 16), item(ModRegistries.COMP_MELHORADO, 6),
                         item(ModRegistries.CAPACITOR, 4)), 24, 5),
-                new Quest(3, List.of(robots(30), item(ModRegistries.COMP_ALTA, 6),
+                new Quest(3, List.of(robots(20), item(ModRegistries.COMP_ALTA, 6),
                         item(ModRegistries.NUCLEO_COMP, 2), item(ModRegistries.FLUIDO, 4)), 48, 10),
-                new Quest(4, List.of(robots(100), kill(EntityType.WARDEN, 1), kill(EntityType.WITHER, 1),
-                        item(ModRegistries.COMP_ALTA, 24), item(ModRegistries.NUCLEO_COMP, 6)), 96, 20)};
+                new Quest(4, List.of(robots(30), kill(EntityType.WITHER, 1),
+                        item(ModRegistries.COMP_ALTA, 8), item(ModRegistries.NUCLEO_COMP, 6)), 96, 20)};
     }
 
     /** Missao que libera este tier (2 a 4), ou null. */

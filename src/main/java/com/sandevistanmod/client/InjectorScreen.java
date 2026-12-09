@@ -13,18 +13,21 @@ public class InjectorScreen extends AbstractContainerScreen<InjectorMenu> {
     public InjectorScreen(InjectorMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         this.imageWidth = 176;
-        this.imageHeight = 194;
-        this.inventoryLabelY = 100;
+        this.imageHeight = 220;
+        this.inventoryLabelY = 126;
     }
 
     @Override
     protected void init() {
         super.init();
+        String[] txt = {"-5", "-1", "+1", "+5"};
+        int[] bx = {8, 34, 118, 144};
         for (int k = 0; k < 3; k++) {
-            final int row = k;
-            int y = topPos + 42 + k * 18;
-            addRenderableWidget(Button.builder(Component.literal("-"), b -> press(row * 2)).bounds(leftPos + 100, y, 16, 14).build());
-            addRenderableWidget(Button.builder(Component.literal("+"), b -> press(row * 2 + 1)).bounds(leftPos + 152, y, 16, 14).build());
+            for (int b = 0; b < 4; b++) {
+                final int id = k * 4 + b;
+                addRenderableWidget(Button.builder(Component.literal(txt[b]), x -> press(id))
+                        .bounds(leftPos + bx[b], topPos + 50 + k * 28, 24, 14).build());
+            }
         }
     }
 
@@ -54,10 +57,10 @@ public class InjectorScreen extends AbstractContainerScreen<InjectorMenu> {
         int[] val = {menu.pillAt(), menu.immunoAt(), menu.stabAt()};
         String[] key = {"injector.cfg.pill", "injector.cfg.immuno", "injector.cfg.stab"};
         for (int k = 0; k < 3; k++) {
-            int ry = y + 42 + k * 18;
-            g.drawString(font, Tx.t(key[k]), x + 8, ry + 3, 0x404040, false);
+            int ry = y + 40 + k * 28;
+            g.drawString(font, Tx.t(key[k]), x + 8, ry, 0x404040, false);
             String v = (k == 2 ? "<= " : ">= ") + val[k];
-            g.drawCenteredString(font, v, x + 134, ry + 3, 0x202020);
+            g.drawCenteredString(font, v, x + 88, ry + 13, 0x202020);
         }
     }
 }

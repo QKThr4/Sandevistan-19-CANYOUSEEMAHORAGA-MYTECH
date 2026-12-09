@@ -84,18 +84,23 @@ public enum SandevistanVariant {
         // Dynalar pula exatamente o mesmo que o Zetatech
         if (this == DYNALAR) return ZETATECH.jumpAdd();
         // Apogee: pulo bem menor (metade da altura)
-        return 1.28 * scale() * (this == APOGEE ? 0.6 : 1.0);
+        double base = 1.28 * scale() * (this == APOGEE ? 0.6 : 1.0);
+        if (this != APOGEE) return base;
+        // gravidade do Apogee +50%: o pulo sobe na raiz da razao das gravidades para a altura ficar a mesma de antes
+        double oldG = 0.08 + 0.5 * scale() * 0.30;
+        double newG = 0.08 + gravityAdd();
+        return (0.42 + base) * Math.sqrt(newG / oldG) - 0.42;
     }
 
     /** Quanto da aceleracao extra de queda (cliente) o modelo mantem: so o Apogee (30%) e o Falcon (50%). */
     public double fallPull() {
-        return this == APOGEE ? 0.30 : this == FALCON ? 0.50 : 0.0;
+        return this == APOGEE ? 0.45 : this == FALCON ? 0.50 : 0.0;
     }
 
-    /** Gravidade extra: Apogee -70% e Falcon -50% do puxao para baixo; os demais ficam sem esse puxao. */
+    /** Gravidade extra: Apogee -55% (era -70%) e Falcon -50% do puxao para baixo; os demais ficam sem esse puxao. */
     public double gravityAdd() {
         double base = 0.5 * scale();
-        if (this == APOGEE) return base * 0.30;
+        if (this == APOGEE) return base * 0.45;
         if (this == FALCON) return base * 0.50;
         return 0.0;
     }

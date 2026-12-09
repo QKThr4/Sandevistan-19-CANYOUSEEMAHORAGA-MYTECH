@@ -66,6 +66,22 @@ public final class BenchRecipes {
         return out;
     }
 
+    /** Materiais de volta de quem tinha o Injetor tier II (2) ou III (3): agora so existe o tier I. */
+    public static List<ItemStack> injectorRefund(int tier) {
+        List<ItemStack> out = new ArrayList<>();
+        if (tier >= 2) {
+            out.add(new ItemStack(ModRegistries.COMP_MELHORADO.get(), 3));
+            out.add(new ItemStack(ModRegistries.WAFER.get(), 1));
+            out.add(new ItemStack(ModRegistries.CHIP.get(), 1));
+        }
+        if (tier >= 3) {
+            out.add(new ItemStack(ModRegistries.COMP_ALTA.get(), 3));
+            out.add(new ItemStack(ModRegistries.NUCLEO_COMP.get(), 1));
+            out.add(new ItemStack(ModRegistries.CHIP.get(), 1));
+        }
+        return out;
+    }
+
     private static Req[] join(Req first, Req... rest) {
         Req[] out = new Req[rest.length + 1];
         out[0] = first;
@@ -259,8 +275,10 @@ public final class BenchRecipes {
                 i(ModRegistries.LIGA, 3)));
         // Injetor automatico (ombro)
         out.add(r(ModRegistries.INJETORES.get(0).get(), 1, i(ModRegistries.SERINGA, 2), servo, i(ModRegistries.RELE, 1), placa, resina, cap, melh2));
-        out.add(r(ModRegistries.INJETORES.get(1).get(), 1, i(ModRegistries.INJETORES.get(0).get(), 1), melh3, cristal, chip));
-        out.add(r(ModRegistries.INJETORES.get(2).get(), 1, i(ModRegistries.INJETORES.get(1).get(), 1), alta3, nucleo, chip));
+        // Pulmao Reforcado (substitui o pulmao da respiracao: velocidade e menos fome)
+        out.add(r(ModRegistries.PULMAO.get(0).get(), 1, i(Items.NAUTILUS_SHELL, 1), i(Items.GLASS_BOTTLE, 2), servo, placa, melh2, cap));
+        out.add(r(ModRegistries.PULMAO.get(1).get(), 1, i(ModRegistries.PULMAO.get(0).get(), 1), i(Items.HEART_OF_THE_SEA, 1), melh3, fluido, chip));
+        out.add(r(ModRegistries.PULMAO.get(2).get(), 1, i(ModRegistries.PULMAO.get(1).get(), 1), i(Items.HEART_OF_THE_SEA, 1), alta3, nucleo, chip));
         // Respiracao Aquatica (pulmoes)
         out.add(r(ModRegistries.RESPIRACAO.get(0).get(), 1, i(Items.PRISMARINE_SHARD, 4), i(Items.GLASS_BOTTLE, 2), servo, placa, melh2, cap));
         out.add(r(ModRegistries.RESPIRACAO.get(1).get(), 1, i(ModRegistries.RESPIRACAO.get(0).get(), 1), i(Items.HEART_OF_THE_SEA, 1), melh3, fluido, chip));

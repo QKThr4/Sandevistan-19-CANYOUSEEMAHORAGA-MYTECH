@@ -61,7 +61,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final float LOAD_CHIP = 4f;
     /** Mente permanente que cada chip inserido tira e segundos para ele baixar antes de funcionar. */
     public static final float CHIP_MIND = 5f;
-    public static final float CHIP_LOAD_SECONDS = 10f;
+    public static final float CHIP_LOAD_SECONDS = 0f;
     /** Duracao de cada Imunossupressor (s). */
     public static final float DOSE_SECONDS = 60f;
 
@@ -636,8 +636,6 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public int injPillAt = 20;
     public int injImmunoAt = 20;
     public int injStabAt = 50;
-    /** Espera propria de cada remedio no injetor (nao e dividida entre eles). */
-    public float injStabCd;
     /** Laminas Mantis ligadas (para fora) ou recolhidas. */
     public boolean mantisOn = true;
     /** Codigos secretos (hash) que o jogador ja resgatou neste mundo. */
@@ -719,7 +717,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     // ---- Energia (bateria implantada) ----
     /** Capacidade (FE) dos 5 tipos de bateria; o indice 0 e "sem bateria". */
-    public static final int[] BAT_CAP = {0, 2000, 6000, 10000, 15000, 30000};
+    public static final int[] BAT_CAP = {0, 3000, 9000, 15000, 22500, 45000};
     /** Maximo de FE aceito por chamada de carga (quanto maior a bateria, mais devagar carrega). */
     public static final int[] BAT_RATE = {0, 200, 150, 100, 60, 30};
     public static final int BAT_TYPES = 5;
@@ -892,9 +890,9 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         eyeOn = t.getBoolean("eyeon") && eyeType >= 2;
         lungType = ext[EXT_BREATH] == 0 ? 0 : Math.max(0, Math.min(1, t.getInt("lungt")));
         injOn = !t.contains("injon") || t.getBoolean("injon");
-        injPillAt = t.contains("injpill") ? Math.max(5, Math.min(100, t.getInt("injpill"))) : 20;
-        injImmunoAt = t.contains("injimm") ? Math.max(5, Math.min(100, t.getInt("injimm"))) : 20;
-        injStabAt = t.contains("injstab") ? Math.max(5, Math.min(95, t.getInt("injstab"))) : 50;
+        injPillAt = t.contains("injpill") ? Math.max(1, Math.min(100, t.getInt("injpill"))) : 20;
+        injImmunoAt = t.contains("injimm") ? Math.max(1, Math.min(100, t.getInt("injimm"))) : 20;
+        injStabAt = t.contains("injstab") ? Math.max(1, Math.min(100, t.getInt("injstab"))) : 50;
         injBox.clearContent();
         if (t.contains("injbox")) injBox.fromTag(t.getList("injbox", Tag.TAG_COMPOUND), provider);
         mantisOn = !t.contains("mantison") || t.getBoolean("mantison");

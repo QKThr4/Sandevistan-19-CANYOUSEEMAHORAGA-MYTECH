@@ -62,9 +62,9 @@ public class InjectorMenu extends AbstractContainerMenu {
             });
         }
         for (int r = 0; r < 3; r++) {
-            for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 112 + r * 18));
+            for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 138 + r * 18));
         }
-        for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c, 8 + c * 18, 170));
+        for (int c = 0; c < 9; c++) this.addSlot(new Slot(inv, c, 8 + c * 18, 196));
         this.addDataSlots(cfg);
     }
 
@@ -80,14 +80,13 @@ public class InjectorMenu extends AbstractContainerMenu {
         return cfg.get(2);
     }
 
-    /** Botoes: 0/1 pilula -/+, 2/3 imunossupressor -/+, 4/5 mente boa -/+ (de 5 em 5). */
+    /** Botoes de cada linha (0 pilula, 1 imunossupressor, 2 mente boa): id = linha*4 + (0: -5, 1: -1, 2: +1, 3: +5). Vai de 1 a 100. */
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (id < 0 || id > 5) return false;
-        int k = id / 2;
-        int step = (id % 2 == 0) ? -5 : 5;
-        int max = k == 2 ? 95 : 100;
-        cfg.set(k, Math.max(5, Math.min(max, cfg.get(k) + step)));
+        if (id < 0 || id > 11) return false;
+        int k = id / 4;
+        int[] step = {-5, -1, 1, 5};
+        cfg.set(k, Math.max(1, Math.min(100, cfg.get(k) + step[id % 4])));
         return true;
     }
 

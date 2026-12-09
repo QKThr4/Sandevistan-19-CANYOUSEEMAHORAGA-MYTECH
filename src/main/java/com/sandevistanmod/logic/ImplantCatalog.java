@@ -44,7 +44,7 @@ public final class ImplantCatalog {
         for (int e = 0; e < SandevistanData.EXT_COUNT; e++) {
             if (e == SandevistanData.EXT_BOOT_L || e == SandevistanData.EXT_MANTIS_L || e == SandevistanData.EXT_CANNON_L
                     || e == SandevistanData.EXT_EYE) continue;
-            for (int t = 1; t <= SandevistanData.maxExtTier(e); t++) {
+            for (int t = 1; t <= (e == SandevistanData.EXT_INJECTOR ? 1 : SandevistanData.maxExtTier(e)); t++) {
                 add(out, new ItemStack(ModRegistries.extItem(e, t, 0)), SandevistanData.extLoad(e, t, 0), t);
             }
         }

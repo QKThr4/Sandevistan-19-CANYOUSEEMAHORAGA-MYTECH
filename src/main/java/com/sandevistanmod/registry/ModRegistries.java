@@ -692,7 +692,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : REATORES) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : MANTIS) out.accept(it.get());
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
-                        for (DeferredItem<ExtItem> it : INJETORES) out.accept(it.get());
+                        out.accept(INJETORES.get(0).get());
                         for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
                         for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
