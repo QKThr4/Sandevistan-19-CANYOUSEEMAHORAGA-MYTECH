@@ -276,9 +276,9 @@ public final class BenchRecipes {
         // Injetor automatico (ombro)
         out.add(r(ModRegistries.INJETORES.get(0).get(), 1, i(ModRegistries.SERINGA, 2), servo, i(ModRegistries.RELE, 1), placa, resina, cap, melh2));
         // Pulmao Reforcado (substitui o pulmao da respiracao: velocidade e menos fome)
-        out.add(r(ModRegistries.PULMAO.get(0).get(), 1, i(Items.PRISMARINE_CRYSTALS, 2), i(Items.GLASS_BOTTLE, 2), servo, placa, melh2, cap));
-        out.add(r(ModRegistries.PULMAO.get(1).get(), 1, i(ModRegistries.PULMAO.get(0).get(), 1), i(Items.HEART_OF_THE_SEA, 1), melh3, fluido, chip));
-        out.add(r(ModRegistries.PULMAO.get(2).get(), 1, i(ModRegistries.PULMAO.get(1).get(), 1), i(Items.HEART_OF_THE_SEA, 1), alta3, nucleo, chip));
+        out.add(r(ModRegistries.PULMAO.get(0).get(), 1, i(ModRegistries.MUSCULO, 2), i(ModRegistries.RESINA, 2), servo, placa, melh2, cap));
+        out.add(r(ModRegistries.PULMAO.get(1).get(), 1, i(ModRegistries.PULMAO.get(0).get(), 1), i(Items.PHANTOM_MEMBRANE, 2), melh3, fluido, chip));
+        out.add(r(ModRegistries.PULMAO.get(2).get(), 1, i(ModRegistries.PULMAO.get(1).get(), 1), i(Items.GHAST_TEAR, 1), alta3, nucleo, chip));
         // Respiracao Aquatica (pulmoes)
         out.add(r(ModRegistries.RESPIRACAO.get(0).get(), 1, i(Items.PRISMARINE_SHARD, 4), i(Items.GLASS_BOTTLE, 2), servo, placa, melh2, cap));
         out.add(r(ModRegistries.RESPIRACAO.get(1).get(), 1, i(ModRegistries.RESPIRACAO.get(0).get(), 1), i(Items.HEART_OF_THE_SEA, 1), melh3, fluido, chip));
