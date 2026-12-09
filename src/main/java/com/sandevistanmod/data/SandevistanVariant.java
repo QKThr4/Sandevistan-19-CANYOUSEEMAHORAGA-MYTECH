@@ -89,7 +89,8 @@ public enum SandevistanVariant {
         // gravidade do Apogee +50%: o pulo sobe na raiz da razao das gravidades para a altura ficar a mesma de antes
         double oldG = 0.08 + 0.5 * scale() * 0.30;
         double newG = 0.08 + gravityAdd();
-        return (0.42 + base) * Math.sqrt(newG / oldG) - 0.42;
+        // ~3 blocos de pulo (era quase 4)
+        return (0.42 + base) * Math.sqrt(newG / oldG) * 0.87 - 0.42;
     }
 
     /** Quanto da aceleracao extra de queda (cliente) o modelo mantem: so o Apogee (30%) e o Falcon (50%). */

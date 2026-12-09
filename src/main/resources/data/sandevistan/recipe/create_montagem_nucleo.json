@@ -7,7 +7,7 @@
   ],
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "item": "sandevistan:modulo_ram"
+    "item": "sandevistan:componente_melhorado"
   },
   "loops": 1,
   "results": [
@@ -24,7 +24,7 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:chip"
+          "item": "sandevistan:placa_circuito"
         }
       ],
       "results": [
@@ -40,7 +40,7 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:fios_eletronicos"
+          "item": "sandevistan:capacitor"
         }
       ],
       "results": [
@@ -50,15 +50,29 @@
       ]
     },
     {
-      "type": "create:filling",
+      "type": "create:deploying",
       "ingredients": [
         {
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "type": "fluid_stack",
-          "amount": 250,
-          "fluid": "sandevistan:refrigerante"
+          "item": "sandevistan:wafer_silicio"
+        }
+      ],
+      "results": [
+        {
+          "id": "create:incomplete_precision_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create:incomplete_precision_mechanism"
+        },
+        {
+          "item": "sandevistan:cooler"
         }
       ],
       "results": [

@@ -662,6 +662,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public transient float injT;
     public transient float injPillCd;
     public transient float injImmunoCd;
+    public transient float injStabCd;
     public transient boolean lowWarned;
     /** Recarga (s) do Canhao de Braco, compartilhada entre os dois bracos. */
     public static final float CANNON_COOLDOWN = 15f;
@@ -717,7 +718,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
 
     // ---- Energia (bateria implantada) ----
     /** Capacidade (FE) dos 5 tipos de bateria; o indice 0 e "sem bateria". */
-    public static final int[] BAT_CAP = {0, 3000, 9000, 15000, 22500, 45000};
+    public static final int[] BAT_CAP = {0, 5000, 10000, 20000, 30000, 60000};
     /** Maximo de FE aceito por chamada de carga (quanto maior a bateria, mais devagar carrega). */
     public static final int[] BAT_RATE = {0, 200, 150, 100, 60, 30};
     public static final int BAT_TYPES = 5;

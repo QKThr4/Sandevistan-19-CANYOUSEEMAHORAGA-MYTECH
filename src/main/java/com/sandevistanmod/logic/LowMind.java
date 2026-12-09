@@ -143,12 +143,7 @@ public final class LowMind {
         boolean harmless = p.isCreative();
         for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(aggro))) {
             double dist = m.distanceTo(p);
-            if (m instanceof Villager v) {
-                if (v.getVillagerData().getProfession() == ModRegistries.RIPPERDOC.get()) continue;
-                if (dist < flee && p.getRandom().nextFloat() < 0.4f) away(m, p);
-            } else if (m instanceof Animal) {
-                if (dist < flee && p.getRandom().nextFloat() < 0.4f) away(m, p);
-            } else if (m instanceof Monster && !harmless && m.getTarget() == null && dist <= aggro
+            if (m instanceof Monster && !harmless && m.getTarget() == null && dist <= aggro
                     && p.getRandom().nextFloat() < 0.25f) {
                 m.setTarget(p);
             }

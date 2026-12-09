@@ -93,7 +93,6 @@ public final class ExtLogic {
             if (slot == SandevistanData.EXT_MANTIS_R || slot == SandevistanData.EXT_MANTIS_L) dur = takeBlade(p, item);
             else SandevistanLogic.takeItem(p, item);
         }
-        p.hurt(p.damageSources().magic(), SandevistanLogic.IMPLANT_DAMAGE);
         d.ext[slot] = tier;
         if (slot == SandevistanData.EXT_MANTIS_R) d.mantisDur[0] = dur;
         if (slot == SandevistanData.EXT_MANTIS_L) d.mantisDur[1] = dur;
@@ -105,6 +104,8 @@ public final class ExtLogic {
         SandevistanLogic.send(p, d);
         SandevistanLogic.bar(p, Tx.t(ChatFormatting.GREEN, "implanted.short"));
         RipperdocTalk.afterImplant(p, d);
+        // o dano da cirurgia vem por ultimo: nada que falhe nele pode perder o implante ja instalado
+        p.hurt(p.damageSources().magic(), SandevistanLogic.IMPLANT_DAMAGE);
     }
 
     /** Tira do inventario a lamina em melhor estado e devolve a durabilidade que ela tinha. */
@@ -517,17 +518,18 @@ public final class ExtLogic {
      */
     private static void injectorTick(ServerPlayer p, SandevistanData d, float dt) {
         if (d.injPillCd > 0f) d.injPillCd = Math.max(0f, d.injPillCd - dt);
+        if (d.injImmunoCd > 0f) d.injImmunoCd = Math.max(0f, d.injImmunoCd - dt);
+        if (d.injStabCd > 0f) d.injStabCd = Math.max(0f, d.injStabCd - dt);
         int t = d.extTier(SandevistanData.EXT_INJECTOR);
         if (t == 0 || !d.injOn) return;
         d.injT += dt;
         if (d.injT < 1f) return;
         d.injT = 0f;
-        // espera unica de 20 s entre qualquer injecao; so um remedio por vez
-        if (d.injPillCd > 0f) return;
-        if (d.psy > 0f && d.psy >= d.injImmunoAt) {
+        // cada remedio tem a sua propria espera de 20 s (pilula, imunossupressor e mente boa nao dividem)
+        if (d.psy > 0f && d.psy >= d.injImmunoAt && d.injImmunoCd <= 0f) {
             ItemStack syr = findBox(d, ImmunoItem.class);
             if (syr != null) {
-                d.injPillCd = 20f;
+                d.injImmunoCd = 20f;
                 if (SandevistanLogic.takeImmuno(p, ((ImmunoItem) syr.getItem()).tier())) {
                     syr.shrink(1);
                     SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));
@@ -549,10 +551,10 @@ public final class ExtLogic {
                 }
             }
         }
-        if (d.injPillCd <= 0f && d.mind <= d.injStabAt && d.goodMind <= 0f) {
+        if (d.injStabCd <= 0f && d.mind <= d.injStabAt && d.goodMind <= 0f) {
             ItemStack stab = findBox(d, StabilizerItem.class);
             if (stab != null) {
-                d.injPillCd = 20f;
+                d.injStabCd = 20f;
                 if (SandevistanLogic.takeRemedy(p, ((StabilizerItem) stab.getItem()).tier())) {
                     stab.shrink(1);
                     SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));

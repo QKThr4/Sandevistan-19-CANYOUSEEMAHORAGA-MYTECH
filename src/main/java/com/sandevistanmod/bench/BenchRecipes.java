@@ -327,7 +327,7 @@ public final class BenchRecipes {
                     new ItemStack(ModRegistries.tierImplant(slots[k], 3))));
         }
         // Link Neural (sem tiers)
-        out.add(r(ModRegistries.LINK_NEURAL.get(), 1, i(ModRegistries.FIBRA, 2), resina, placa, chip, sol,
+        out.add(r(ModRegistries.LINK_NEURAL.get(), 1, i(ModRegistries.FIBRA, 2), placa, chip, sol,
                 i(ModRegistries.COMP_COMUM, 1), i(ModRegistries.FIBRA_OPTICA, 2), i(ModRegistries.MICRO_COMPUTADOR, 1)));
 
         // chipware e chips

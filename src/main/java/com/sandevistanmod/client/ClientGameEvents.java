@@ -46,7 +46,6 @@ public final class ClientGameEvents {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post e) {
-        syncWalkAnimation();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             wasActive = false;

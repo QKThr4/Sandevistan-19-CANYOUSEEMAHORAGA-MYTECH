@@ -467,7 +467,7 @@ public final class ModRegistries {
 
     /** Item do implante extra deste encaixe, tier (1 a 3) e, para os olhos, tipo (1 a 4). */
     public static Item extItem(int slot, int tier, int eyeType) {
-        int i = Math.max(1, Math.min(4, tier)) - 1;
+        int i = Math.max(1, Math.min(slot == SandevistanData.EXT_SKIN ? 6 : 4, tier)) - 1;
         switch (slot) {
             case SandevistanData.EXT_BOOT_R, SandevistanData.EXT_BOOT_L:
                 return BOTAS.get(Math.min(i, BOTAS.size() - 1)).get();
