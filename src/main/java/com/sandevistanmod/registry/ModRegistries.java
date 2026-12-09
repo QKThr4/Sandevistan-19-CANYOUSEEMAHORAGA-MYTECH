@@ -263,6 +263,9 @@ public final class ModRegistries {
     public static final Supplier<net.minecraft.world.inventory.MenuType<BenchMenu>> BENCH_MENU = MENUS.register("bancada",
             () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(BenchMenu::new));
 
+    public static final Supplier<net.minecraft.world.inventory.MenuType<com.sandevistanmod.logic.InjectorMenu>> INJECTOR_MENU = MENUS.register("injetor",
+            () -> new net.minecraft.world.inventory.MenuType<>(com.sandevistanmod.logic.InjectorMenu::new, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+
     public static final Supplier<net.minecraft.world.inventory.MenuType<com.sandevistanmod.energy.EnergyMenu>> ENERGY_MENU = MENUS.register("energia",
             () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(com.sandevistanmod.energy.EnergyMenu::new));
 

@@ -578,6 +578,7 @@ public final class SandevistanLogic {
             }
             case 25 -> ExtLogic.adrenaline(p, d);
             case 26 -> ExtLogic.bloodPump(p, d);
+            case 27 -> ExtLogic.openInjector(p, d);
             default -> {
                 // 30 a 65: instala a bateria que esta nesse espaco do inventario
                 if (action >= 30 && action < 30 + 36) {
@@ -1236,7 +1237,7 @@ public final class SandevistanLogic {
     public static final float[] PILL_RATE = {1f, 1f, 1f};
     /** Duracao da pilula por tier (s): I 10, II 15, III 20. */
     public static final float[] PILL_SECS = {10f, 15f, 20f};
-    public static final float[] IMMUNO_TAKE = {40f, 40f, 40f};
+    public static final float[] IMMUNO_TAKE = {20f, 30f, 40f};
     /** Fracao da ciberpsicose tirada que volta quando a dose acaba: tier I 2/3, tier II 1/3, tier III nada. */
     public static final float[] IMMUNO_BACK = {2f / 3f, 1f / 3f, 0f};
     public static final float[] IMMUNO_MIND = {20f, 30f, 40f};

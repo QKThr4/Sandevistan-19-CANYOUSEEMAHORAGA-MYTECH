@@ -21,6 +21,7 @@ public final class ClientModEvents {
         e.register(ModKeys.TOGGLE);
         e.register(ModKeys.EYE);
         e.register(ModKeys.XRAY);
+        e.register(ModKeys.INJECTOR);
         e.register(ModKeys.SELECT);
         e.register(ModKeys.USE);
     }
@@ -42,6 +43,7 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void menus(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) {
         e.register(com.sandevistanmod.registry.ModRegistries.BENCH_MENU.get(), com.sandevistanmod.bench.BenchScreen::new);
+        e.register(com.sandevistanmod.registry.ModRegistries.INJECTOR_MENU.get(), InjectorScreen::new);
         e.register(com.sandevistanmod.registry.ModRegistries.ENERGY_MENU.get(), com.sandevistanmod.energy.EnergyScreen::new);
         e.register(com.sandevistanmod.registry.ModRegistries.UPGRADE_MENU.get(), UpgradeScreen::new);
     }

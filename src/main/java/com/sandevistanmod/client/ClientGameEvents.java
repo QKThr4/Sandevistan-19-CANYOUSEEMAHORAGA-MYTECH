@@ -98,6 +98,9 @@ public final class ClientGameEvents {
         while (ModKeys.EYE.consumeClick()) {
             if (mc.screen == null && ClientData.DATA.eye() > 1) PacketDistributor.sendToServer(new ActionPayload(21));
         }
+        while (ModKeys.INJECTOR.consumeClick()) {
+            if (mc.screen == null && ClientData.DATA.extTier(SandevistanData.EXT_INJECTOR) != 0) PacketDistributor.sendToServer(new ActionPayload(27));
+        }
         while (ModKeys.XRAY.consumeClick()) {
             if (mc.screen == null && ClientData.DATA.extTier(SandevistanData.EXT_XRAY) != 0) PacketDistributor.sendToServer(new ActionPayload(20));
         }

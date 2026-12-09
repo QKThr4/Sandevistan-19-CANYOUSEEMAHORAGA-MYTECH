@@ -427,7 +427,7 @@
   "sandevistan.tooltip.ext.solar": "Painel na cabeça: recarrega %s FE/s na bateria de dia e ao ar livre (metade na chuva).",
   "sandevistan.tooltip.ext.reactor": "Reator no peito: recarrega %s FE/s na bateria o tempo todo, de dia ou de noite. Guarda até 1500/3000/4500/6000 FE (tier I-IV) quando não há bateria instalada.",
   "sandevistan.tooltip.ext.mantis": "Lâmina no antebraço: %s de dano corpo a corpo (como uma espada) e as mãos continuam livres. Uma em cada braço soma +1.",
-  "sandevistan.tooltip.ext.injector": "Aplica sozinho a Pílula (Insanidade a partir de %s) e o Imunossupressor (ciberpsicose a partir de %s), uma injeção por vez e com espera. Usa itens do seu inventário. Liga/desliga na roleta.",
+  "sandevistan.tooltip.ext.injector": "Aplica sozinho remédios da sua própria caixa (abra com a tecla do Injetor, padrão I): Pílula, Imunossupressor e Estabilizador Neural, cada um com a sua espera e o nível que você escolher. Liga/desliga na roleta.",
   "sandevistan.ext.slot.6": "Solar",
   "sandevistan.ext.slot.7": "Reator",
   "sandevistan.ext.slot.8": "Lâmina D.",
@@ -675,8 +675,8 @@
   "sandevistan.breath.x2": "2x mais",
   "sandevistan.breath.x5": "5x mais",
   "sandevistan.breath.inf": "para sempre",
-  "sandevistan.tooltip.ext.adren": "Habilidade da roleta: Velocidade II e Força I por 20 s (sem efeito de poção, então você ainda pode beber poções), depois 1 minuto de recarga. Gasta 5 de Mente.",
-  "sandevistan.tooltip.ext.blood": "Habilidade da roleta: Regeneração II por 5 s, recarga de 1 minuto. Gasta 5 de Mente.",
+  "sandevistan.tooltip.ext.adren": "Habilidade da roleta: Velocidade II e Força I por 20 s (sem efeito de poção, então você ainda pode beber poções), depois 1 minuto de recarga.",
+  "sandevistan.tooltip.ext.blood": "Habilidade da roleta: Regeneração II por 5 s, recarga de 1 minuto.",
   "sandevistan.tooltip.ext.micro": "+15% de velocidade de ataque. Invisível sob a pele.",
   "sandevistan.tooltip.ext.dose": "Toda cura rende 30% a mais.",
   "sandevistan.adren.on": "Adrenalina!",
@@ -735,5 +735,11 @@
   "sandevistan.remove.neural": "Remova antes estes implantes: %s",
   "sandevistan.neural.lost": "Sem Link Neural: os implantes que dependem dele foram devolvidos com as esmeraldas.",
   "sandevistan.tooltip.needneural": "Requer o Link Neural implantado.",
-  "sandevistan.energy.split": "Bateria %s/%s | Reator %s/%s"
+  "sandevistan.energy.split": "Bateria %s/%s | Reator %s/%s",
+  "sandevistan.injector.title": "Injetor",
+  "sandevistan.injector.cfg.pill": "Pílula: Insanidade",
+  "sandevistan.injector.cfg.immuno": "Imuno: Psicose",
+  "sandevistan.injector.cfg.stab": "Estabilizador: Mente",
+  "sandevistan.injector.stab": "Injetor: Estabilizador Neural aplicado.",
+  "key.sandevistan.injector": "Caixa do Injetor"
 }

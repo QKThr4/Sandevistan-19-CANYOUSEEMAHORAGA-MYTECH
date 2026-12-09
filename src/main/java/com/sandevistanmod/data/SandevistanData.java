@@ -506,6 +506,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + eyeType;
         h = h * 31L + lungType;
         h = h * 31L + (injOn ? 1 : 0);
+        h = h * 31L + injPillAt * 7L + injImmunoAt * 13L + injStabAt * 17L;
         h = h * 31L + (mantisOn ? 1 : 0);
         h = h * 31L + mantisDur[0] * 2003L + mantisDur[1];
         h = h * 31L + useShown;
@@ -627,11 +628,16 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final float[] REACTOR_REGEN = {20f, 35f, 55f, 90f};
     /** Dano extra das Laminas Mantis (como uma espada de ferro, de diamante e de netherite). */
     public static final float[] MANTIS_DAMAGE = {4f, 5f, 5.5f, 6f};
-    /** Injetor automatico: Insanidade a partir da qual toma a Pilula e ciberpsicose a partir da qual aplica o Imunossupressor. */
-    public static final float[] INJ_INS = {70f, 60f, 50f};
-    public static final float[] INJ_PSY = {40f, 35f, 30f};
     /** Injetor automatico ligado (o jogador liga e desliga na roleta de habilidades). */
     public boolean injOn = true;
+    /** Caixa de remedios do Injetor (so ele usa estes itens) e quando comecar a injetar cada um. */
+    public final net.minecraft.world.SimpleContainer injBox = new net.minecraft.world.SimpleContainer(9);
+    /** Pilula: Insanidade a partir daqui. Imunossupressor: ciberpsicose a partir daqui. Seringa de Mente Boa: Mente igual ou abaixo daqui. */
+    public int injPillAt = 20;
+    public int injImmunoAt = 20;
+    public int injStabAt = 50;
+    /** Espera propria de cada remedio no injetor (nao e dividida entre eles). */
+    public float injStabCd;
     /** Laminas Mantis ligadas (para fora) ou recolhidas. */
     public boolean mantisOn = true;
     /** Codigos secretos (hash) que o jogador ja resgatou neste mundo. */
@@ -797,6 +803,10 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putInt("eyet", eyeType);
         t.putInt("lungt", lungType);
         t.putBoolean("injon", injOn);
+        t.putInt("injpill", injPillAt);
+        t.putInt("injimm", injImmunoAt);
+        t.putInt("injstab", injStabAt);
+        t.put("injbox", injBox.createTag(provider));
         t.putBoolean("mantison", mantisOn);
         t.putIntArray("mantisdur", mantisDur.clone());
         t.putInt("useshown", useShown);
@@ -882,6 +892,11 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         eyeOn = t.getBoolean("eyeon") && eyeType >= 2;
         lungType = ext[EXT_BREATH] == 0 ? 0 : Math.max(0, Math.min(1, t.getInt("lungt")));
         injOn = !t.contains("injon") || t.getBoolean("injon");
+        injPillAt = t.contains("injpill") ? Math.max(5, Math.min(100, t.getInt("injpill"))) : 20;
+        injImmunoAt = t.contains("injimm") ? Math.max(5, Math.min(100, t.getInt("injimm"))) : 20;
+        injStabAt = t.contains("injstab") ? Math.max(5, Math.min(95, t.getInt("injstab"))) : 50;
+        injBox.clearContent();
+        if (t.contains("injbox")) injBox.fromTag(t.getList("injbox", Tag.TAG_COMPOUND), provider);
         mantisOn = !t.contains("mantison") || t.getBoolean("mantison");
         useShown = t.getInt("useshown");
         guideSeen = t.getBoolean("guide");

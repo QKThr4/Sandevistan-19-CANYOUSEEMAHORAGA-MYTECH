@@ -18,6 +18,9 @@ public final class ModKeys {
     /** Scanner de Minerios. */
     public static final KeyMapping XRAY = key("key.sandevistan.xray", GLFW.GLFW_KEY_H);
 
+    /** Abre a caixa de remedios do Injetor Automatico. */
+    public static final KeyMapping INJECTOR = key("key.sandevistan.injector", GLFW.GLFW_KEY_I);
+
     /** Segurar e rolar o mouse troca a habilidade selecionada. */
     public static final KeyMapping SELECT = key("key.sandevistan.select", GLFW.GLFW_KEY_LEFT_ALT);
     /** Usa a habilidade selecionada. */

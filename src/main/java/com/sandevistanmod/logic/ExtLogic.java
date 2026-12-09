@@ -143,6 +143,13 @@ public final class ExtLogic {
         }
         SandevistanLogic.give(p, back);
         d.ext[slot] = 0;
+        if (slot == SandevistanData.EXT_INJECTOR) {
+            // os remedios da caixa voltam para o jogador
+            for (int k = 0; k < d.injBox.getContainerSize(); k++) {
+                ItemStack st = d.injBox.removeItemNoUpdate(k);
+                if (!st.isEmpty()) SandevistanLogic.give(p, st);
+            }
+        }
         if (slot == SandevistanData.EXT_EYE) {
             d.eyeOn = false;
             d.eyeType = 0;
@@ -503,47 +510,73 @@ public final class ExtLogic {
     }
 
     /**
-     * Confere uma vez por segundo. Seguranca: no maximo UMA injecao por conferencia; a Pilula so com a Insanidade alta, sem pilula
-     * agindo e com espera propria; o Imunossupressor so com ciberpsicose alta (nunca com 1), sem dose ou sequencia em andamento
-     * e com espera longa.
+     * Confere uma vez por segundo. Usa so os remedios da caixa do injetor. Cada remedio tem a sua propria espera (nao e dividida):
+     * Pilula (Insanidade >= limite, sem pilula agindo), Imunossupressor (ciberpsicose >= limite e acima de 0) e
+     * Seringa de Mente Boa (Mente <= limite, sem Mente Boa agindo).
      */
     private static void injectorTick(ServerPlayer p, SandevistanData d, float dt) {
         if (d.injPillCd > 0f) d.injPillCd = Math.max(0f, d.injPillCd - dt);
         if (d.injImmunoCd > 0f) d.injImmunoCd = Math.max(0f, d.injImmunoCd - dt);
+        if (d.injStabCd > 0f) d.injStabCd = Math.max(0f, d.injStabCd - dt);
         int t = d.extTier(SandevistanData.EXT_INJECTOR);
         if (t == 0 || !d.injOn) return;
         d.injT += dt;
         if (d.injT < 1f) return;
         d.injT = 0f;
-        if (d.psy >= SandevistanData.INJ_PSY[t - 1] && d.injImmunoCd <= 0f && find(p, ImmunoItem.class) != null) {
-            d.injImmunoCd = 30f;
-            ItemStack syr = find(p, ImmunoItem.class);
-            if (SandevistanLogic.takeImmuno(p, ((ImmunoItem) syr.getItem()).tier())) {
-                syr.shrink(1);
-                SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));
-                p.displayClientMessage(Tx.t(ChatFormatting.AQUA, "injector.immuno"), true);
-                p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.5f);
+        if (d.psy > 0f && d.psy >= d.injImmunoAt && d.injImmunoCd <= 0f) {
+            ItemStack syr = findBox(d, ImmunoItem.class);
+            if (syr != null) {
+                d.injImmunoCd = 30f;
+                if (SandevistanLogic.takeImmuno(p, ((ImmunoItem) syr.getItem()).tier())) {
+                    syr.shrink(1);
+                    SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));
+                    d.injBox.setChanged();
+                    p.displayClientMessage(Tx.t(ChatFormatting.AQUA, "injector.immuno"), true);
+                    p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.5f);
+                }
             }
-            return;
         }
-        if (d.ins >= SandevistanData.INJ_INS[t - 1] && d.insCalm <= 0f && d.injPillCd <= 0f
-                && find(p, PillItem.class) != null) {
-            d.injPillCd = 40f;
-            ItemStack pill = find(p, PillItem.class);
-            if (SandevistanLogic.takePill(p, ((PillItem) pill.getItem()).tier())) {
-                pill.shrink(1);
-                p.displayClientMessage(Tx.t(ChatFormatting.AQUA, "injector.pill"), true);
-                p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.6f);
+        if (d.ins > 0f && d.ins >= d.injPillAt && d.insCalm <= 0f && d.injPillCd <= 0f) {
+            ItemStack pill = findBox(d, PillItem.class);
+            if (pill != null) {
+                d.injPillCd = 40f;
+                if (SandevistanLogic.takePill(p, ((PillItem) pill.getItem()).tier())) {
+                    pill.shrink(1);
+                    d.injBox.setChanged();
+                    p.displayClientMessage(Tx.t(ChatFormatting.AQUA, "injector.pill"), true);
+                    p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6f, 1.6f);
+                }
+            }
+        }
+        if (d.mind <= d.injStabAt && d.goodMind <= 0f && d.injStabCd <= 0f) {
+            ItemStack stab = findBox(d, StabilizerItem.class);
+            if (stab != null) {
+                d.injStabCd = 60f;
+                if (SandevistanLogic.takeRemedy(p, ((StabilizerItem) stab.getItem()).tier())) {
+                    stab.shrink(1);
+                    SandevistanLogic.give(p, new ItemStack(ModRegistries.SERINGA.get()));
+                    d.injBox.setChanged();
+                    p.displayClientMessage(Tx.t(ChatFormatting.AQUA, "injector.stab"), true);
+                    p.level().playSound(null, p.blockPosition(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8f, 1.3f);
+                }
             }
         }
     }
 
-    /** Primeira pilula/seringa desse tipo (qualquer tier) no inventario. */
-    private static ItemStack find(ServerPlayer p, Class<? extends net.minecraft.world.item.Item> cls) {
-        for (ItemStack s : p.getInventory().items) {
+    /** Primeiro remedio desse tipo (qualquer tier) na caixa do injetor. */
+    private static ItemStack findBox(SandevistanData d, Class<? extends net.minecraft.world.item.Item> cls) {
+        for (int i = 0; i < d.injBox.getContainerSize(); i++) {
+            ItemStack s = d.injBox.getItem(i);
             if (!s.isEmpty() && cls.isInstance(s.getItem())) return s;
         }
         return null;
+    }
+
+    /** Abre a caixa de remedios do injetor (so com o injetor implantado). */
+    public static void openInjector(ServerPlayer p, SandevistanData d) {
+        if (d.extTier(SandevistanData.EXT_INJECTOR) == 0) return;
+        p.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                (id, inv, pl) -> new InjectorMenu(id, inv, d), Tx.t("injector.title")));
     }
 
     // ---------- Laminas Mantis ----------
@@ -642,17 +675,12 @@ public final class ExtLogic {
         return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.sandevistanmod.SandevistanMod.MODID, path);
     }
 
-    /** Cada habilidade da roleta gasta 5 de Mente ATUAL: confere se tem... */
+    /** Habilidades da roleta nao gastam mais Mente. */
     static boolean mindOk(ServerPlayer p, SandevistanData d) {
-        if (p.isCreative() || d.mind >= SandevistanData.WHEEL_COST) return true;
-        p.displayClientMessage(Tx.t(ChatFormatting.RED, "mind.low"), true);
-        return false;
+        return true;
     }
 
-    /** ...e gasta. */
-    static void spendMind(ServerPlayer p, SandevistanData d) {
-        if (!p.isCreative()) d.useMind(SandevistanData.WHEEL_COST);
-    }
+    static void spendMind(ServerPlayer p, SandevistanData d) {}
 
     static boolean payMind(ServerPlayer p, SandevistanData d) {
         if (!mindOk(p, d)) return false;
