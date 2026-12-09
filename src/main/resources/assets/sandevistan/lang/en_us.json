@@ -741,5 +741,6 @@
   "sandevistan.injector.cfg.immuno": "Immuno: Psychosis",
   "sandevistan.injector.cfg.stab": "Stabilizer: Mind",
   "sandevistan.injector.stab": "Injector: Neural Stabilizer applied.",
-  "key.sandevistan.injector": "Injector Box"
+  "key.sandevistan.injector": "Injector Box",
+  "fluid_type.sandevistan.refrigerante": "Coolant Fluid"
 }

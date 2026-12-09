@@ -23,6 +23,7 @@ public class SandevistanMod {
         ModRegistries.MENUS.register(modBus);
         ModRegistries.BLOCK_ENTITIES.register(modBus);
         ModRegistries.ENTITIES.register(modBus);
+        com.sandevistanmod.registry.ModFluids.register(modBus);
         ModRegistries.ITEMS.register(modBus);
         ModRegistries.TABS.register(modBus);
     }
