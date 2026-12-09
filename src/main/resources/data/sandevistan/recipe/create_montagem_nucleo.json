@@ -21,7 +21,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "id": "create:incomplete_precision_mechanism"
+          "item": "create:incomplete_precision_mechanism"
         },
         {
           "item": "sandevistan:chip"
@@ -37,7 +37,7 @@
       "type": "create:deploying",
       "ingredients": [
         {
-          "id": "create:incomplete_precision_mechanism"
+          "item": "create:incomplete_precision_mechanism"
         },
         {
           "item": "sandevistan:fios_eletronicos"
@@ -53,7 +53,7 @@
       "type": "create:filling",
       "ingredients": [
         {
-          "id": "create:incomplete_precision_mechanism"
+          "item": "create:incomplete_precision_mechanism"
         },
         {
           "type": "fluid_stack",
@@ -71,7 +71,7 @@
       "type": "create:pressing",
       "ingredients": [
         {
-          "id": "create:incomplete_precision_mechanism"
+          "item": "create:incomplete_precision_mechanism"
         }
       ],
       "results": [
