@@ -157,7 +157,7 @@ public final class BenchRecipes {
             out.add(r(ModRegistries.COMP_COMUM.get(), 3, i(ModRegistries.LINGOTE_ACO, 2)));
             out.add(r(ModRegistries.COMP_MELHORADO.get(), 2, i(ModRegistries.LINGOTE_ACO, 3), i(ModRegistries.COMP_COMUM, 2), i(ModRegistries.SOLDA, 1), i(ModRegistries.ALUMINIO, 1)));
             out.add(r(ModRegistries.COMP_ALTA.get(), 2, i(ModRegistries.LINGOTE_ACO, 4), i(ModRegistries.COMP_MELHORADO, 3),
-                    i(ModRegistries.CAPACITOR, 1), i(ModRegistries.FLUIDO, 1), i(ModRegistries.TITANIO, 1)));
+                    i(ModRegistries.CAPACITOR, 2), i(ModRegistries.FLUIDO, 1), i(ModRegistries.CHIP, 3)));
             out.add(r(ModRegistries.ENGRENAGENS.get(), 2, i(ModRegistries.LINGOTE_ACO, 1), i(ModRegistries.COMP_COMUM, 2)));
             out.add(r(ModRegistries.FIOS.get(), 3, i(Items.COPPER_INGOT, 2), i(ModRegistries.BORRACHA, 1)));
             out.add(r(ModRegistries.LIGA.get(), 2, i(ModRegistries.LINGOTE_ACO, 2), i(Items.IRON_INGOT, 1), i(ModRegistries.CROMO, 1)));

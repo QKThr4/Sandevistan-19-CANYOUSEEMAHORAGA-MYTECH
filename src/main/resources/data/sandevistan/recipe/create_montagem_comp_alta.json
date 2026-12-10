@@ -9,7 +9,7 @@
   "ingredient": {
     "item": "sandevistan:componente_melhorado"
   },
-  "loops": 2,
+  "loops": 3,
   "results": [
     {
       "id": "sandevistan:componente_alta_precisao",
@@ -40,7 +40,7 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:conjunto_engrenagens"
+          "item": "sandevistan:chip"
         }
       ],
       "results": [
