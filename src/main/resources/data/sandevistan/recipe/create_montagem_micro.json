@@ -24,22 +24,6 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:wafer_silicio"
-        }
-      ],
-      "results": [
-        {
-          "id": "create:incomplete_precision_mechanism"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "create:incomplete_precision_mechanism"
-        },
-        {
           "item": "sandevistan:placa_circuito"
         }
       ],
@@ -73,22 +57,6 @@
         },
         {
           "item": "sandevistan:transistor"
-        }
-      ],
-      "results": [
-        {
-          "id": "create:incomplete_precision_mechanism"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "create:incomplete_precision_mechanism"
-        },
-        {
-          "item": "sandevistan:plastico"
         }
       ],
       "results": [

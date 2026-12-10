@@ -40,38 +40,6 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:capacitor"
-        }
-      ],
-      "results": [
-        {
-          "id": "create:incomplete_precision_mechanism"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "create:incomplete_precision_mechanism"
-        },
-        {
-          "item": "sandevistan:wafer_silicio"
-        }
-      ],
-      "results": [
-        {
-          "id": "create:incomplete_precision_mechanism"
-        }
-      ]
-    },
-    {
-      "type": "create:deploying",
-      "ingredients": [
-        {
-          "item": "create:incomplete_precision_mechanism"
-        },
-        {
           "item": "sandevistan:cooler"
         }
       ],
