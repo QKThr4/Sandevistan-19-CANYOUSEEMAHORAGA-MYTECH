@@ -113,10 +113,12 @@ public final class ClientPsyControl {
         p.setYHeadRot(p.getYRot());
     }
 
-    private static boolean nodeReached(LocalPlayer p, BlockPos n) {
+    /** Ligado, o Sandevistan anda varios blocos por tick: o raio de chegada cresce com a velocidade (senao passa direto e fica em volta). */
+    private static boolean nodeReached(LocalPlayer p, BlockPos n, double speed) {
         double dx = n.getX() + 0.5 - p.getX();
         double dz = n.getZ() + 0.5 - p.getZ();
-        return dx * dx + dz * dz < 0.25 && Math.abs(p.getY() - n.getY()) < 1.0;
+        double r = Math.max(0.5, speed * 1.3);
+        return dx * dx + dz * dz < r * r && Math.abs(p.getY() - n.getY()) < 1.5;
     }
 
     private static boolean closedDoor(Minecraft mc, BlockPos pos) {
@@ -151,6 +153,10 @@ public final class ClientPsyControl {
         double hz = p.getZ() - lastZ;
         lastX = p.getX();
         lastZ = p.getZ();
+        double speed = Math.min(6.0, Math.sqrt(hx * hx + hz * hz));
+        // rapido (Sandevistan ligado) o corpo precisa virar quase de uma vez, senao fica orbitando o alvo
+        float turn = speed > 0.4 ? 180f : 25f;
+        float turnHit = speed > 0.4 ? 180f : 20f;
         BlockPos wp = null;
         if (dist > 2.5) {
             if (pathAge-- <= 0 || path.isEmpty() || pathIdx >= path.size()) {
@@ -158,7 +164,7 @@ public final class ClientPsyControl {
                 pathIdx = 0;
                 pathAge = 20;
             }
-            while (pathIdx < path.size() && nodeReached(p, path.get(pathIdx))) pathIdx++;
+            while (pathIdx < path.size() && nodeReached(p, path.get(pathIdx), speed)) pathIdx++;
             if (pathIdx < path.size()) wp = path.get(pathIdx);
             // preso (parede sem caminho): refaz o caminho e pula
             if (hx * hx + hz * hz < 0.0004) {
@@ -174,10 +180,10 @@ public final class ClientPsyControl {
         double tx = wp != null ? wp.getX() + 0.5 : target.getX();
         double tz = wp != null ? wp.getZ() + 0.5 : target.getZ();
         double hd = Math.sqrt((tx - p.getX()) * (tx - p.getX()) + (tz - p.getZ()) * (tz - p.getZ()));
-        if (dist < 3.2 || wp == null) {
-            aim(p, target.getX(), target.getEyeY(), target.getZ(), 20f, 12f);
+        if (dist < 3.2 + speed || wp == null) {
+            aim(p, target.getX(), target.getEyeY(), target.getZ(), turnHit, 60f);
         } else if (hd > 0.3) {
-            aim(p, tx, p.getEyeY(), tz, 25f, 12f);
+            aim(p, tx, p.getEyeY(), tz, turn, 60f);
         }
         // portas e portoes fechados no caminho (a frente e no proximo ponto)
         if (doorCd <= 0 && dist > 1.5) {
@@ -197,8 +203,9 @@ public final class ClientPsyControl {
                 || (p.onGround() && (up || p.horizontalCollision))
                 || (p.isInWater() && (wp == null ? target.getY() > p.getY() - 0.5 : wp.getY() >= p.blockPosition().getY()))
                 || (p.onClimbable() && up);
-        navForward = dist > 2.0 && hd > 0.3 ? 1f : 0f;
-        if (dist <= 2.0) navForward = 0f;
+        double stop = 2.0 + Math.min(speed, 1.0) * 0.8;
+        navForward = dist > stop && hd > 0.3 ? 1f : 0f;
+        if (dist <= stop && dist > 1.2 && speed > 0.4) navForward = 0f;
         if (dist < 3.2 && --hitCd <= 0 && mc.gameMode != null) {
             mc.gameMode.attack(p, target);
             p.swing(InteractionHand.MAIN_HAND);

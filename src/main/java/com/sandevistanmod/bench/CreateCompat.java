@@ -112,7 +112,7 @@ public final class CreateCompat {
         res.addProperty("count", r.out().getCount());
         JsonObject o = new JsonObject();
         o.addProperty("type", "create:mechanical_crafting");
-        o.addProperty("acceptMirrored", false);
+        o.addProperty("accept_mirrored", false);
         o.add("key", key);
         o.add("pattern", pattern);
         o.add("result", res);
