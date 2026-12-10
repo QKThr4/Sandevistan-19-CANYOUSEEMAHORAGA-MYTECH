@@ -87,6 +87,25 @@ public final class BenchRecipes {
         return lvl == 0 ? a : lvl == 1 ? b : lvl == 2 ? c : d;
     }
 
+    /** Poe a quantidade de cada item (par item, quantidade): troca a que ja existe ou acrescenta; 0 tira. */
+    private static Req[] with(Req[] in, Object... pairs) {
+        List<Req> l = new java.util.ArrayList<>(Arrays.asList(in));
+        for (int k = 0; k < pairs.length; k += 2) {
+            Item it = ((ItemLike) (pairs[k] instanceof java.util.function.Supplier<?> sp ? sp.get() : pairs[k])).asItem();
+            int n = (Integer) pairs[k + 1];
+            boolean found = false;
+            for (int j = 0; j < l.size(); j++) {
+                if (l.get(j).icon().is(it)) {
+                    found = true;
+                    if (n > 0) l.set(j, i(it, n)); else l.remove(j);
+                    break;
+                }
+            }
+            if (!found && n > 0) l.add(i(it, n));
+        }
+        return l.toArray(new Req[0]);
+    }
+
     /** Tira dos ingredientes os de quantidade 0. */
     private static Req[] nz(Req... in) {
         return Arrays.stream(in).filter(q -> q.count() > 0).toArray(Req[]::new);
@@ -401,10 +420,12 @@ public final class BenchRecipes {
         }
 
         // Sandevistan Apogee: tres pecas (9 itens cada) e a montagem final
-        out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.ENGRENAGENS, 4), i(ModRegistries.MOTOR, 2), i(ModRegistries.CAPACITOR, 2),
-                i(ModRegistries.FLUIDO, 2), i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.NUCLEO_COMP, 1), liga, i(ModRegistries.PIGMENTO_APOGEE, 1)));
-        out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, i(ModRegistries.COOLER, 1), bat, liga, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
-        out.add(r(ModRegistries.NEURALINK.get(), 1, i(ModRegistries.COMP_ALTA, 2), fios2, cristal, fibra, resina, sol, chip, i(ModRegistries.PIGMENTO_APOGEE, 1)));
+        out.add(r(ModRegistries.ACELERADOR.get(), 1, i(ModRegistries.COMP_ALTA, 4), i(ModRegistries.ENGRENAGENS, 4), i(ModRegistries.BOBINA_SUPER, 1), i(ModRegistries.CAPACITOR, 2),
+                i(ModRegistries.FLUIDO, 2), i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.MICRO_COMPUTADOR, 2), i(ModRegistries.LIGA, 3), i(ModRegistries.PIGMENTO_APOGEE, 1)));
+        out.add(r(ModRegistries.ESPINHA.get(), 1, i(ModRegistries.COMP_ALTA, 5), i(ModRegistries.FIOS, 5), i(ModRegistries.COOLER, 1), i(ModRegistries.BATERIA, 2), i(ModRegistries.LIGA, 5),
+                i(ModRegistries.SOLDA, 2), i(ModRegistries.CHIP, 3), i(ModRegistries.PIGMENTO_APOGEE, 1)));
+        out.add(r(ModRegistries.NEURALINK.get(), 1, i(ModRegistries.COMP_ALTA, 5), i(ModRegistries.FIOS, 5), cristal, i(ModRegistries.FIBRA, 2), resina, sol, i(ModRegistries.CHIP, 3),
+                i(ModRegistries.MICRO_COMPUTADOR, 2), i(ModRegistries.PIGMENTO_APOGEE, 1)));
 
         // modelos coloridos: pigmento + item da assinatura do modelo + melhorados (Falcon, Dynalar, Zetatech, QianT)
         Req[] sig = {placa, cap, fluido, liga};
@@ -414,9 +435,37 @@ public final class BenchRecipes {
             Req melhV = i(ModRegistries.COMP_MELHORADO, pk(v, 3, 3, 2, 2));
             Req solV = i(ModRegistries.SOLDA, pk(v, 1, 1, 1, 0));
             Req[] common = nz(base, sig[v], melhV, solV, chip);
-            out.add(new Recipe(Arrays.asList(cat(common, nz(i(ModRegistries.ENGRENAGENS, pk(v, 3, 3, 2, 2)), i(ModRegistries.MOTOR, 1), i(ModRegistries.COMP_ALTA, pk(v, 2, 2, 1, 1))))), new ItemStack(ModRegistries.VARIANT_ACELERADOR.get(v).get())));
-            out.add(new Recipe(Arrays.asList(cat(common, new Req[] {fios2})), new ItemStack(ModRegistries.VARIANT_ESPINHA.get(v).get())));
-            out.add(new Recipe(Arrays.asList(cat(common, new Req[] {cristal, fibra})), new ItemStack(ModRegistries.VARIANT_NEURALINK.get(v).get())));
+            Req[] accel = cat(common, nz(i(ModRegistries.ENGRENAGENS, pk(v, 3, 3, 2, 2)), i(ModRegistries.MOTOR, 1), i(ModRegistries.COMP_ALTA, pk(v, 2, 2, 1, 1))));
+            Req[] spine = cat(common, new Req[] {fios2});
+            Req[] neural = cat(common, new Req[] {cristal, fibra});
+            var MEL = ModRegistries.COMP_MELHORADO;
+            var ALT = ModRegistries.COMP_ALTA;
+            var MIC = ModRegistries.MICRO_COMPUTADOR;
+            switch (v) {
+                case 0 -> { // Falcon
+                    accel = with(accel, MEL, 0, ModRegistries.PLACA, 0, ModRegistries.MOTOR, 0, ModRegistries.BOBINA_SUPER, 1, ALT, 5, MIC, 1, ModRegistries.COOLER, 1);
+                    spine = with(spine, MEL, 0, ALT, 4, ModRegistries.CHIP, 3, ModRegistries.LIGA, 4, ModRegistries.FIOS, 5, MIC, 1);
+                    neural = with(neural, MEL, 0, ALT, 3, ModRegistries.FIBRA, 2, MIC, 1, ModRegistries.NUCLEO_COMP, 1);
+                }
+                case 1 -> { // Dynalar
+                    accel = with(accel, MEL, 0, ALT, 4, ModRegistries.CAPACITOR, 3, ModRegistries.ENGRENAGENS, 5, ModRegistries.CHIP, 2, MIC, 1);
+                    spine = with(spine, MEL, 0, ALT, 3, ModRegistries.FIOS, 5, ModRegistries.CHIP, 3, ModRegistries.CAPACITOR, 3, ModRegistries.LIGA, 3);
+                    neural = with(neural, MEL, 0, ALT, 3, ModRegistries.FIBRA, 2, ModRegistries.CHIP, 2, MIC, 1, ModRegistries.CAPACITOR, 2);
+                }
+                case 2 -> { // Zetatech
+                    accel = with(accel, MIC, 1, ModRegistries.CHIP, 2, ModRegistries.MOTOR, 2);
+                    spine = with(spine, MEL, 0, ALT, 2, ModRegistries.FIOS, 3, ModRegistries.CHIP, 2, ModRegistries.LIGA, 2);
+                    neural = with(neural, MEL, 0, ALT, 1, ModRegistries.FIBRA, 2, MIC, 1, ModRegistries.CHIP, 2);
+                }
+                default -> { // Warp Dancer (QianT)
+                    accel = with(accel, MEL, 0, ALT, 2, MIC, 1, ModRegistries.CHIP, 2);
+                    spine = with(spine, MEL, 0, ALT, 2, ModRegistries.LIGA, 2, ModRegistries.SOLDA, 1);
+                    neural = with(neural, ModRegistries.FIBRA, 2, ModRegistries.CHIP, 2, MEL, 4);
+                }
+            }
+            out.add(new Recipe(Arrays.asList(accel), new ItemStack(ModRegistries.VARIANT_ACELERADOR.get(v).get())));
+            out.add(new Recipe(Arrays.asList(spine), new ItemStack(ModRegistries.VARIANT_ESPINHA.get(v).get())));
+            out.add(new Recipe(Arrays.asList(neural), new ItemStack(ModRegistries.VARIANT_NEURALINK.get(v).get())));
         }
 
         // Sandevistan por tier: T1 (reflexo) -> T2 (reflexo) -> T3 (barra de 8 s) -> T4 (barra de 12 s), de cada modelo
