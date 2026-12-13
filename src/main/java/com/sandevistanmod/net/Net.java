@@ -48,6 +48,12 @@ public final class Net {
                         m.fill(ctx.player(), payload.index());
                     }
                 }));
+        reg.playToServer(RecyclePayload.TYPE, RecyclePayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player().containerMenu instanceof com.sandevistanmod.bench.BenchMenu m) {
+                        m.recycle(ctx.player(), payload.slot(), payload.all());
+                    }
+                }));
         reg.playToServer(LiveAimPayload.TYPE, LiveAimPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) {

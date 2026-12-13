@@ -81,7 +81,7 @@ public final class ClientOverlay {
         if (!d.hasAny() && d.psy <= 0f && d.ins <= 0f && d.batCap() == 0) return;
         int sw = gg.guiWidth();
         int sh = gg.guiHeight();
-        int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batCap() > 0 ? 6 : 0)
+        int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batCap() > 0 ? 14 : 0)
                 + (d.implanted && !d.isReflex() ? 8 : 0));
         int[] mp = ClientLayout.mindPos(sw, sh, mh);
         block(gg, mp, () -> drawMind(gg, mc.font, d));
@@ -110,7 +110,16 @@ public final class ClientOverlay {
     }
 
     private static void drawMind(GuiGraphics gg, Font f, SandevistanData d) {
-        int y = 0;
+        // com bateria, o gasto de energia (FE/s) fica numa linha pequena EM CIMA do titulo do Sandevistan
+        int top = d.batCap() > 0 ? 8 : 0;
+        if (top > 0 && d.useShown > 0) {
+            String u = "-" + d.useShown + " FE/s  (" + String.format(java.util.Locale.ROOT, "%.1f", d.useShown / 20f) + "/t)";
+            gg.pose().pushPose();
+            gg.pose().scale(0.7f, 0.7f, 1f);
+            gg.drawString(f, u, 0, 0, 0xFF66DDFF, true);
+            gg.pose().popPose();
+        }
+        int y = top;
         if (d.implanted) {
             int col = 0xFF000000 | d.variant().ghost;
             Component state;
@@ -123,8 +132,8 @@ public final class ClientOverlay {
                     .append(Tx.t("hud.vname." + d.variant))
                     .append(Component.literal(": "))
                     .append(state);
-            gg.drawString(f, title, 0, 0, d.heated() ? 0xFF5533 : (d.active ? col : 0xAAAAAA));
-            y = 12;
+            gg.drawString(f, title, 0, top, d.heated() ? 0xFF5533 : (d.active ? col : 0xAAAAAA));
+            y = top + 12;
             if (!d.isReflex()) {
                 bar(gg, 0, y, 110, 5, d.sand, d.ovh ? 0xFFFF4422 : col);
                 y += 8;
@@ -132,14 +141,6 @@ public final class ClientOverlay {
         }
         if (d.batCap() > 0) {
             bar(gg, 0, y, 110, 4, d.energyNow() / (float) d.batCap(), 0xFF33CCFF);
-            if (d.useShown > 0) {
-                String u = "-" + d.useShown + " FE/s  (" + String.format(java.util.Locale.ROOT, "%.1f", d.useShown / 20f) + "/t)";
-                gg.pose().pushPose();
-                gg.pose().translate(113f, y - 1f, 0f);
-                gg.pose().scale(0.6f, 0.6f, 1f);
-                gg.drawString(f, u, 0, 0, 0xFF66DDFF, true);
-                gg.pose().popPose();
-            }
             y += 6;
         }
         bar(gg, 0, y, 110, 7, d.mind / SandevistanData.MAX_MIND, mindColor(d.mind));

@@ -222,6 +222,29 @@ public class BenchMenu extends AbstractContainerMenu {
         broadcastChanges();
     }
 
+    /** Aba Reciclar (so no Reciclador): destroi 1 item (ou a pilha toda) do inventario e devolve 30% dos materiais. */
+    public void recycle(Player p, int invSlot, boolean all) {
+        if (kind != BenchBlock.RECYCLER || p.level().isClientSide) return;
+        if (invSlot < 0 || invSlot >= p.getInventory().items.size()) return;
+        ItemStack st = p.getInventory().items.get(invSlot);
+        BenchRecipes.Recipe r = BenchRecipes.recycleOf(st);
+        if (r == null) return;
+        int n = all ? st.getCount() : 1;
+        List<ItemStack> back = BenchRecipes.recycleYield(r, n, p.getRandom());
+        st.shrink(n);
+        if (st.isEmpty()) p.getInventory().items.set(invSlot, ItemStack.EMPTY);
+        for (ItemStack b : back) {
+            if (!p.getInventory().add(b)) p.drop(b, false);
+        }
+        p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.GRINDSTONE_USE,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 1.2f);
+        if (p instanceof ServerPlayer sp) {
+            sp.displayClientMessage(com.sandevistanmod.data.Tx.t(back.isEmpty() ? net.minecraft.ChatFormatting.GRAY : net.minecraft.ChatFormatting.GREEN,
+                    back.isEmpty() ? "bench.recycle.nothing" : "bench.recycle.done"), true);
+        }
+        broadcastChanges();
+    }
+
     // ---------- interface ----------
     @Override
     public ItemStack quickMoveStack(Player p, int index) {

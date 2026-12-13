@@ -551,7 +551,7 @@ public final class ExtLogic {
                 }
             }
         }
-        if (d.injStabCd <= 0f && d.mind <= d.injStabAt && d.goodMind <= 0f) {
+        if (d.injStabCd <= 0f && d.permMind() <= d.injStabAt && d.goodMind <= 0f) {
             ItemStack stab = findBox(d, StabilizerItem.class);
             if (stab != null) {
                 d.injStabCd = 20f;

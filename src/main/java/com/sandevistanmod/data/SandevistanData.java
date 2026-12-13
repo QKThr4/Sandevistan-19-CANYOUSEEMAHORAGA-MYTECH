@@ -672,7 +672,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     /** Adrenalina: tempo restante (s) e recarga; Bomba de Sangue: tempo, recarga e acumulador de cura; Respiracao: ar anterior. */
     public static final float ADREN_TIME = 20f;
     public static final float ADREN_COOLDOWN = 60f;
-    public static final float BLOOD_TIME = 5f;
+    public static final float BLOOD_TIME = 7f;
     public static final float BLOOD_COOLDOWN = 60f;
     public static final float ATTACK_SPEED_MICRO = 0.15f;
     public static final float DOSE_BONUS = 0.30f;

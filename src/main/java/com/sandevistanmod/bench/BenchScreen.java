@@ -2,6 +2,7 @@ package com.sandevistanmod.bench;
 
 import com.sandevistanmod.data.Tx;
 import com.sandevistanmod.net.BenchFillPayload;
+import com.sandevistanmod.net.RecyclePayload;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -34,6 +35,10 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     private String query = "";
     private List<Integer> vis = new ArrayList<>();
     private static final int PER_PAGE = 5;
+    /** Aba Reciclar (so no Reciclador): lista os itens do inventario que podem ser reciclados. */
+    private boolean recycleMode;
+    private Button modeBtn;
+    private int rscroll;
 
     public BenchScreen(BenchMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -50,6 +55,16 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
             selected = -1;
             sync();
         }).bounds(leftPos + imageWidth - 58, topPos - 20, 58, 18).build());
+        if (menu.kind() == BenchBlock.RECYCLER) {
+            modeBtn = addRenderableWidget(Button.builder(Tx.t(recycleMode ? "bench.recycle.back" : "bench.recycle.tab"), b -> {
+                recycleMode = !recycleMode;
+                open = true;
+                selected = -1;
+                rscroll = 0;
+                b.setMessage(Tx.t(recycleMode ? "bench.recycle.back" : "bench.recycle.tab"));
+                sync();
+            }).bounds(leftPos, topPos - 20, 70, 18).build());
+        }
         fill = addRenderableWidget(Button.builder(Tx.t("bench.fill"), b -> {
             if (selected >= 0) PacketDistributor.sendToServer(new BenchFillPayload(selected));
         }).bounds(panelX() + 4, topPos + imageHeight - 22, 74, 18).build());
@@ -119,7 +134,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     }
 
     private void sync() {
-        boolean listMode = open && selected < 0;
+        boolean listMode = open && selected < 0 && !recycleMode;
         if (lprev != null) lprev.visible = listMode;
         if (lnext != null) lnext.visible = listMode;
         if (search != null) {
@@ -128,15 +143,51 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         }
         if (next != null) {
             boolean more = false;
-            if (open && selected >= 0 && selected < recipes().size()) more = recipes().get(selected).in().size() > PER_PAGE;
+            if (open && !recycleMode && selected >= 0 && selected < recipes().size()) more = recipes().get(selected).in().size() > PER_PAGE;
             next.visible = more;
         }
-        if (fill != null) fill.visible = open && selected >= 0;
-        if (back != null) back.visible = open && selected >= 0;
+        if (fill != null) fill.visible = open && selected >= 0 && !recycleMode;
+        if (back != null) back.visible = open && selected >= 0 && !recycleMode;
     }
 
     private List<BenchRecipes.Recipe> recipes() {
         return BenchRecipes.of(menu.kind());
+    }
+
+    /** Slots do inventario (0-35) com itens que o Reciclador sabe reciclar. */
+    private List<Integer> recyclables() {
+        List<Integer> out = new ArrayList<>();
+        List<ItemStack> inv = minecraft.player.getInventory().items;
+        for (int i = 0; i < inv.size() && i < 36; i++) {
+            if (BenchRecipes.recycleOf(inv.get(i)) != null) out.add(i);
+        }
+        return out;
+    }
+
+    private void drawRecycle(GuiGraphics gg, int px, int mouseX, int mouseY) {
+        gg.drawString(font, Tx.t(ChatFormatting.AQUA, "bench.recycle.title"), px + 4, topPos + 4, 0xFFFFFF, false);
+        List<Integer> list = recyclables();
+        rscroll = Math.max(0, Math.min(Math.max(0, list.size() - ROWS), rscroll));
+        if (list.isEmpty()) {
+            gg.drawString(font, Tx.t(ChatFormatting.GRAY, "bench.recycle.empty"), px + 6, topPos + 22, 0xFFFFFF, false);
+            return;
+        }
+        for (int row = 0; row < ROWS; row++) {
+            int vi = rscroll + row;
+            if (vi >= list.size()) break;
+            ItemStack st = minecraft.player.getInventory().items.get(list.get(vi));
+            int ry = topPos + 16 + row * ROW_H;
+            boolean hover = mouseX >= px && mouseX < px + PANEL_W && mouseY >= ry && mouseY < ry + ROW_H;
+            gg.fill(px + 2, ry, px + PANEL_W - 2, ry + ROW_H - 2, hover ? 0xFF4A6275 : 0xFF3A4C5B);
+            gg.renderItem(st, px + 4, ry + 2);
+            gg.renderItemDecorations(font, st, px + 4, ry + 2);
+            gg.drawString(font, font.plainSubstrByWidth(label(st), PANEL_W - 30), px + 24, ry + 7, 0xFFC8D2DC, false);
+        }
+        gg.drawString(font, Tx.t(ChatFormatting.DARK_AQUA, "bench.recycle.hint"), px + 4, topPos + imageHeight - 12, 0xFFFFFF, false);
+        if (list.size() > ROWS) {
+            gg.drawString(font, (rscroll + 1) + "-" + Math.min(list.size(), rscroll + ROWS) + "/" + list.size(),
+                    px + PANEL_W - 52, topPos + 4, 0xFF8899AA, false);
+        }
     }
 
     private int panelX() {
@@ -177,6 +228,10 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         int px = panelX();
         gg.fill(px - 1, topPos - 1, px + PANEL_W + 1, topPos + imageHeight + 1, 0xFF0B1116);
         gg.fill(px, topPos, px + PANEL_W, topPos + imageHeight, 0xFF26323C);
+        if (recycleMode) {
+            drawRecycle(gg, px, mouseX, mouseY);
+            return;
+        }
         gg.drawString(font, Tx.t(ChatFormatting.AQUA, "bench.book"), px + 4, topPos + 4, 0xFFFFFF, false);
         List<BenchRecipes.Recipe> list = recipes();
         if (selected >= list.size()) selected = -1;
@@ -228,8 +283,35 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     @Override
     protected void renderTooltip(GuiGraphics gg, int mouseX, int mouseY) {
         super.renderTooltip(gg, mouseX, mouseY);
-        if (!open || selected >= 0) return;
+        if (!open) return;
         int px = panelX();
+        if (recycleMode) {
+            List<Integer> rl = recyclables();
+            for (int row = 0; row < ROWS; row++) {
+                int vi = rscroll + row;
+                if (vi >= rl.size()) break;
+                int ry = topPos + 16 + row * ROW_H;
+                if (mouseX >= px && mouseX < px + PANEL_W && mouseY >= ry && mouseY < ry + ROW_H) {
+                    ItemStack st = minecraft.player.getInventory().items.get(rl.get(vi));
+                    BenchRecipes.Recipe rr = BenchRecipes.recycleOf(st);
+                    if (rr == null) return;
+                    List<Component> tip = new ArrayList<>();
+                    tip.add(Component.literal(label(st)).withStyle(ChatFormatting.WHITE));
+                    tip.add(Tx.t(ChatFormatting.AQUA, "bench.recycle.gives"));
+                    double[] exp = BenchRecipes.recycleExpected(rr, 1);
+                    for (int k = 0; k < exp.length; k++) {
+                        BenchRecipes.Req q = rr.in().get(k);
+                        Component name = q.key() != null ? Component.translatable("sandevistan." + q.key()) : q.icon().getHoverName();
+                        tip.add(Component.literal(String.format(java.util.Locale.ROOT, "~%.1fx ", exp[k])).append(name).withStyle(ChatFormatting.GRAY));
+                    }
+                    tip.add(Tx.t(ChatFormatting.DARK_AQUA, "bench.recycle.hint"));
+                    gg.renderComponentTooltip(font, tip, mouseX, mouseY);
+                    return;
+                }
+            }
+            return;
+        }
+        if (selected >= 0) return;
         List<BenchRecipes.Recipe> list = recipes();
         for (int row = 0; row < ROWS; row++) {
             int vi = scroll + row;
@@ -257,7 +339,19 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     public boolean mouseClicked(double mx, double my, int button) {
         int px = panelX();
         List<BenchRecipes.Recipe> list = recipes();
-        if (button == 0 && open && selected < 0 && mx >= px && mx < px + PANEL_W) {
+        if (recycleMode && button == 0 && open && mx >= px && mx < px + PANEL_W) {
+            List<Integer> rl = recyclables();
+            for (int row = 0; row < ROWS; row++) {
+                int vi = rscroll + row;
+                if (vi >= rl.size()) break;
+                int ry = topPos + 16 + row * ROW_H;
+                if (my >= ry && my < ry + ROW_H) {
+                    PacketDistributor.sendToServer(new RecyclePayload(rl.get(vi), hasShiftDown()));
+                    return true;
+                }
+            }
+        }
+        if (!recycleMode && button == 0 && open && selected < 0 && mx >= px && mx < px + PANEL_W) {
             for (int row = 0; row < ROWS; row++) {
                 int vi = scroll + row;
                 if (vi >= vis.size()) break;
@@ -275,6 +369,10 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        if (open && recycleMode && mx >= panelX() && mx < panelX() + PANEL_W) {
+            rscroll -= (int) Math.signum(dy);
+            return true;
+        }
         if (open && selected < 0 && mx >= panelX() && mx < panelX() + PANEL_W) {
             scroll -= (int) Math.signum(dy);
             return true;

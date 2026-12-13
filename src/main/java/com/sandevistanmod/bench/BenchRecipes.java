@@ -29,6 +29,48 @@ public final class BenchRecipes {
         return CACHE.computeIfAbsent(kind, BenchRecipes::build);
     }
 
+    /** Fracao dos materiais que a reciclagem devolve. */
+    public static final double RECYCLE_RATE = 0.30;
+
+    /** Receita (da Bancada de Montagem ou da Medicinal) que produz este item, ou null se ele nao e reciclavel. */
+    public static Recipe recycleOf(ItemStack st) {
+        if (st.isEmpty()) return null;
+        for (int kind : new int[]{BenchBlock.ASSEMBLY, BenchBlock.MEDICINAL}) {
+            for (Recipe r : of(kind)) {
+                if (r.out().is(st.getItem())) return r;
+            }
+        }
+        return null;
+    }
+
+    /** Quanto de cada ingrediente volta ao reciclar 'n' itens (valor esperado: 30%, ainda sem arredondar). */
+    public static double[] recycleExpected(Recipe r, int n) {
+        double[] out = new double[r.in().size()];
+        for (int k = 0; k < out.length; k++) {
+            out[k] = r.in().get(k).count() * (double) n * RECYCLE_RATE / Math.max(1, r.out().getCount());
+        }
+        return out;
+    }
+
+    /** Itens devolvidos ao reciclar 'n' itens: 30% de cada ingrediente, a parte fracionaria arredondada ao acaso. */
+    public static List<ItemStack> recycleYield(Recipe r, int n, net.minecraft.util.RandomSource rnd) {
+        List<ItemStack> back = new ArrayList<>();
+        double[] exp = recycleExpected(r, n);
+        for (int k = 0; k < exp.length; k++) {
+            int amount = (int) Math.floor(exp[k]);
+            if (rnd.nextDouble() < exp[k] - amount) amount++;
+            if (amount <= 0) continue;
+            ItemStack icon = r.in().get(k).icon();
+            int max = Math.max(1, icon.getMaxStackSize());
+            while (amount > 0) {
+                int c = Math.min(max, amount);
+                back.add(icon.copyWithCount(c));
+                amount -= c;
+            }
+        }
+        return back;
+    }
+
     /** A bancada deste tipo aceita este item em algum slot? */
     public static boolean accepts(int kind, ItemStack st) {
         for (Recipe r : of(kind)) {

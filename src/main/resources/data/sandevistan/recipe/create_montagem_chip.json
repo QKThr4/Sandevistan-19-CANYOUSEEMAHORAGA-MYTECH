@@ -7,9 +7,9 @@
   ],
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "item": "sandevistan:placa_circuito"
+    "item": "minecraft:copper_ingot"
   },
-  "loops": 2,
+  "loops": 1,
   "results": [
     {
       "id": "sandevistan:chip",
@@ -24,7 +24,7 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:wafer_silicio"
+          "item": "minecraft:redstone"
         }
       ],
       "results": [
@@ -40,20 +40,7 @@
           "item": "create:incomplete_precision_mechanism"
         },
         {
-          "item": "sandevistan:fios_eletronicos"
-        }
-      ],
-      "results": [
-        {
-          "id": "create:incomplete_precision_mechanism"
-        }
-      ]
-    },
-    {
-      "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "create:incomplete_precision_mechanism"
+          "item": "minecraft:gold_nugget"
         }
       ],
       "results": [
