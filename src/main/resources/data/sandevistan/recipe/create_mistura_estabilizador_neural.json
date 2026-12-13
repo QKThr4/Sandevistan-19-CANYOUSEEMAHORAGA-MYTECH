@@ -11,13 +11,10 @@
       "item": "minecraft:honey_bottle"
     },
     {
-      "item": "minecraft:fermented_spider_eye"
+      "item": "minecraft:sweet_berries"
     },
     {
       "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sweet_berries"
     },
     {
       "type": "neoforge:single",
