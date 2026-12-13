@@ -35,7 +35,7 @@ final class CreateEmi {
 
     private static final String[] FILES = {
         "create_enche_fluido", "create_enche_imunossupressor", "create_enche_imunossupressor_2", "create_enche_imunossupressor_3", "create_enche_estabilizador_neural", "create_enche_estabilizador_neural_2", "create_enche_estabilizador_neural_3",
-        "create_mistura_plastico", "create_mistura_refrigerante", "create_mistura_resina",
+        "create_mistura_imunossupressor", "create_mistura_imunossupressor_2", "create_mistura_imunossupressor_3", "create_mistura_estabilizador_neural", "create_mistura_estabilizador_neural_2", "create_mistura_estabilizador_neural_3", "create_mistura_plastico", "create_mistura_refrigerante", "create_mistura_resina",
         "create_moedor_bauxita", "create_moedor_chumbo", "create_moedor_litio", "create_moedor_titanio",
         "create_montagem_chip", "create_montagem_comp_alta", "create_montagem_micro", "create_montagem_nucleo",
         "create_prensa_chapa_aco", "create_prensa_placa_aluminio"
