@@ -543,7 +543,14 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int EXT_DOSE = 17;
     /** Implante de pele (6 tiers de material): reduz o dano recebido. */
     public static final int EXT_SKIN = 18;
-    public static final int EXT_COUNT = 19;
+    /** Carregador por Inducao (3 tiers): carrega a bateria equipada a distancia, a partir de um Carregador de Baterias ligado. */
+    public static final int EXT_INDUCT = 19;
+    public static final int EXT_COUNT = 20;
+    /** Alcance da inducao (blocos) por tier. */
+    public static final int[] INDUCT_RANGE = {30, 60, 100};
+    /** Carregador (dimensao e posicao) ao qual o jogador ligou o Carregamento por Inducao; vazio = desligado. */
+    public String indDim = "";
+    public long indPos;
     /** 0 = vazio; senao o tier (1 a 4) do implante naquele encaixe. */
     public final int[] ext = new int[EXT_COUNT];
     /** Tipo do par de olhos: 1 Zoom, 2 Tatico, 3 Laser, 4 Visao Noturna/Termica (0 sem olhos). */
@@ -618,7 +625,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
             {0f, 0f, 0f, 0f}, {2f, 3f, 4f, 4f}, {7f, 8f, 10f, 13f}, {6f, 7f, 8f, 9f}, {6f, 7f, 8f, 9f}, {2f, 3f, 4f, 4f},
             {8f, 9f, 9f, 9f}, {8f, 9f, 9f, 9f},
             {4f, 6f, 8f, 8f}, {3f, 3f, 3f, 3f}, {3f, 3f, 3f, 3f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f},
-            {5f, 6f, 8f, 10f, 11f, 12f}};
+            {5f, 6f, 8f, 10f, 11f, 12f}, {5f, 6f, 7f, 7f}};
     private static final float[][] EYE_LOAD = {{2f, 2f, 3f, 3f}, {4f, 4f, 4f, 4f}, {4f, 5f, 6f, 6f}, {3f, 4f, 4f, 4f}};
     private static final int[][] EXT_COST = {{10, 14, 18, 18}, {10, 14, 18, 18}, {16, 22, 28, 64}, {8, 12, 16, 16}, {10, 14, 18, 18},
             {0, 0, 0, 0}, {10, 14, 18, 18}, {30, 40, 50, 120}, {14, 18, 22, 48}, {14, 18, 22, 48}, {10, 14, 18, 18}};
@@ -802,6 +809,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putInt("eyet", eyeType);
         t.putInt("lungt", lungType);
         t.putBoolean("injon", injOn);
+        t.putString("inddim", indDim);
+        t.putLong("indpos", indPos);
         t.putInt("injpill", injPillAt);
         t.putInt("injimm", injImmunoAt);
         t.putInt("injstab", injStabAt);
@@ -891,6 +900,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         eyeOn = t.getBoolean("eyeon") && eyeType >= 2;
         lungType = ext[EXT_BREATH] == 0 ? 0 : Math.max(0, Math.min(1, t.getInt("lungt")));
         injOn = !t.contains("injon") || t.getBoolean("injon");
+        indDim = ext[EXT_INDUCT] == 0 ? "" : t.getString("inddim");
+        indPos = t.getLong("indpos");
         injPillAt = t.contains("injpill") ? Math.max(1, Math.min(100, t.getInt("injpill"))) : 20;
         injImmunoAt = t.contains("injimm") ? Math.max(1, Math.min(100, t.getInt("injimm"))) : 20;
         injStabAt = t.contains("injstab") ? Math.max(1, Math.min(100, t.getInt("injstab"))) : 50;

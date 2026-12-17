@@ -18,6 +18,26 @@ public class EnergyBlockEntity extends BlockEntity {
     public static final int BUFFER = 20000;
     public static final int MAX_BURN = 40000;
 
+    public static int buffer(int tier) {
+        return BUFFER * Math.max(1, tier);
+    }
+
+    public static int chargerIn(int tier) {
+        return CHARGER_IN * Math.max(1, tier);
+    }
+
+    public int tier() {
+        return Math.max(1, EnergyBlock.chargerTier(kind));
+    }
+
+    public boolean isCharger() {
+        return EnergyBlock.isCharger(kind);
+    }
+
+    private int cap() {
+        return buffer(tier());
+    }
+
     private final int kind;
     private int energy;
     private int burn;
@@ -104,7 +124,7 @@ public class EnergyBlockEntity extends BlockEntity {
         if (level == null) return;
         int beforeGen = gen;
         int beforeFlow = flow;
-        if (kind == EnergyBlock.CHARGER) {
+        if (EnergyBlock.isCharger(kind)) {
             long t = level.getGameTime();
             intake = inTick >= t - 1L ? inTaken : 0;
             if (battery.isEmpty() || energy <= 0) {
@@ -112,10 +132,24 @@ public class EnergyBlockEntity extends BlockEntity {
             } else {
                 IEnergyStorage st = battery.getCapability(Capabilities.EnergyStorage.ITEM);
                 if (st != null) {
-                    int acc = st.receiveEnergy(energy, false);
+                    int acc = 0;
+                    for (int i = 0; i < tier() && energy - acc > 0; i++) acc += st.receiveEnergy(energy - acc, false);
                     flow = acc;
                     if (acc > 0) {
                         energy -= acc;
+                        setChanged();
+                    }
+                }
+            }
+            if (tier() >= 2 && energy > 0 && level.getGameTime() % 5 == 0 && level instanceof net.minecraft.server.level.ServerLevel sl) {
+                for (net.minecraft.server.level.ServerPlayer sp : sl.getEntitiesOfClass(net.minecraft.server.level.ServerPlayer.class,
+                        new net.minecraft.world.phys.AABB(getBlockPos()).inflate(3.0))) {
+                    if (energy <= 0) break;
+                    if (sp.distanceToSqr(getBlockPos().getX() + 0.5, getBlockPos().getY() + 0.5, getBlockPos().getZ() + 0.5) > 9.0) continue;
+                    int moved = com.sandevistanmod.logic.SandevistanLogic.chargeBatteryOnly(sp, Math.min(energy, chargerIn(tier()) * 5));
+                    if (moved > 0) {
+                        energy -= moved;
+                        flow += moved / 5;
                         setChanged();
                     }
                 }
@@ -150,6 +184,16 @@ public class EnergyBlockEntity extends BlockEntity {
         if (beforeGen != gen || beforeFlow != flow) setChanged();
     }
 
+    /** Retira ate 'max' FE do buffer do carregador (usado pelo implante de inducao). Devolve o que saiu. */
+    public int drawForInduction(int max) {
+        int n = Math.max(0, Math.min(max, energy));
+        if (n > 0) {
+            energy -= n;
+            setChanged();
+        }
+        return n;
+    }
+
     /** Entrega energia aos vizinhos que aceitam (carregadores, ou blocos de outros mods). Devolve quanto foi aceito. */
     private int push(int amount, boolean simulate) {
         int left = amount;
@@ -171,13 +215,13 @@ public class EnergyBlockEntity extends BlockEntity {
     private final IEnergyStorage storage = new IEnergyStorage() {
         @Override
         public int receiveEnergy(int toReceive, boolean simulate) {
-            if (kind != EnergyBlock.CHARGER || level == null) return 0;
+            if (!isCharger() || level == null) return 0;
             long t = level.getGameTime();
             if (t != inTick) {
                 inTick = t;
                 inTaken = 0;
             }
-            int n = Math.max(0, Math.min(Math.min(toReceive, CHARGER_IN - inTaken), BUFFER - energy));
+            int n = Math.max(0, Math.min(Math.min(toReceive, chargerIn(tier()) - inTaken), cap() - energy));
             if (n > 0 && !simulate) {
                 energy += n;
                 inTaken += n;
@@ -193,12 +237,12 @@ public class EnergyBlockEntity extends BlockEntity {
 
         @Override
         public int getEnergyStored() {
-            return kind == EnergyBlock.CHARGER ? energy : 0;
+            return isCharger() ? energy : 0;
         }
 
         @Override
         public int getMaxEnergyStored() {
-            return kind == EnergyBlock.CHARGER ? BUFFER : 0;
+            return isCharger() ? cap() : 0;
         }
 
         @Override
@@ -208,7 +252,7 @@ public class EnergyBlockEntity extends BlockEntity {
 
         @Override
         public boolean canReceive() {
-            return kind == EnergyBlock.CHARGER;
+            return isCharger();
         }
     };
 
@@ -224,7 +268,7 @@ public class EnergyBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
-        energy = kind == EnergyBlock.CHARGER ? Math.max(0, Math.min(BUFFER, tag.getInt("energy"))) : 0;
+        energy = isCharger() ? Math.max(0, Math.min(cap(), tag.getInt("energy"))) : 0;
         burn = Math.max(0, Math.min(MAX_BURN, tag.getInt("burn")));
         burnMax = Math.max(0, tag.getInt("burnMax"));
         battery = tag.contains("bat") ? ItemStack.parseOptional(provider, tag.getCompound("bat")) : ItemStack.EMPTY;

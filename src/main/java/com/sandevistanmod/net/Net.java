@@ -54,6 +54,12 @@ public final class Net {
                         m.recycle(ctx.player(), payload.slot(), payload.all());
                     }
                 }));
+        reg.playToServer(InductionPayload.TYPE, InductionPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer sp) {
+                        com.sandevistanmod.logic.ExtLogic.setInduction(sp, payload.pos(), payload.on());
+                    }
+                }));
         reg.playToServer(LiveAimPayload.TYPE, LiveAimPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer sp) {

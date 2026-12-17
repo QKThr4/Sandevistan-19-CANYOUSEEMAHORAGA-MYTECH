@@ -101,7 +101,7 @@ public final class SandevistanLogic {
                 SoundSource.PLAYERS, p, volume, pitch, p.getRandom().nextLong()));
     }
 
-    static void bar(ServerPlayer p, Component c) {
+    public static void bar(ServerPlayer p, Component c) {
         p.displayClientMessage(c, true);
     }
 
@@ -643,6 +643,15 @@ public final class SandevistanLogic {
         int toBat = Math.min(whole, Math.max(0, d.batOnlyCap() - d.batEnergy));
         d.batEnergy += toBat;
         d.reactorEnergy = Math.min(d.reactorCap(), d.reactorEnergy + (whole - toBat));
+    }
+
+    /** Carrega so a bateria implantada (nao o Reator). Devolve quanto FE entrou. */
+    public static int chargeBatteryOnly(ServerPlayer p, int max) {
+        SandevistanData d = SandevistanData.get(p);
+        if (d.batType == 0 || max <= 0) return 0;
+        int n = Math.max(0, Math.min(max, d.batOnlyCap() - d.batEnergy));
+        d.batEnergy += n;
+        return n;
     }
 
     /** Gasta energia da bateria (fe pode ser fracionado). Devolve false se nao ha energia. */

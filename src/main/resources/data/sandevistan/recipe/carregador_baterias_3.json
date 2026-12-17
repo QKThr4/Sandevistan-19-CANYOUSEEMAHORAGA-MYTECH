@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "SXS",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "sandevistan:capacitor"
+    },
+    "S": {
+      "item": "sandevistan:motor_inducao"
+    },
+    "B": {
+      "item": "sandevistan:bateria_energia"
+    },
+    "X": {
+      "item": "sandevistan:carregador_baterias_2"
+    }
+  },
+  "result": {
+    "id": "sandevistan:carregador_baterias_3",
+    "count": 1
+  }
+}

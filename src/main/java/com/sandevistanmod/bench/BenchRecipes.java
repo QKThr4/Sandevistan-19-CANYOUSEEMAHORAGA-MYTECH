@@ -359,6 +359,10 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.BOMBA_SANGUE.get(0).get(), 1, i(ModRegistries.CORACAO_FERRO, 1), i(Items.GHAST_TEAR, 1), servo, melh3, fluido));
         out.add(r(ModRegistries.MICRORROTORES.get(0).get(), 1, i(ModRegistries.ENGRENAGENS, 2), servo, i(ModRegistries.FIOS, 2), melh2, cap));
         out.add(r(ModRegistries.REGULADOR.get(0).get(), 1, i(ModRegistries.SERINGA, 1), i(Items.GOLDEN_APPLE, 1), nucleo, melh3, chip));
+        // Carregador por inducao (corpo)
+        out.add(r(ModRegistries.INDUCAO.get(0).get(), 1, i(ModRegistries.CARREGADOR, 1), i(ModRegistries.BOBINA, 1), cap, melh2, chip));
+        out.add(r(ModRegistries.INDUCAO.get(1).get(), 1, i(ModRegistries.INDUCAO.get(0).get(), 1), i(ModRegistries.CARREGADOR_2, 1), melh3, cap, chip));
+        out.add(r(ModRegistries.INDUCAO.get(2).get(), 1, i(ModRegistries.INDUCAO.get(1).get(), 1), i(ModRegistries.CARREGADOR_3, 1), alta3, cap, chip));
         // Canhao de Braco (um por braco; faca duas para os dois)
         out.add(r(ModRegistries.CANHOES.get(0).get(), 1, i(Items.DISPENSER, 1), i(ModRegistries.CHAPA_ACO, 6), i(Items.TNT, 2), servo, i(ModRegistries.CONTATOR, 1), cap, melh3, chip));
         out.add(r(ModRegistries.CANHOES.get(1).get(), 1, i(ModRegistries.CANHOES.get(0).get(), 1), alta3, i(ModRegistries.LIGA, 3), servo, i(Items.TNT, 2)));

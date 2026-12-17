@@ -397,10 +397,51 @@ public final class ExtLogic {
         if (n > 0) drain(d, 4f * n, dt);
     }
 
+    /** Carregador por inducao: carrega a bateria equipada a partir do carregador ligado, dentro do alcance. */
+    private static void inductionTick(ServerPlayer p, SandevistanData d) {
+        if (d.indDim.isEmpty()) return;
+        int tier = d.extTier(SandevistanData.EXT_INDUCT);
+        if (tier == 0 || d.batType == 0) {
+            if (tier == 0) d.indDim = "";
+            return;
+        }
+        ServerLevel lv = p.serverLevel();
+        if (!lv.dimension().location().toString().equals(d.indDim)) return;
+        BlockPos pos = BlockPos.of(d.indPos);
+        double r = SandevistanData.INDUCT_RANGE[tier - 1];
+        if (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > r * r) return;
+        if (!lv.isLoaded(pos)) return;
+        if (!(lv.getBlockEntity(pos) instanceof com.sandevistanmod.energy.EnergyBlockEntity be) || !be.isCharger()) {
+            d.indDim = "";
+            return;
+        }
+        int room = d.batOnlyCap() - d.batEnergy;
+        if (room <= 0) return;
+        int take = be.drawForInduction(Math.min(room, com.sandevistanmod.energy.EnergyBlockEntity.chargerIn(be.tier())));
+        d.batEnergy += take;
+    }
+
+    /** Liga ou desliga o carregamento por inducao no carregador na posicao dada. */
+    public static void setInduction(ServerPlayer p, BlockPos pos, boolean on) {
+        SandevistanData d = SandevistanData.get(p);
+        if (d.extTier(SandevistanData.EXT_INDUCT) == 0) return;
+        if (!on) {
+            d.indDim = "";
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "induct.off"));
+            return;
+        }
+        if (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64) return;
+        if (!(p.serverLevel().getBlockEntity(pos) instanceof com.sandevistanmod.energy.EnergyBlockEntity be) || !be.isCharger()) return;
+        d.indDim = p.serverLevel().dimension().location().toString();
+        d.indPos = pos.asLong();
+        SandevistanLogic.bar(p, Tx.t(ChatFormatting.AQUA, "induct.on", SandevistanData.INDUCT_RANGE[d.extTier(SandevistanData.EXT_INDUCT) - 1]));
+    }
+
     /** Solar (so de dia, ao ar livre) e Reator Arc (sempre) recarregam a bateria; aviso unico quando a energia acaba. */
     private static void energyTick(ServerPlayer p, SandevistanData d, float dt) {
         if (d.batEnergy > d.batOnlyCap()) d.batEnergy = d.batOnlyCap();
         if (d.reactorEnergy > d.reactorCap()) d.reactorEnergy = d.reactorCap();
+        inductionTick(p, d);
         if (d.batCap() > 0) {
             float gain = 0f;
             int st = d.extTier(SandevistanData.EXT_SOLAR);

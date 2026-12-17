@@ -27,6 +27,17 @@ public class EnergyBlock extends Block implements EntityBlock {
     public static final int SOLAR = 2;
     public static final int WIND = 3;
     public static final int THERMAL = 4;
+    public static final int CHARGER_2 = 5;
+    public static final int CHARGER_3 = 6;
+
+    public static boolean isCharger(int k) {
+        return k == CHARGER || k == CHARGER_2 || k == CHARGER_3;
+    }
+
+    /** 1, 2 ou 3 para os carregadores; 0 para os demais. */
+    public static int chargerTier(int k) {
+        return k == CHARGER ? 1 : k == CHARGER_2 ? 2 : k == CHARGER_3 ? 3 : 0;
+    }
 
     private final int kind;
 
@@ -62,9 +73,12 @@ public class EnergyBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof EnergyBlockEntity be)) return InteractionResult.PASS;
-        if (kind == CHARGER || kind == COMBUSTION) {
+        if (isCharger(kind) || kind == COMBUSTION) {
             player.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inv, p) -> new EnergyMenu(id, inv, be, kind),
-                    net.minecraft.network.chat.Component.translatable(getDescriptionId())), buf -> buf.writeVarInt(kind));
+                    net.minecraft.network.chat.Component.translatable(getDescriptionId())), buf -> {
+                buf.writeVarInt(kind);
+                buf.writeBlockPos(pos);
+            });
         } else {
             player.displayClientMessage(Tx.t(ChatFormatting.AQUA, "energy.gen", be.generating(), be.flow()), true);
         }

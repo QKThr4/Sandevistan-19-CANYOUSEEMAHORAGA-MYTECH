@@ -1,6 +1,7 @@
 package com.sandevistanmod.energy;
 
 import com.sandevistanmod.registry.ModRegistries;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -20,15 +21,21 @@ public class EnergyMenu extends AbstractContainerMenu {
     private final ContainerData data;
     private final int kind;
     private final EnergyBlockEntity be;
+    private final BlockPos pos;
 
     public EnergyMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
-        this(id, inv, null, buf.readVarInt());
+        this(id, inv, null, buf.readVarInt(), buf.readBlockPos());
     }
 
     public EnergyMenu(int id, Inventory inv, EnergyBlockEntity be, int kind) {
+        this(id, inv, be, kind, be == null ? null : be.getBlockPos());
+    }
+
+    public EnergyMenu(int id, Inventory inv, EnergyBlockEntity be, int kind, BlockPos pos) {
         super(ModRegistries.ENERGY_MENU.get(), id);
         this.be = be;
         this.kind = kind;
+        this.pos = pos;
         Container c = be == null ? new SimpleContainer(1) : new Container() {
             @Override public int getContainerSize() { return 1; }
             @Override public boolean isEmpty() { return be.battery().isEmpty(); }
@@ -52,8 +59,8 @@ public class EnergyMenu extends AbstractContainerMenu {
             @Override
             public int get(int i) {
                 switch (i) {
-                    case 0: return kind == EnergyBlock.CHARGER ? be.energy() : be.generating();
-                    case 1: return kind == EnergyBlock.CHARGER ? be.intake() : be.flow();
+                    case 0: return EnergyBlock.isCharger(kind) ? be.energy() : be.generating();
+                    case 1: return EnergyBlock.isCharger(kind) ? be.intake() : be.flow();
                     case 2: return be.burn();
                     case 3: return be.burnMax();
                     default:
@@ -69,13 +76,13 @@ public class EnergyMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(c, 0, 80, 28) {
             @Override
             public boolean mayPlace(ItemStack st) {
-                return kind == EnergyBlock.CHARGER ? st.getCapability(Capabilities.EnergyStorage.ITEM) != null
+                return EnergyBlock.isCharger(kind) ? st.getCapability(Capabilities.EnergyStorage.ITEM) != null
                         : st.getBurnTime(RecipeType.SMELTING) > 0;
             }
 
             @Override
             public int getMaxStackSize() {
-                return kind == EnergyBlock.CHARGER ? 1 : 64;
+                return EnergyBlock.isCharger(kind) ? 1 : 64;
             }
         });
         for (int r = 0; r < 3; r++) {
@@ -86,6 +93,7 @@ public class EnergyMenu extends AbstractContainerMenu {
     }
 
     public int kind() { return kind; }
+    public BlockPos pos() { return pos; }
     public int energy() { return data.get(0); }
     public int rate() { return data.get(1); }
     public int burn() { return data.get(2); }

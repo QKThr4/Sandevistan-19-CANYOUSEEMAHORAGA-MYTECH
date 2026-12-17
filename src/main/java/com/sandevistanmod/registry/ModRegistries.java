@@ -365,14 +365,17 @@ public final class ModRegistries {
     }
 
     public static final DeferredBlock<EnergyBlock> CARREGADOR = energyBlock("carregador_baterias", EnergyBlock.CHARGER);
+    public static final DeferredBlock<EnergyBlock> CARREGADOR_2 = energyBlock("carregador_baterias_2", EnergyBlock.CHARGER_2);
+    public static final DeferredBlock<EnergyBlock> CARREGADOR_3 = energyBlock("carregador_baterias_3", EnergyBlock.CHARGER_3);
     public static final DeferredBlock<EnergyBlock> GERADOR_COMBUSTIVEL = energyBlock("gerador_combustivel", EnergyBlock.COMBUSTION);
     public static final DeferredBlock<EnergyBlock> PAINEL_SOLAR = energyBlock("painel_solar", EnergyBlock.SOLAR);
     public static final DeferredBlock<EnergyBlock> TURBINA_EOLICA = energyBlock("turbina_eolica", EnergyBlock.WIND);
     public static final DeferredBlock<EnergyBlock> GERADOR_TERMICO = energyBlock("gerador_termico", EnergyBlock.THERMAL);
-    public static final List<DeferredBlock<EnergyBlock>> ENERGY_BLOCKS = List.of(CARREGADOR, GERADOR_COMBUSTIVEL, PAINEL_SOLAR,
+    public static final List<DeferredBlock<EnergyBlock>> ENERGY_BLOCKS = List.of(CARREGADOR, CARREGADOR_2, CARREGADOR_3, GERADOR_COMBUSTIVEL, PAINEL_SOLAR,
             TURBINA_EOLICA, GERADOR_TERMICO);
     public static final List<DeferredItem<BlockItem>> ENERGY_ITEMS = List.of(
-            blockItem("carregador_baterias", CARREGADOR), blockItem("gerador_combustivel", GERADOR_COMBUSTIVEL),
+            blockItem("carregador_baterias", CARREGADOR), blockItem("carregador_baterias_2", CARREGADOR_2),
+            blockItem("carregador_baterias_3", CARREGADOR_3), blockItem("gerador_combustivel", GERADOR_COMBUSTIVEL),
             blockItem("painel_solar", PAINEL_SOLAR), blockItem("turbina_eolica", TURBINA_EOLICA),
             blockItem("gerador_termico", GERADOR_TERMICO));
 
@@ -388,7 +391,7 @@ public final class ModRegistries {
 
     public static final Supplier<net.minecraft.world.level.block.entity.BlockEntityType<EnergyBlockEntity>> ENERGY_BE =
             BLOCK_ENTITIES.register("energia", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(
-                    EnergyBlockEntity::new, CARREGADOR.get(), GERADOR_COMBUSTIVEL.get(), PAINEL_SOLAR.get(), TURBINA_EOLICA.get(),
+                    EnergyBlockEntity::new, CARREGADOR.get(), CARREGADOR_2.get(), CARREGADOR_3.get(), GERADOR_COMBUSTIVEL.get(), PAINEL_SOLAR.get(), TURBINA_EOLICA.get(),
                     GERADOR_TERMICO.get()).build(null));
 
     public static final DeferredBlock<com.sandevistanmod.energy.StorageBatteryBlock> BATERIA_ARMAZ = BLOCKS.register("bateria_armazenamento",
@@ -458,6 +461,8 @@ public final class ModRegistries {
     public static final List<DeferredItem<ExtItem>> PELES = extTiers("implante_pele", SandevistanData.EXT_SKIN, 0, "tooltip.ext.skin",
             new Object[][] {{10, 5}, {15, 6}, {20, 8}, {25, 10}, {30, 11}, {35, 12}});
     public static final List<DeferredItem<ExtItem>> REGULADOR = extTiers("regulador_dosagem", SandevistanData.EXT_DOSE, 0, "tooltip.ext.dose", null);
+    public static final List<DeferredItem<ExtItem>> INDUCAO = extTiers("implante_inducao", SandevistanData.EXT_INDUCT, 0, "tooltip.ext.induct",
+            new Object[][] {{30}, {60}, {100}});
     /** Pares de olhos: indice 0 Zoom, 1 Tatico, 2 Laser, 3 Visao Noturna/Termica. */
     public static final List<List<DeferredItem<ExtItem>>> OLHOS = List.of(
             extTiers("olho_zoom", SandevistanData.EXT_EYE, 1, "tooltip.ext.eye1", new Object[][] {{4}, {6}, {8}}),
@@ -498,6 +503,8 @@ public final class ModRegistries {
                 return MICRORROTORES.get(0).get();
             case SandevistanData.EXT_DOSE:
                 return REGULADOR.get(0).get();
+            case SandevistanData.EXT_INDUCT:
+                return INDUCAO.get(Math.min(i, INDUCAO.size() - 1)).get();
             case SandevistanData.EXT_SKIN:
                 return PELES.get(Math.min(i, PELES.size() - 1)).get();
             default:
@@ -694,7 +701,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         out.accept(INJETORES.get(0).get());
                         for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
-                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
+                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());

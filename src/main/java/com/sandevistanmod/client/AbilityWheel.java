@@ -38,7 +38,7 @@ public final class AbilityWheel {
         SandevistanData d = ClientData.DATA;
         List<Ability> out = new ArrayList<>();
         if (d.implanted) {
-            ItemStack st = new ItemStack(SandevistanLogic.implantItem(SandevistanData.SLOT_BACK, d.variant, 1));
+            ItemStack st = new ItemStack(SandevistanLogic.implantItem(SandevistanData.SLOT_BACK, d.variant, Math.max(1, d.stier)));
             out.add(new Ability(st, st.getHoverName(), () -> PacketDistributor.sendToServer(new ActionPayload(0))));
         }
         if (d.extTier(SandevistanData.EXT_XRAY) != 0) {

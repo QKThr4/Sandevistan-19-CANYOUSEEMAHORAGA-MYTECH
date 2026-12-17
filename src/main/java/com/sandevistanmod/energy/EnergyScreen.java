@@ -17,6 +17,21 @@ public class EnergyScreen extends AbstractContainerScreen<EnergyMenu> {
     }
 
     @Override
+    protected void init() {
+        super.init();
+        if (EnergyBlock.isCharger(menu.kind()) && menu.pos() != null
+                && com.sandevistanmod.data.SandevistanData.get(net.minecraft.client.Minecraft.getInstance().player)
+                        .extTier(com.sandevistanmod.data.SandevistanData.EXT_INDUCT) > 0) {
+            addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Tx.t("induct.btn.on"), b ->
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.sandevistanmod.net.InductionPayload(menu.pos(), true)))
+                    .bounds(leftPos + 100, topPos + 28, 52, 14).build());
+            addRenderableWidget(net.minecraft.client.gui.components.Button.builder(net.minecraft.network.chat.Component.literal("X"), b ->
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.sandevistanmod.net.InductionPayload(menu.pos(), false)))
+                    .bounds(leftPos + 154, topPos + 28, 14, 14).build());
+        }
+    }
+
+    @Override
     protected void renderBg(GuiGraphics gg, float pt, int mx, int my) {
         gg.fill(leftPos - 1, topPos - 1, leftPos + imageWidth + 1, topPos + imageHeight + 1, 0xFF0B1116);
         gg.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF26323C);
@@ -27,7 +42,7 @@ public class EnergyScreen extends AbstractContainerScreen<EnergyMenu> {
             gg.fill(x - 1, y - 1, x + 17, y + 17, 0xFF0B1116);
             gg.fill(x, y, x + 16, y + 16, 0xFF47596A);
         }
-        boolean charger = menu.kind() == EnergyBlock.CHARGER;
+        boolean charger = EnergyBlock.isCharger(menu.kind());
         // chama (gerador) ou barra da bateria (carregador)
         if (!charger) {
             int fx = leftPos + 58;
@@ -43,11 +58,11 @@ public class EnergyScreen extends AbstractContainerScreen<EnergyMenu> {
             gg.fill(bx, by + 4, bx + 14 * menu.batteryPermille() / 1000, by + 12, 0xFF33CCFF);
         }
         if (charger) {
-            int bar = Math.round(menu.energy() * 128f / EnergyBlockEntity.BUFFER);
+            int bar = Math.round(menu.energy() * 128f / EnergyBlockEntity.buffer(EnergyBlock.chargerTier(menu.kind())));
             gg.fill(leftPos + 24, topPos + 54, leftPos + 152, topPos + 62, 0xFF1A1E22);
             gg.fill(leftPos + 24, topPos + 54, leftPos + 24 + bar, topPos + 62, 0xFF33CCFF);
-            gg.drawCenteredString(font, Tx.t("energy.buffer", menu.energy(), EnergyBlockEntity.BUFFER).getString(), leftPos + 88, topPos + 65, 0xFF66DDFF);
-            gg.drawCenteredString(font, Tx.t("charger.rate", menu.rate(), EnergyBlockEntity.CHARGER_IN).getString(), leftPos + 88, topPos + 75, 0xFFBBCCDD);
+            gg.drawCenteredString(font, Tx.t("energy.buffer", menu.energy(), EnergyBlockEntity.buffer(EnergyBlock.chargerTier(menu.kind()))).getString(), leftPos + 88, topPos + 65, 0xFF66DDFF);
+            gg.drawCenteredString(font, Tx.t("charger.rate", menu.rate(), EnergyBlockEntity.chargerIn(EnergyBlock.chargerTier(menu.kind()))).getString(), leftPos + 88, topPos + 75, 0xFFBBCCDD);
         } else {
             gg.drawCenteredString(font, Tx.t("gen.rate", menu.energy()).getString(), leftPos + 88, topPos + 58, 0xFF66DDFF);
             gg.drawCenteredString(font, Tx.t("gen.delivered", menu.rate()).getString(), leftPos + 88, topPos + 70, menu.rate() > 0 ? 0xFF7CFFA0 : 0xFFFF9977);
