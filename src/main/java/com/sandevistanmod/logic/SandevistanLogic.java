@@ -280,7 +280,7 @@ public final class SandevistanLogic {
             return false;
         }
         if ((slot == SandevistanData.SLOT_LEG_R || slot == SandevistanData.SLOT_LEG_L) && d.ext[SandevistanData.EXT_TENDON] != 0) {
-            bar(p, Tx.t(ChatFormatting.RED, "tendon.conflict"));
+            bar(p, Tx.t(ChatFormatting.RED, "leg.have.tendon"));
             return false;
         }
         if (slot == SandevistanData.SLOT_BACK && !d.neural) {
@@ -338,7 +338,8 @@ public final class SandevistanLogic {
                     && !((s == SandevistanData.SLOT_LEG_R || s == SandevistanData.SLOT_LEG_L) && d.ext[SandevistanData.EXT_TENDON] != 0)) slots.add(s);
         }
         if (slots.isEmpty()) {
-            bar(p, Tx.t(ChatFormatting.RED, "already"));
+            boolean legBlocked = d.ext[SandevistanData.EXT_TENDON] != 0 && ((mask & (1 << SandevistanData.SLOT_LEG_R)) != 0 || (mask & (1 << SandevistanData.SLOT_LEG_L)) != 0);
+            bar(p, Tx.t(ChatFormatting.RED, legBlocked ? "leg.have.tendon" : "already"));
             return false;
         }
         if (slots.contains(SandevistanData.SLOT_BACK) && !d.neural && !slots.contains(SandevistanData.SLOT_NEURAL)) {
@@ -522,6 +523,13 @@ public final class SandevistanLogic {
     // ---------- ligar / desligar ----------
     public static void handleAction(ServerPlayer p, int action) {
         SandevistanData d = SandevistanData.get(p);
+        if (action >= 100 && action < 100 + 2 * Quickhack.COUNT) {
+            // aba de Hacks: 100+id remove do Deck (o chip volta ao inventario), 100+COUNT+id instala um chip do inventario
+            if (action < 100 + Quickhack.COUNT) Quickhack.removeToInventory(p, action - 100);
+            else Quickhack.installFromInventory(p, action - 100 - Quickhack.COUNT);
+            send(p, d);
+            return;
+        }
         switch (action) {
             case 0 -> toggle(p, d);
             case 1 -> chat(p, Tx.t(ChatFormatting.YELLOW, "remove.doctor"));

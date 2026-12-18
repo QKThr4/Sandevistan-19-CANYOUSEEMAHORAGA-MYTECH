@@ -161,7 +161,7 @@ public final class AbilityWheel {
     static void drawRam(GuiGraphics gg, com.sandevistanmod.data.SandevistanData d, int cx, int bottom, net.minecraft.client.gui.Font font) {
         int max = d.ramMax();
         int cur = Math.max(0, Math.min(max, d.ram < 0 ? max : d.ram));
-        int cw = 7, ch = 14, gap = 3;
+        int cw = 4, ch = 7, gap = 2;
         int total = max * (cw + gap) - gap;
         int x0 = cx - total / 2;
         int top = bottom - ch;
@@ -172,17 +172,17 @@ public final class AbilityWheel {
             int light = on ? 0xFFB6FBFF : 0xFF264852;
             int dark = on ? 0xFF1BA9BD : 0xFF10222A;
             if (on) gg.fill(x - 1, top - 1, x + cw + 1, bottom + 1, 0x3033E6FF);
-            gg.fill(x, top, x + cw, bottom - 4, body);
-            gg.fill(x + 2, bottom - 4, x + cw, bottom, body);
-            gg.fill(x, top, x + 1, bottom - 4, light);
+            gg.fill(x, top, x + cw, bottom - 2, body);
+            gg.fill(x + 1, bottom - 2, x + cw, bottom, body);
+            gg.fill(x, top, x + 1, bottom - 2, light);
             gg.fill(x + cw - 1, top, x + cw, bottom, dark);
             gg.fill(x, top, x + cw, top + 1, light);
         }
-        int lineY = top - 4;
+        int lineY = top - 3;
         gg.fill(x0 - 4, lineY, x0 + total + 4, lineY + 1, 0xFFC8283C);
         gg.pose().pushPose();
-        float sc = 1.3f;
-        gg.pose().translate(cx, lineY - 12, 0);
+        float sc = 0.7f;
+        gg.pose().translate(cx, lineY - 8, 0);
         gg.pose().scale(sc, sc, 1f);
         gg.drawCenteredString(font, Component.translatable("sandevistan.ram.title", cur, max), 0, 0, 0xFFE0313F);
         gg.pose().popPose();

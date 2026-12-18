@@ -372,11 +372,11 @@ public final class BenchRecipes {
         }
         // Cyberdeck: Upgrade de RAM e Realocador de RAM (Cortex Frontal)
         out.add(r(ModRegistries.RAM_UPGRADE.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.MODULO_RAM, 3), i(ModRegistries.FIOS, 3), cap, melh2));
-        out.add(r(ModRegistries.RAM_REALOC.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.MODULO_RAM, 2), i(ModRegistries.BOBINA, 1), cap, melh2));
+        out.add(r(ModRegistries.RAM_REALOC.get(0).get(), 1, i(ModRegistries.CHIP, 2), i(ModRegistries.MODULO_RAM, 4), i(ModRegistries.BOBINA, 1), cap, i(ModRegistries.COMP_MELHORADO, 3)));
         // Tendoes de Jenkins (pernas): exclusivo com as Pernas Ciberneticas
-        out.add(r(ModRegistries.TENDOES.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.FIOS, 4), i(ModRegistries.MODULO_RAM, 1), cap, melh2));
-        out.add(r(ModRegistries.TENDOES.get(1).get(), 1, i(ModRegistries.TENDOES.get(0).get(), 1), i(ModRegistries.MODULO_RAM, 2), melh3, cap, chip));
-        out.add(r(ModRegistries.TENDOES.get(2).get(), 1, i(ModRegistries.TENDOES.get(1).get(), 1), i(ModRegistries.NUCLEO_COMP, 1), alta3, cap, chip));
+        out.add(r(ModRegistries.TENDOES.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.FIOS, 4), i(ModRegistries.MODULO_RAM, 1), cap, melh2, i(ModRegistries.MUSCULO, 2)));
+        out.add(r(ModRegistries.TENDOES.get(1).get(), 1, i(ModRegistries.TENDOES.get(0).get(), 1), i(ModRegistries.MODULO_RAM, 2), melh3, cap, chip, i(ModRegistries.MUSCULO, 2)));
+        out.add(r(ModRegistries.TENDOES.get(2).get(), 1, i(ModRegistries.TENDOES.get(1).get(), 1), i(ModRegistries.NUCLEO_COMP, 1), alta3, cap, chip, i(ModRegistries.MUSCULO, 2)));
         // Carregador por inducao (corpo)
         out.add(r(ModRegistries.INDUCAO.get(0).get(), 1, i(ModRegistries.CARREGADOR, 1), i(ModRegistries.BOBINA, 1), cap, melh2, chip));
         out.add(r(ModRegistries.INDUCAO.get(1).get(), 1, i(ModRegistries.INDUCAO.get(0).get(), 1), i(ModRegistries.CARREGADOR_2, 1), melh3, cap, chip));

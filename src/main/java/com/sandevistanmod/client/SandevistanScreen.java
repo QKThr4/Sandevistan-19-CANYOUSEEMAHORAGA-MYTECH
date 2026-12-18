@@ -27,7 +27,7 @@ public class SandevistanScreen extends Screen {
     private static boolean asked;
     private static final int GUIDE_PAGES = 14;
     private final java.util.List<Button> page0 = new java.util.ArrayList<>();
-    /** 0 implantes, 1 efeitos, 2 energia, 3 livro guia. */
+    /** 0 implantes, 1 efeitos, 2 energia, 3 livro guia, 4 hacks (so com o Deck). */
     private static int tab;
 
     public SandevistanScreen() {
@@ -57,13 +57,15 @@ public class SandevistanScreen extends Screen {
         int bx = cx() + 16;
         int y = y0();
         tab0 = addRenderableWidget(Button.builder(Tx.t("tab.implants"), b -> setTab(0))
-                .bounds(cx() - 184, y - 22, 90, 18).build());
+                .bounds(cx() - 186, y - 22, 73, 18).build());
         tab1 = addRenderableWidget(Button.builder(Tx.t("tab.effects"), b -> setTab(1))
-                .bounds(cx() - 92, y - 22, 90, 18).build());
+                .bounds(cx() - 111, y - 22, 73, 18).build());
         tab2 = addRenderableWidget(Button.builder(Tx.t("tab.energy"), b -> setTab(2))
-                .bounds(cx(), y - 22, 90, 18).build());
+                .bounds(cx() - 36, y - 22, 73, 18).build());
         tab3 = addRenderableWidget(Button.builder(Tx.t("tab.guide"), b -> setTab(3))
-                .bounds(cx() + 92, y - 22, 92, 18).build());
+                .bounds(cx() + 39, y - 22, 73, 18).build());
+        tab4 = addRenderableWidget(Button.builder(Tx.t("tab.hacks"), b -> setTab(4))
+                .bounds(cx() + 114, y - 22, 73, 18).build());
         prevPage = addRenderableWidget(Button.builder(Component.literal("<"), b -> guidePage = (guidePage + GUIDE_PAGES - 1) % GUIDE_PAGES)
                 .bounds(cx() - 196, y + 178, 22, 18).build());
         nextPage = addRenderableWidget(Button.builder(Component.literal(">"), b -> guidePage = (guidePage + 1) % GUIDE_PAGES)
@@ -107,6 +109,76 @@ public class SandevistanScreen extends Screen {
     }
 
     private Button ramBtn;
+    private Button tab4;
+
+    private boolean hasDeck() {
+        return ClientData.DATA.extTier(SandevistanData.EXT_DECK) != 0;
+    }
+
+    // ---- aba Hacks ----
+    private static final int HK_ROW = 20;
+
+    private int hkInstalledY(int i) {
+        return y0() + 58 + i * HK_ROW;
+    }
+
+    private java.util.List<Integer> installedHacks() {
+        java.util.List<Integer> l = new java.util.ArrayList<>();
+        for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) if ((ClientData.DATA.hacks & (1 << h)) != 0) l.add(h);
+        return l;
+    }
+
+    private java.util.List<Integer> inventoryHacks() {
+        java.util.List<Integer> l = new java.util.ArrayList<>();
+        var inv = Minecraft.getInstance().player.getInventory();
+        for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) {
+            var item = com.sandevistanmod.registry.ModRegistries.QUICKHACKS.get(h).get();
+            for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(item)) { l.add(h); break; }
+            if (l.size() >= 6) break;
+        }
+        return l;
+    }
+
+    private void drawHacks(GuiGraphics gg, int cx, int y0, int mx, int my) {
+        var d = ClientData.DATA;
+        int slots = com.sandevistanmod.logic.Quickhack.SLOTS[Math.max(0, Math.min(2, d.extTier(SandevistanData.EXT_DECK) - 1))];
+        gg.drawCenteredString(this.font, Tx.t("hacks.title", installedHacks().size(), slots), cx, y0 + 8, 0x39FF14);
+        gg.drawString(this.font, Tx.t("hacks.installed"), cx - 190, y0 + 42, 0xFFFFD060, false);
+        gg.drawString(this.font, Tx.t("hacks.inventory"), cx + 6, y0 + 42, 0xFFFFD060, false);
+        var inst = installedHacks();
+        for (int i = 0; i < inst.size(); i++) {
+            int h = inst.get(i);
+            int y = hkInstalledY(i);
+            boolean hov = in(mx, my, cx - 190, y, 180, HK_ROW - 2);
+            gg.fill(cx - 190, y, cx - 10, y + HK_ROW - 2, hov ? 0xFF3A2A2A : 0xFF1A1E22);
+            gg.renderItem(new net.minecraft.world.item.ItemStack(com.sandevistanmod.registry.ModRegistries.QUICKHACKS.get(h).get()), cx - 188, y);
+            gg.drawString(this.font, hackName(h), cx - 170, y + 5, 0xFFE8E8E8, false);
+            gg.drawString(this.font, com.sandevistanmod.logic.Quickhack.COST[h] + " RAM", cx - 52, y + 5, 0xFF3FE8F2, false);
+            if (hov) gg.drawString(this.font, "x", cx - 17, y + 5, 0xFFFF6060, false);
+        }
+        var inv = inventoryHacks();
+        for (int i = 0; i < inv.size(); i++) {
+            int h = inv.get(i);
+            int y = hkInstalledY(i);
+            boolean ok = d.extTier(SandevistanData.EXT_DECK) >= com.sandevistanmod.logic.Quickhack.MIN_TIER[h];
+            boolean hov = in(mx, my, cx + 6, y, 184, HK_ROW - 2);
+            gg.fill(cx + 6, y, cx + 190, y + HK_ROW - 2, hov ? 0xFF22402A : 0xFF1A1E22);
+            gg.renderItem(new net.minecraft.world.item.ItemStack(com.sandevistanmod.registry.ModRegistries.QUICKHACKS.get(h).get()), cx + 8, y);
+            gg.drawString(this.font, hackName(h), cx + 28, y + 5, ok ? 0xFFE8E8E8 : 0xFF888888, false);
+            gg.drawString(this.font, ok ? "+" : Tx.t("hacks.tier", com.sandevistanmod.logic.Quickhack.MIN_TIER[h]).getString(), cx + 176, y + 5, ok ? 0xFF60FF60 : 0xFFFF6060, false);
+        }
+        if (inst.isEmpty()) gg.drawString(this.font, Tx.t("hacks.none"), cx - 186, y0 + 60, 0xFF888888, false);
+        if (inv.isEmpty()) gg.drawString(this.font, Tx.t("hacks.noinv"), cx + 10, y0 + 60, 0xFF888888, false);
+        gg.drawCenteredString(this.font, Tx.t("hacks.help"), cx, y0 + 190, 0xFF8899AA);
+    }
+
+    private static Component hackName(int h) {
+        return Component.translatable("item.sandevistan.quickhack_" + com.sandevistanmod.logic.Quickhack.KEYS[h]);
+    }
+
+    private static boolean in(double mx, double my, int x, int y, int w, int h) {
+        return mx >= x && mx < x + w && my >= y && my < y + h;
+    }
 
     private static Component ramLabel() {
         var d = ClientData.DATA;
@@ -141,6 +213,11 @@ public class SandevistanScreen extends Screen {
         if (tab1 != null) tab1.active = tab != 1;
         if (tab2 != null) tab2.active = tab != 2;
         if (tab3 != null) tab3.active = tab != 3;
+        if (tab4 != null) {
+            tab4.visible = hasDeck();
+            tab4.active = tab != 4;
+        }
+        if (tab == 4 && !hasDeck()) tab = 0;
         if (prevPage != null) prevPage.visible = tab == 3;
         if (nextPage != null) nextPage.visible = tab == 3;
     }
@@ -256,6 +333,23 @@ public class SandevistanScreen extends Screen {
             PacketDistributor.sendToServer(new ActionPayload(6));
             return true;
         }
+        if (button == 0 && tab == 4 && hasDeck()) {
+            int cx = cx();
+            var inst = installedHacks();
+            for (int i = 0; i < inst.size(); i++) {
+                if (in(mx, my, cx - 190, hkInstalledY(i), 180, HK_ROW - 2)) {
+                    PacketDistributor.sendToServer(new ActionPayload(100 + inst.get(i)));
+                    return true;
+                }
+            }
+            var inv = inventoryHacks();
+            for (int i = 0; i < inv.size(); i++) {
+                if (in(mx, my, cx + 6, hkInstalledY(i), 184, HK_ROW - 2)) {
+                    PacketDistributor.sendToServer(new ActionPayload(100 + com.sandevistanmod.logic.Quickhack.COUNT + inv.get(i)));
+                    return true;
+                }
+            }
+        }
         if (button == 0 && tab == 0) {
             for (int i = 0; i < 2; i++) {
                 if (ClientData.DATA.chip[i] != 0 && in(mx, my, chipX(i), chipY())) {
@@ -287,6 +381,10 @@ public class SandevistanScreen extends Screen {
         }
         if (tab == 3) {
             drawGuide(gg, cx, y0);
+            return;
+        }
+        if (tab == 4) {
+            drawHacks(gg, cx, y0, mouseX, mouseY);
             return;
         }
         SandevistanData d = ClientData.DATA;

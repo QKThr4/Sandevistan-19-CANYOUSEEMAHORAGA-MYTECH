@@ -932,7 +932,6 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         ovh = t.getBoolean("ovh");
         reflexCd = Math.max(0f, t.getFloat("rcd"));
         reflexOff = t.getBoolean("rfo");
-        hacks = ext[EXT_DECK] == 0 ? 0 : t.getInt("qhk") & 0x7FF;
         overuse = Math.max(0f, Math.min(100f, t.getFloat("ovu")));
         ramBase = t.contains("rmb") ? Math.max(RAM_START, Math.min(RAM_CAP, t.getInt("rmb"))) : RAM_START;
         ram = t.contains("ram") ? t.getInt("ram") : -1;
@@ -947,6 +946,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         batEnergy = Math.max(0, t.getInt("bate"));
         int[] ex = t.getIntArray("ext");
         for (int i = 0; i < EXT_COUNT; i++) ext[i] = i < ex.length ? Math.max(0, Math.min(maxExtTier(i), ex[i])) : 0;
+        hacks = ext[EXT_DECK] == 0 ? 0 : t.getInt("qhk") & 0x7FF;
         reactorEnergy = t.contains("reac") ? Math.max(0, t.getInt("reac")) : 0;
         if (!t.contains("reac") && batType == 0) {
             // dados antigos: a energia do reator ficava no campo da bateria

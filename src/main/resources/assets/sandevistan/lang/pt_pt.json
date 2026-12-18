@@ -841,5 +841,20 @@
   "sandevistan.quickhack.noram": "RAM insuficiente (precisa de %s, você tem %s).",
   "sandevistan.quickhack.ramfull": "A RAM do Cyberdeck já está no máximo.",
   "sandevistan.quickhack.noxp": "Você precisa de %s níveis de experiência.",
-  "sandevistan.quickhack.ramup": "RAM do Cyberdeck melhorada para %s/%s."
+  "sandevistan.quickhack.ramup": "RAM do Cyberdeck melhorada para %s/%s.",
+  "sandevistan.ext.slot.19": "Indução",
+  "sandevistan.ext.slot.20": "Deck de Quickhack",
+  "sandevistan.ext.slot.21": "Tendões de Jenkins",
+  "sandevistan.ext.slot.22": "Upgrade de RAM",
+  "sandevistan.ext.slot.23": "Realocador de RAM",
+  "sandevistan.leg.have.tendon": "Você já tem um implante de perna instalado (Tendões de Jenkins).",
+  "sandevistan.tendon.have.legs": "Você já tem um implante de perna instalado (Pernas Cibernéticas).",
+  "sandevistan.tab.hacks": "Hacks",
+  "sandevistan.hacks.title": "Deck de Quickhack (%s/%s)",
+  "sandevistan.hacks.installed": "Instalados (clique para remover)",
+  "sandevistan.hacks.inventory": "No inventário (clique para instalar)",
+  "sandevistan.hacks.tier": "Deck tier %s",
+  "sandevistan.hacks.none": "Nenhum hack instalado.",
+  "sandevistan.hacks.noinv": "Nenhum chip de hack no inventário.",
+  "sandevistan.hacks.help": "Os hacks instalados aparecem na roleta de habilidades. Os chips voltam ao inventário."
 }

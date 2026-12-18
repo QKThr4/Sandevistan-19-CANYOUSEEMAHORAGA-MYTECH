@@ -841,5 +841,20 @@
   "sandevistan.quickhack.noram": "Not enough RAM (needs %s, you have %s).",
   "sandevistan.quickhack.ramfull": "Cyberdeck RAM is already at its maximum.",
   "sandevistan.quickhack.noxp": "You need %s experience levels.",
-  "sandevistan.quickhack.ramup": "Cyberdeck RAM upgraded to %s/%s."
+  "sandevistan.quickhack.ramup": "Cyberdeck RAM upgraded to %s/%s.",
+  "sandevistan.ext.slot.19": "Induction",
+  "sandevistan.ext.slot.20": "Quickhack Deck",
+  "sandevistan.ext.slot.21": "Jenkins Tendons",
+  "sandevistan.ext.slot.22": "RAM Upgrade",
+  "sandevistan.ext.slot.23": "RAM Reallocator",
+  "sandevistan.leg.have.tendon": "You already have a leg implant installed (Jenkins Tendons).",
+  "sandevistan.tendon.have.legs": "You already have a leg implant installed (Cybernetic Legs).",
+  "sandevistan.tab.hacks": "Hacks",
+  "sandevistan.hacks.title": "Quickhack Deck (%s/%s)",
+  "sandevistan.hacks.installed": "Installed (click to remove)",
+  "sandevistan.hacks.inventory": "In your inventory (click to install)",
+  "sandevistan.hacks.tier": "Deck tier %s",
+  "sandevistan.hacks.none": "No hack installed.",
+  "sandevistan.hacks.noinv": "No hack chips in your inventory.",
+  "sandevistan.hacks.help": "Installed hacks appear in the ability wheel. Chips return to your inventory."
 }

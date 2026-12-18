@@ -73,7 +73,7 @@ public final class ExtLogic {
             return;
         }
         if (slot == SandevistanData.EXT_TENDON && (d.legR || d.legL)) {
-            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "tendon.conflict"));
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "tendon.have.legs"));
             return;
         }
         boolean creative = p.getAbilities().instabuild;

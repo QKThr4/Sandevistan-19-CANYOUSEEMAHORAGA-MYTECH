@@ -20,7 +20,7 @@ public class EnergyScreen extends AbstractContainerScreen<EnergyMenu> {
     protected void init() {
         super.init();
         if (EnergyBlock.isCharger(menu.kind()) && menu.pos() != null
-                && com.sandevistanmod.data.SandevistanData.get(net.minecraft.client.Minecraft.getInstance().player)
+                && com.sandevistanmod.client.ClientData.DATA
                         .extTier(com.sandevistanmod.data.SandevistanData.EXT_INDUCT) > 0) {
             addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Tx.t("induct.btn.on"), b ->
                     net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.sandevistanmod.net.InductionPayload(menu.pos(), true)))

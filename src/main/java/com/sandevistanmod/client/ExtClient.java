@@ -50,8 +50,9 @@ public final class ExtClient {
     }
 
     @SubscribeEvent
-    public static void fov(ComputeFovModifierEvent e) {
-        if (zooming()) e.setNewFovModifier(e.getNewFovModifier() / zoom);
+    public static void fov(net.neoforged.neoforge.client.event.ViewportEvent.ComputeFov e) {
+        // usa o FOV final (nao o modificador de efeitos), entao funciona mesmo com "Efeitos de FOV" em 0 ou outro modificador ativo
+        if (zooming()) e.setFOV(e.getFOV() / zoom);
     }
 
     @SubscribeEvent
