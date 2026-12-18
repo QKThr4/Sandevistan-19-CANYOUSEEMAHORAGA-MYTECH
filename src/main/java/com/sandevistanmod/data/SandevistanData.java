@@ -511,7 +511,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (psychotic ? 1 : 0);
         h = h * 31L + (blind ? 1 : 0);
         h = h * 31L + (long) Math.floor(mindLost);
-        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0) + (reflexOff ? 11 : 0) + hacks * 13L;
+        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0) + (reflexOff ? 11 : 0) + hacks * 13L + ram * 17L + ramBase * 19L;
         h = h * 31L + (long) Math.floor(overuse);
         h = h * 31L + (long) Math.floor(sand * 100f);
         h = h * 31L + (adrOn ? 1 : 0) + (glideOn ? 2 : 0);
@@ -571,7 +571,26 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int EXT_DECK = 20;
     /** Tendoes de Jenkins (3 tiers, pernas): corrida mais rapida que acaba aos poucos. Exclusivo com as Pernas Ciberneticas. */
     public static final int EXT_TENDON = 21;
-    public static final int EXT_COUNT = 22;
+    /** Implante de Upgrade de RAM (+2 de RAM maxima) e Realocador de RAM (RAM regenera 2 s mais rapido). Sem tiers. */
+    public static final int EXT_RAMUP = 22;
+    public static final int EXT_REALLOC = 23;
+    public static final int EXT_COUNT = 24;
+    public static final int RAM_START = 6;
+    public static final int RAM_CAP = 14;
+    public static final float RAM_REGEN = 5f;
+    public static final float RAM_REGEN_FAST = 3f;
+    /** RAM base (6 a 14, melhorada com XP) e RAM atual (-1 = encher no primeiro tick). */
+    public int ramBase = RAM_START;
+    public int ram = -1;
+    public transient float deckRamT;
+
+    public int ramMax() {
+        return ramBase + (ext[EXT_RAMUP] != 0 ? 2 : 0);
+    }
+
+    public float ramPeriod() {
+        return ext[EXT_REALLOC] != 0 ? RAM_REGEN_FAST : RAM_REGEN;
+    }
     /** Duracao da barra (s) por tier. */
     public static final float[] TENDON_TIME = {5f, 7f, 9f};
     /** Barra atual dos Tendoes (transiente; negativo = encher ao maximo). */
@@ -628,7 +647,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     }
 
     public static int maxExtTier(int slot) {
-        if (slot == EXT_ADREN || slot == EXT_BLOOD || slot == EXT_MICRO || slot == EXT_DOSE) return 1;
+        if (slot == EXT_ADREN || slot == EXT_BLOOD || slot == EXT_MICRO || slot == EXT_DOSE || slot == EXT_RAMUP || slot == EXT_REALLOC) return 1;
         if (slot == EXT_SKIN) return 6;
         return slot == EXT_JET || slot == EXT_REACTOR || slot == EXT_MANTIS_R || slot == EXT_MANTIS_L ? 4 : 3;
     }
@@ -655,7 +674,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
             {0f, 0f, 0f, 0f}, {2f, 3f, 4f, 4f}, {7f, 8f, 10f, 13f}, {6f, 7f, 8f, 9f}, {6f, 7f, 8f, 9f}, {2f, 3f, 4f, 4f},
             {8f, 9f, 9f, 9f}, {8f, 9f, 9f, 9f},
             {4f, 6f, 8f, 8f}, {3f, 3f, 3f, 3f}, {3f, 3f, 3f, 3f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f},
-            {5f, 6f, 8f, 10f, 11f, 12f}, {5f, 6f, 7f, 7f}, {4f, 5f, 6f, 6f}, {5f, 6f, 7f, 7f}};
+            {5f, 6f, 8f, 10f, 11f, 12f}, {5f, 6f, 7f, 7f}, {4f, 5f, 6f, 6f}, {5f, 6f, 7f, 7f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f}};
     private static final float[][] EYE_LOAD = {{2f, 2f, 3f, 3f}, {4f, 4f, 4f, 4f}, {4f, 5f, 6f, 6f}, {3f, 4f, 4f, 4f}};
     private static final int[][] EXT_COST = {{10, 14, 18, 18}, {10, 14, 18, 18}, {16, 22, 28, 64}, {8, 12, 16, 16}, {10, 14, 18, 18},
             {0, 0, 0, 0}, {10, 14, 18, 18}, {30, 40, 50, 120}, {14, 18, 22, 48}, {14, 18, 22, 48}, {10, 14, 18, 18}};
@@ -827,6 +846,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putFloat("rcd", reflexCd);
         t.putBoolean("rfo", reflexOff);
         t.putInt("qhk", hacks);
+        t.putInt("rmb", ramBase);
+        t.putInt("ram", ram);
         t.putFloat("ovu", overuse);
         t.putBoolean("adrn", adrOn);
         t.putBoolean("glide", glideOn);
@@ -913,6 +934,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         reflexOff = t.getBoolean("rfo");
         hacks = ext[EXT_DECK] == 0 ? 0 : t.getInt("qhk") & 0x7FF;
         overuse = Math.max(0f, Math.min(100f, t.getFloat("ovu")));
+        ramBase = t.contains("rmb") ? Math.max(RAM_START, Math.min(RAM_CAP, t.getInt("rmb"))) : RAM_START;
+        ram = t.contains("ram") ? t.getInt("ram") : -1;
         adrOn = t.getBoolean("adrn");
         glideOn = t.getBoolean("glide");
         psy = t.getFloat("psy");

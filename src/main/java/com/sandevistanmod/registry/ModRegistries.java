@@ -465,6 +465,8 @@ public final class ModRegistries {
             new Object[][] {{2}, {3}, {4}});
     public static final List<DeferredItem<ExtItem>> TENDOES = extTiers("implante_tendoes_jenkins", SandevistanData.EXT_TENDON, 0, "tooltip.ext.tendon",
             new Object[][] {{5}, {7}, {9}});
+    public static final List<DeferredItem<ExtItem>> RAM_UPGRADE = extTiers("implante_ram", SandevistanData.EXT_RAMUP, 0, "tooltip.ext.ramup", null);
+    public static final List<DeferredItem<ExtItem>> RAM_REALOC = extTiers("realocador_ram", SandevistanData.EXT_REALLOC, 0, "tooltip.ext.ramrealloc", null);
     public static final List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> QUICKHACKS = quickhacks();
 
     private static List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> quickhacks() {
@@ -522,6 +524,10 @@ public final class ModRegistries {
                 return REGULADOR.get(0).get();
             case SandevistanData.EXT_DECK:
                 return DECK.get(Math.min(i, DECK.size() - 1)).get();
+            case SandevistanData.EXT_RAMUP:
+                return RAM_UPGRADE.get(0).get();
+            case SandevistanData.EXT_REALLOC:
+                return RAM_REALOC.get(0).get();
             case SandevistanData.EXT_TENDON:
                 return TENDOES.get(Math.min(i, TENDOES.size() - 1)).get();
             case SandevistanData.EXT_INDUCT:
@@ -719,7 +725,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         out.accept(INJETORES.get(0).get());
                         for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
-                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO, DECK, TENDOES)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
+                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO, DECK, TENDOES, RAM_UPGRADE, RAM_REALOC)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());

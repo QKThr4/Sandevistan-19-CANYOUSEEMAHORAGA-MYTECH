@@ -370,6 +370,9 @@ public final class BenchRecipes {
             else if (mt == 2) out.add(r(qh, 1, chip, i(ModRegistries.MODULO_RAM, 2), i(ModRegistries.FIOS, 3), melh2, cap));
             else out.add(r(qh, 1, i(ModRegistries.CHIP, 2), i(ModRegistries.MODULO_RAM, 3), i(ModRegistries.NUCLEO_COMP, 1), alta3, cap));
         }
+        // Cyberdeck: Upgrade de RAM e Realocador de RAM (Cortex Frontal)
+        out.add(r(ModRegistries.RAM_UPGRADE.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.MODULO_RAM, 3), i(ModRegistries.FIOS, 3), cap, melh2));
+        out.add(r(ModRegistries.RAM_REALOC.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.MODULO_RAM, 2), i(ModRegistries.BOBINA, 1), cap, melh2));
         // Tendoes de Jenkins (pernas): exclusivo com as Pernas Ciberneticas
         out.add(r(ModRegistries.TENDOES.get(0).get(), 1, i(ModRegistries.CHIP, 1), i(ModRegistries.FIOS, 4), i(ModRegistries.MODULO_RAM, 1), cap, melh2));
         out.add(r(ModRegistries.TENDOES.get(1).get(), 1, i(ModRegistries.TENDOES.get(0).get(), 1), i(ModRegistries.MODULO_RAM, 2), melh3, cap, chip));

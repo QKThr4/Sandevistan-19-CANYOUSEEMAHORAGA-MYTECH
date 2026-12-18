@@ -25,7 +25,8 @@ public final class Quickhack {
 
     public static final int COUNT = 11;
     public static final String[] KEYS = {"short_circuit", "paralysis", "memory_wipe", "ping", "contagion", "cyberware_malfunction", "cyberpsychosis", "interact", "overheat", "overload", "area_burst"};
-    public static final int[] COST = {250, 300, 200, 150, 400, 450, 600, 150, 350, 800, 900};
+    /** Custo em RAM do Cyberdeck. */
+    public static final int[] COST = {3, 4, 3, 2, 5, 6, 7, 2, 4, 5, 8};
     public static final float[] CD = {8f, 15f, 20f, 12f, 20f, 25f, 30f, 10f, 20f, 40f, 35f};
     /** Tier minimo do Deck para instalar/usar o hack. */
     public static final int[] MIN_TIER = {1, 1, 1, 1, 2, 2, 2, 1, 2, 3, 3};
@@ -75,6 +76,35 @@ public final class Quickhack {
         return true;
     }
 
+    /** Gasta niveis de XP para +1 de RAM base (6 -> 14). Custo: RAM base - 1 niveis. */
+    public static void upgradeRam(ServerPlayer p) {
+        SandevistanData d = SandevistanData.get(p);
+        if (d.extTier(SandevistanData.EXT_DECK) == 0) {
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "quickhack.nodeck"));
+            return;
+        }
+        if (d.ramBase >= SandevistanData.RAM_CAP) {
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "quickhack.ramfull"));
+            return;
+        }
+        int cost = ramUpgradeCost(d.ramBase);
+        boolean creative = p.getAbilities().instabuild;
+        if (!creative && p.experienceLevel < cost) {
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "quickhack.noxp", cost));
+            return;
+        }
+        if (!creative) p.giveExperienceLevels(-cost);
+        d.ramBase++;
+        d.ram = Math.min(d.ramMax(), Math.max(0, d.ram) + 1);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.6f);
+        SandevistanLogic.bar(p, Tx.t(ChatFormatting.AQUA, "quickhack.ramup", d.ramMax(), d.ramMax()));
+        SandevistanLogic.send(p, d);
+    }
+
+    public static int ramUpgradeCost(int base) {
+        return Math.max(1, base - 1);
+    }
+
     private static LivingEntity target(ServerPlayer p) {
         Vec3 eye = p.getEyePosition();
         Vec3 look = p.getLookAngle();
@@ -107,8 +137,8 @@ public final class Quickhack {
             SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "quickhack.cooldown", (int) Math.ceil(d.hackCd[hack])));
             return;
         }
-        if (!d.hasEnergy() || d.energyNow() < COST[hack]) {
-            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "quickhack.noenergy", COST[hack]));
+        if (d.ram < COST[hack]) {
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "quickhack.noram", COST[hack], d.ram));
             return;
         }
         LivingEntity t = null;
@@ -210,7 +240,7 @@ public final class Quickhack {
             }
             default -> {}
         }
-        SandevistanLogic.drainEnergy(d, COST[hack]);
+        d.ram -= COST[hack];
         d.hackCd[hack] = CD[hack];
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7f, 1.8f);
         SandevistanLogic.bar(p, Tx.t(ChatFormatting.AQUA, "quickhack.cast", Tx.t("item.sandevistan.quickhack_" + KEYS[hack])));
@@ -306,6 +336,19 @@ public final class Quickhack {
             return;
         }
         blockTick(p);
+        int rm = d.ramMax();
+        if (d.ram < 0) d.ram = rm;
+        if (d.ram > rm) d.ram = rm;
+        if (d.ram < rm) {
+            d.deckRamT += dt;
+            float per = d.ramPeriod();
+            while (d.deckRamT >= per && d.ram < rm) {
+                d.deckRamT -= per;
+                d.ram++;
+            }
+        } else {
+            d.deckRamT = 0f;
+        }
         for (int i = 0; i < COUNT; i++) if (d.hackCd[i] > 0f) d.hackCd[i] = Math.max(0f, d.hackCd[i] - dt);
         if (d.hackFx.isEmpty()) return;
         ServerLevel sl = p.serverLevel();

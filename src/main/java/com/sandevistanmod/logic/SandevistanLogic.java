@@ -537,6 +537,7 @@ public final class SandevistanLogic {
                 send(p, d);
             }
             case 6 -> removeBattery(p, d);
+            case 91 -> Quickhack.upgradeRam(p);
             case 90 -> {
                 d.guideSeen = true;
                 Net.sync(p);

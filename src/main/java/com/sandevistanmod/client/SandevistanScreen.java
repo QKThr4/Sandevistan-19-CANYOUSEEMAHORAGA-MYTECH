@@ -100,7 +100,18 @@ public class SandevistanScreen extends Screen {
                     b.setMessage(introLabel());
                 })
                 .bounds(bx + 174, y + 246, 176, 20).build()));
+        ramBtn = addRenderableWidget(Button.builder(ramLabel(), b -> PacketDistributor.sendToServer(new ActionPayload(91)))
+                .bounds(bx, y + 270, 170, 20).build());
+        page0.add(ramBtn);
         updateWidgets();
+    }
+
+    private Button ramBtn;
+
+    private static Component ramLabel() {
+        var d = ClientData.DATA;
+        if (d.ramBase >= SandevistanData.RAM_CAP) return Tx.t("btn.ramup.max", d.ramMax());
+        return Tx.t("btn.ramup", d.ramBase, d.ramBase + 1, com.sandevistanmod.logic.Quickhack.ramUpgradeCost(d.ramBase));
     }
 
     private static Component introLabel() {
@@ -121,6 +132,10 @@ public class SandevistanScreen extends Screen {
     private void updateWidgets() {
         for (Button b : page0) b.visible = tab == 0;
         if (volSlider != null) volSlider.visible = tab == 0;
+        if (ramBtn != null) {
+            ramBtn.visible = tab == 0 && ClientData.DATA.extTier(SandevistanData.EXT_DECK) != 0;
+            ramBtn.setMessage(ramLabel());
+        }
         if (armBtn != null) armBtn.visible = tab == 0 && ClientData.DATA.arms() + ClientData.DATA.legs() > 0;
         if (tab0 != null) tab0.active = tab != 0;
         if (tab1 != null) tab1.active = tab != 1;

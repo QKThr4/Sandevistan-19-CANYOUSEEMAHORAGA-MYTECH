@@ -804,7 +804,7 @@
   "item.sandevistan.deck_quickhack_2": "Deck de Quickhack II",
   "item.sandevistan.deck_quickhack_3": "Deck de Quickhack III",
   "sandevistan.tooltip.ext.deck": "Cabeça: guarda %s chips de Quickhack. Botão direito no chip para instalar; os hacks aparecem na roleta de habilidades. Mire e use.",
-  "sandevistan.tooltip.quickhack.stats": "%s FE · recarga %s s · Deck tier %s+",
+  "sandevistan.tooltip.quickhack.stats": "%s RAM · recarga %s s · Deck tier %s+",
   "sandevistan.tooltip.quickhack.use": "Botão direito: instalar no Deck · Shift+botão direito: remover",
   "sandevistan.quickhack.nodeck": "Você precisa do Deck de Quickhack implantado.",
   "sandevistan.quickhack.already": "Esse hack já está instalado.",
@@ -830,5 +830,16 @@
   "sandevistan.tooltip.quickhack.overload": "Zera a energia de um jogador e desliga o Sandevistan dele; atordoa mobs e robôs.",
   "item.sandevistan.quickhack_area_burst": "Quickhack: Hack em Área",
   "sandevistan.tooltip.quickhack.area_burst": "Dá curto-circuito em todos num raio de 6 blocos do alvo.",
-  "sandevistan.quickhack.nointeract": "Nada para hackear ali."
+  "sandevistan.quickhack.nointeract": "Nada para hackear ali.",
+  "item.sandevistan.implante_ram": "Implante de Upgrade de RAM",
+  "item.sandevistan.realocador_ram": "Realocador de RAM",
+  "sandevistan.tooltip.ext.ramup": "Córtex Frontal: +2 de RAM máxima do Cyberdeck (até 16/16).",
+  "sandevistan.tooltip.ext.ramrealloc": "Córtex Frontal: a RAM do Cyberdeck regenera 2 segundos mais rápido (3 s por ponto).",
+  "sandevistan.ram.title": "CYBERDECK RAM: %s/%s",
+  "sandevistan.btn.ramup": "Melhorar RAM %s -> %s (%s níveis)",
+  "sandevistan.btn.ramup.max": "RAM no máximo (%s)",
+  "sandevistan.quickhack.noram": "RAM insuficiente (precisa de %s, você tem %s).",
+  "sandevistan.quickhack.ramfull": "A RAM do Cyberdeck já está no máximo.",
+  "sandevistan.quickhack.noxp": "Você precisa de %s níveis de experiência.",
+  "sandevistan.quickhack.ramup": "RAM do Cyberdeck melhorada para %s/%s."
 }

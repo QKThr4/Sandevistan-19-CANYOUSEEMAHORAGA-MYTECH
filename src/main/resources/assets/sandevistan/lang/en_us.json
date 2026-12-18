@@ -804,7 +804,7 @@
   "item.sandevistan.deck_quickhack_2": "Quickhack Deck II",
   "item.sandevistan.deck_quickhack_3": "Quickhack Deck III",
   "sandevistan.tooltip.ext.deck": "Head: holds %s Quickhack chips. Right-click a chip to install it; the hacks appear in the ability wheel. Aim and use.",
-  "sandevistan.tooltip.quickhack.stats": "%s FE · %s s cooldown · Deck tier %s+",
+  "sandevistan.tooltip.quickhack.stats": "%s RAM · %s s cooldown · Deck tier %s+",
   "sandevistan.tooltip.quickhack.use": "Right-click: install in Deck · Shift+right-click: remove",
   "sandevistan.quickhack.nodeck": "You need a Quickhack Deck implanted.",
   "sandevistan.quickhack.already": "That hack is already installed.",
@@ -830,5 +830,16 @@
   "sandevistan.tooltip.quickhack.overload": "Drains a player's energy and shuts down their Sandevistan; stuns mobs and robots.",
   "item.sandevistan.quickhack_area_burst": "Quickhack: Area Hack",
   "sandevistan.tooltip.quickhack.area_burst": "Short-circuits every creature within 6 blocks of the target.",
-  "sandevistan.quickhack.nointeract": "Nothing to hack there."
+  "sandevistan.quickhack.nointeract": "Nothing to hack there.",
+  "item.sandevistan.implante_ram": "RAM Upgrade Implant",
+  "item.sandevistan.realocador_ram": "RAM Reallocator",
+  "sandevistan.tooltip.ext.ramup": "Frontal Cortex: +2 maximum Cyberdeck RAM (up to 16/16).",
+  "sandevistan.tooltip.ext.ramrealloc": "Frontal Cortex: Cyberdeck RAM regenerates 2 seconds faster (3 s per point).",
+  "sandevistan.ram.title": "CYBERDECK RAM: %s/%s",
+  "sandevistan.btn.ramup": "Upgrade RAM %s -> %s (%s levels)",
+  "sandevistan.btn.ramup.max": "RAM at maximum (%s)",
+  "sandevistan.quickhack.noram": "Not enough RAM (needs %s, you have %s).",
+  "sandevistan.quickhack.ramfull": "Cyberdeck RAM is already at its maximum.",
+  "sandevistan.quickhack.noxp": "You need %s experience levels.",
+  "sandevistan.quickhack.ramup": "Cyberdeck RAM upgraded to %s/%s."
 }
