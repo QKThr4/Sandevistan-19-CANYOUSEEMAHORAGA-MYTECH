@@ -74,6 +74,7 @@ public class ExtItem extends Item {
         tooltip.add(Tx.t(ChatFormatting.GRAY, energy ? "tooltip.ext.energy" : "tooltip.ext.noenergy"));
         tooltip.add(Tx.t(ChatFormatting.GRAY, "tooltip.ext.load", Math.round(SandevistanData.extLoad(slot, tier, eyeType))));
         tooltip.add(Tx.t(ChatFormatting.GRAY, "tooltip.ext.use"));
+        if (slot == SandevistanData.EXT_TENDON) tooltip.add(Tx.t(ChatFormatting.RED, "tooltip.ext.tendon.2"));
         if (SandevistanData.extNeedsNeural(slot)) tooltip.add(Tx.t(ChatFormatting.AQUA, "tooltip.needneural"));
     }
 }

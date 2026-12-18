@@ -800,8 +800,6 @@
   "sandevistan.tooltip.quickhack.cyberware_malfunction": "Enfraquece e atrasa o alvo; desliga o Sandevistan de um jogador.",
   "item.sandevistan.quickhack_cyberpsychosis": "Quickhack: Ciberpsicose",
   "sandevistan.tooltip.quickhack.cyberpsychosis": "O alvo ataca os próprios aliados.",
-  "item.sandevistan.quickhack_suicide": "Quickhack: Suicídio",
-  "sandevistan.tooltip.quickhack.suicide": "Mata o alvo (chefes só levam dano; jogadores perdem 6 corações).",
   "item.sandevistan.deck_quickhack": "Deck de Quickhack",
   "item.sandevistan.deck_quickhack_2": "Deck de Quickhack II",
   "item.sandevistan.deck_quickhack_3": "Deck de Quickhack III",
@@ -817,5 +815,11 @@
   "sandevistan.quickhack.cooldown": "Recarregando: %s s",
   "sandevistan.quickhack.noenergy": "Energia insuficiente (%s FE).",
   "sandevistan.quickhack.notarget": "Nenhum alvo na mira.",
-  "sandevistan.quickhack.cast": "Hack: %s"
+  "sandevistan.quickhack.cast": "Hack: %s",
+  "item.sandevistan.implante_tendoes_jenkins": "Tendões de Jenkins",
+  "item.sandevistan.implante_tendoes_jenkins_2": "Tendões de Jenkins II",
+  "item.sandevistan.implante_tendoes_jenkins_3": "Tendões de Jenkins III",
+  "sandevistan.tooltip.ext.tendon": "Pernas: correr dá +30%% de velocidade, que cai para +10%% após %ss de corrida contínua. Recupera enquanto você não corre.",
+  "sandevistan.tooltip.ext.tendon.2": "Substitui as Pernas Cibernéticas: só dá para ter um dos dois.",
+  "sandevistan.tendon.conflict": "Não dá para instalar junto das Pernas Cibernéticas (e vice-versa)."
 }

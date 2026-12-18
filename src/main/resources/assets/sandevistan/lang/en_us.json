@@ -800,8 +800,6 @@
   "sandevistan.tooltip.quickhack.cyberware_malfunction": "Weakens and slows the target; shuts down a player's Sandevistan.",
   "item.sandevistan.quickhack_cyberpsychosis": "Quickhack: Cyberpsychosis",
   "sandevistan.tooltip.quickhack.cyberpsychosis": "The target attacks its own allies.",
-  "item.sandevistan.quickhack_suicide": "Quickhack: Suicide",
-  "sandevistan.tooltip.quickhack.suicide": "Kills the target (bosses only take damage; players lose 6 hearts).",
   "item.sandevistan.deck_quickhack": "Quickhack Deck",
   "item.sandevistan.deck_quickhack_2": "Quickhack Deck II",
   "item.sandevistan.deck_quickhack_3": "Quickhack Deck III",
@@ -817,5 +815,11 @@
   "sandevistan.quickhack.cooldown": "Recharging: %s s",
   "sandevistan.quickhack.noenergy": "Not enough energy (%s FE).",
   "sandevistan.quickhack.notarget": "No target in sight.",
-  "sandevistan.quickhack.cast": "Hack: %s"
+  "sandevistan.quickhack.cast": "Hack: %s",
+  "item.sandevistan.implante_tendoes_jenkins": "Jenkins Tendons",
+  "item.sandevistan.implante_tendoes_jenkins_2": "Jenkins Tendons II",
+  "item.sandevistan.implante_tendoes_jenkins_3": "Jenkins Tendons III",
+  "sandevistan.tooltip.ext.tendon": "Legs: sprinting gives +30%% speed that drops to +10%% after %ss of continuous running. It recovers while you are not sprinting.",
+  "sandevistan.tooltip.ext.tendon.2": "Replaces the Cybernetic Legs: you can only have one of them.",
+  "sandevistan.tendon.conflict": "You can't install this with Cybernetic Legs (and vice versa)."
 }

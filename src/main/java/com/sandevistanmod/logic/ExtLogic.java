@@ -72,6 +72,10 @@ public final class ExtLogic {
             SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "need.neural"));
             return;
         }
+        if (slot == SandevistanData.EXT_TENDON && (d.legR || d.legL)) {
+            SandevistanLogic.bar(p, Tx.t(ChatFormatting.RED, "tendon.conflict"));
+            return;
+        }
         boolean creative = p.getAbilities().instabuild;
         net.minecraft.world.item.Item item = ModRegistries.extItem(slot, tier, eyeType);
         int cost = SandevistanData.extCost(slot, tier, eyeType);
@@ -398,6 +402,30 @@ public final class ExtLogic {
     }
 
     /** Carregador por inducao: carrega a bateria equipada a partir do carregador ligado, dentro do alcance. */
+    private static final net.minecraft.resources.ResourceLocation TENDON_SPEED = rl("tendon_speed");
+
+    /** Tendoes de Jenkins: +30% de velocidade ao correr, caindo a +10% em T segundos de corrida; regenera na mesma velocidade parado. */
+    private static void tendonTick(ServerPlayer p, SandevistanData d, float dt) {
+        int tier = d.extTier(SandevistanData.EXT_TENDON);
+        if (tier == 0) {
+            d.tendon = -1f;
+            SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, TENDON_SPEED, 0.0,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, false);
+            return;
+        }
+        float t = SandevistanData.TENDON_TIME[tier - 1];
+        if (d.tendon < 0f || d.tendon > t) d.tendon = t;
+        double bonus = 0.0;
+        if (p.isSprinting()) {
+            d.tendon = Math.max(0f, d.tendon - dt);
+            bonus = 0.10 + 0.20 * (d.tendon / t);
+        } else {
+            d.tendon = Math.min(t, d.tendon + dt);
+        }
+        SandevistanLogic.setMod(p, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, TENDON_SPEED, bonus,
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, bonus > 0.0);
+    }
+
     private static void inductionTick(ServerPlayer p, SandevistanData d) {
         if (d.indDim.isEmpty()) return;
         int tier = d.extTier(SandevistanData.EXT_INDUCT);
@@ -442,6 +470,7 @@ public final class ExtLogic {
         if (d.batEnergy > d.batOnlyCap()) d.batEnergy = d.batOnlyCap();
         if (d.reactorEnergy > d.reactorCap()) d.reactorEnergy = d.reactorCap();
         inductionTick(p, d);
+        tendonTick(p, d, dt);
         if (d.batCap() > 0) {
             float gain = 0f;
             int st = d.extTier(SandevistanData.EXT_SOLAR);

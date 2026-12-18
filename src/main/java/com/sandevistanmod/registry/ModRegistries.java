@@ -463,13 +463,15 @@ public final class ModRegistries {
     public static final List<DeferredItem<ExtItem>> REGULADOR = extTiers("regulador_dosagem", SandevistanData.EXT_DOSE, 0, "tooltip.ext.dose", null);
     public static final List<DeferredItem<ExtItem>> DECK = extTiers("deck_quickhack", SandevistanData.EXT_DECK, 0, "tooltip.ext.deck",
             new Object[][] {{2}, {3}, {4}});
+    public static final List<DeferredItem<ExtItem>> TENDOES = extTiers("implante_tendoes_jenkins", SandevistanData.EXT_TENDON, 0, "tooltip.ext.tendon",
+            new Object[][] {{5}, {7}, {9}});
     public static final List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> QUICKHACKS = quickhacks();
 
     private static List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> quickhacks() {
         List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> out = new java.util.ArrayList<>();
         for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) {
             final int hack = h;
-            Rarity rar = h >= 7 ? Rarity.EPIC : h >= 4 ? Rarity.RARE : Rarity.UNCOMMON;
+            Rarity rar = h >= 4 ? Rarity.RARE : Rarity.UNCOMMON;
             out.add(ITEMS.register("quickhack_" + com.sandevistanmod.logic.Quickhack.KEYS[h],
                     () -> new com.sandevistanmod.logic.QuickhackItem(new Item.Properties().stacksTo(16).rarity(rar), hack)));
         }
@@ -520,6 +522,8 @@ public final class ModRegistries {
                 return REGULADOR.get(0).get();
             case SandevistanData.EXT_DECK:
                 return DECK.get(Math.min(i, DECK.size() - 1)).get();
+            case SandevistanData.EXT_TENDON:
+                return TENDOES.get(Math.min(i, TENDOES.size() - 1)).get();
             case SandevistanData.EXT_INDUCT:
                 return INDUCAO.get(Math.min(i, INDUCAO.size() - 1)).get();
             case SandevistanData.EXT_SKIN:
@@ -715,7 +719,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         out.accept(INJETORES.get(0).get());
                         for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
-                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO, DECK)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
+                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO, DECK, TENDOES)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());

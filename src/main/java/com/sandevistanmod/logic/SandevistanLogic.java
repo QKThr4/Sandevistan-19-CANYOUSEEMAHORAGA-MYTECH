@@ -279,6 +279,10 @@ public final class SandevistanLogic {
             bar(p, Tx.t(ChatFormatting.RED, "already"));
             return false;
         }
+        if ((slot == SandevistanData.SLOT_LEG_R || slot == SandevistanData.SLOT_LEG_L) && d.ext[SandevistanData.EXT_TENDON] != 0) {
+            bar(p, Tx.t(ChatFormatting.RED, "tendon.conflict"));
+            return false;
+        }
         if (slot == SandevistanData.SLOT_BACK && !d.neural) {
             bar(p, Tx.t(ChatFormatting.RED, "need.neural"));
             return false;
@@ -330,7 +334,8 @@ public final class SandevistanLogic {
         SandevistanData d = SandevistanData.get(p);
         java.util.List<Integer> slots = new java.util.ArrayList<>();
         for (int s = 0; s < SandevistanData.SLOT_COUNT; s++) {
-            if ((mask & (1 << s)) != 0 && !d.has(s)) slots.add(s);
+            if ((mask & (1 << s)) != 0 && !d.has(s)
+                    && !((s == SandevistanData.SLOT_LEG_R || s == SandevistanData.SLOT_LEG_L) && d.ext[SandevistanData.EXT_TENDON] != 0)) slots.add(s);
         }
         if (slots.isEmpty()) {
             bar(p, Tx.t(ChatFormatting.RED, "already"));
@@ -579,7 +584,7 @@ public final class SandevistanLogic {
             case 25 -> ExtLogic.adrenaline(p, d);
             case 26 -> ExtLogic.bloodPump(p, d);
             case 27 -> ExtLogic.openInjector(p, d);
-            case 70, 71, 72, 73, 74, 75, 76, 77 -> Quickhack.cast(p, action - 70);
+            case 70, 71, 72, 73, 74, 75, 76 -> Quickhack.cast(p, action - 70);
             default -> {
                 // 30 a 65: instala a bateria que esta nesse espaco do inventario
                 if (action >= 30 && action < 30 + 36) {
@@ -978,13 +983,18 @@ public final class SandevistanLogic {
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
             SandevistanData sd = SandevistanData.get(sp);
             // vale o modelo mais lento (o que mais desacelera) entre os jogadores com o Sandevistan ligado
-            if (sp.isAlive() && sd.active) want = Math.min(want, sd.variant().rate());
+            if (sp.isAlive() && sd.active) {
+                boolean falling = !sp.onGround() && sp.getDeltaMovement().y < 0.0 && !sp.isInWater() && !sp.getAbilities().flying
+                        && !sp.isFallFlying() && !sp.onClimbable();
+                want = Math.min(want, sd.variant().rate(falling));
+            }
         }
         // le a taxa REAL do servidor a cada tick: outro mod (ex.: Sharingan) pode ter mudado por cima da nossa
         float cur = server.tickRateManager().tickrate();
         if (want < 20f) {
             // so desacelera mais; se outro mod ja deixou mais lento, nao mexe
-            if (cur > want + 0.01f) {
+            // (tambem muda quando a NOSSA taxa muda, ex.: Zetatech caindo/pousando)
+            if (cur > want + 0.01f || (appliedRate < 20f && Math.abs(cur - appliedRate) < 0.01f && Math.abs(appliedRate - want) > 0.01f)) {
                 appliedRate = want;
                 server.getCommands().performPrefixedCommand(
                         server.createCommandSourceStack().withSuppressedOutput(), "tick rate " + (int) want);
@@ -1391,6 +1401,11 @@ public final class SandevistanLogic {
         } else {
             d.insDecayT = 0f;
         }
+    }
+
+    public static void addPsy(ServerPlayer p, float amount) {
+        SandevistanData d = SandevistanData.get(p);
+        gainPsy(p, d, amount);
     }
 
     private static void gainPsy(ServerPlayer p, SandevistanData d, float amount) {

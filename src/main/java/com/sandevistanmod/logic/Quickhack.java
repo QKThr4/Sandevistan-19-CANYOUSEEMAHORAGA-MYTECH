@@ -23,12 +23,12 @@ import net.minecraft.world.phys.Vec3;
 public final class Quickhack {
     private Quickhack() {}
 
-    public static final int COUNT = 8;
-    public static final String[] KEYS = {"short_circuit", "paralysis", "memory_wipe", "ping", "contagion", "cyberware_malfunction", "cyberpsychosis", "suicide"};
-    public static final int[] COST = {250, 300, 200, 150, 400, 450, 600, 1500};
-    public static final float[] CD = {8f, 15f, 20f, 12f, 20f, 25f, 30f, 90f};
+    public static final int COUNT = 7;
+    public static final String[] KEYS = {"short_circuit", "paralysis", "memory_wipe", "ping", "contagion", "cyberware_malfunction", "cyberpsychosis"};
+    public static final int[] COST = {250, 300, 200, 150, 400, 450, 600};
+    public static final float[] CD = {8f, 15f, 20f, 12f, 20f, 25f, 30f};
     /** Tier minimo do Deck para instalar/usar o hack. */
-    public static final int[] MIN_TIER = {1, 1, 1, 1, 2, 2, 2, 3};
+    public static final int[] MIN_TIER = {1, 1, 1, 1, 2, 2, 2};
     /** Chips que cabem por tier do Deck. */
     public static final int[] SLOTS = {2, 3, 4};
     public static final double RANGE = 24.0;
@@ -166,17 +166,9 @@ public final class Quickhack {
             }
             case 6 -> { // Ciberpsicose: ataca os aliados dele
                 if (t instanceof Mob) d.hackFx.add(new Object[] {t.getUUID(), K_CRAZY, (int) (160 * k)});
-                else t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, (int) (160 * k), 0));
-                zap(sl, t);
-            }
-            case 7 -> { // Suicidio: mata (chefes resistem; jogador perde 6 coracoes cravados)
-                if (t instanceof ServerPlayer tp) {
-                    float h = tp.getHealth();
-                    if (h > 12f) tp.setHealth(h - 12f); else tp.kill();
-                } else if (t.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) {
-                    t.hurt(p.damageSources().magic(), 20f);
-                } else {
-                    t.kill();
+                else {
+                    t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, (int) (160 * k), 0));
+                    if (t instanceof ServerPlayer tp) SandevistanLogic.addPsy(tp, 5f);
                 }
                 zap(sl, t);
             }

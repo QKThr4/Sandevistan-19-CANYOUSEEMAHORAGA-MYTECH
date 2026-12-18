@@ -60,6 +60,14 @@ public enum SandevistanVariant {
         return Math.max(1, Math.round(20f * (100 - slow) / 100f));
     }
 
+    /** Zetatech: ao CAIR (nao ao subir) o mundo desacelera 60% em vez de 30%. */
+    public static final int ZETA_FALL_SLOW = 60;
+
+    public int rate(boolean falling) {
+        if (falling && this == ZETATECH) return Math.max(1, Math.round(20f * (100 - ZETA_FALL_SLOW) / 100f));
+        return rate();
+    }
+
     /** Quantas vezes o mundo fica mais lento (20 / tick rate). */
     public float factor() {
         return 20f / rate();
