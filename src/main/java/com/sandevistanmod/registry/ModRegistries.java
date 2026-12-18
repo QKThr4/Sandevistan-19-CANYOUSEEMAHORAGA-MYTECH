@@ -461,6 +461,21 @@ public final class ModRegistries {
     public static final List<DeferredItem<ExtItem>> PELES = extTiers("implante_pele", SandevistanData.EXT_SKIN, 0, "tooltip.ext.skin",
             new Object[][] {{10, 5}, {15, 6}, {20, 8}, {25, 10}, {30, 11}, {35, 12}});
     public static final List<DeferredItem<ExtItem>> REGULADOR = extTiers("regulador_dosagem", SandevistanData.EXT_DOSE, 0, "tooltip.ext.dose", null);
+    public static final List<DeferredItem<ExtItem>> DECK = extTiers("deck_quickhack", SandevistanData.EXT_DECK, 0, "tooltip.ext.deck",
+            new Object[][] {{2}, {3}, {4}});
+    public static final List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> QUICKHACKS = quickhacks();
+
+    private static List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> quickhacks() {
+        List<DeferredItem<com.sandevistanmod.logic.QuickhackItem>> out = new java.util.ArrayList<>();
+        for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) {
+            final int hack = h;
+            Rarity rar = h >= 7 ? Rarity.EPIC : h >= 4 ? Rarity.RARE : Rarity.UNCOMMON;
+            out.add(ITEMS.register("quickhack_" + com.sandevistanmod.logic.Quickhack.KEYS[h],
+                    () -> new com.sandevistanmod.logic.QuickhackItem(new Item.Properties().stacksTo(16).rarity(rar), hack)));
+        }
+        return out;
+    }
+
     public static final List<DeferredItem<ExtItem>> INDUCAO = extTiers("implante_inducao", SandevistanData.EXT_INDUCT, 0, "tooltip.ext.induct",
             new Object[][] {{30}, {60}, {100}});
     /** Pares de olhos: indice 0 Zoom, 1 Tatico, 2 Laser, 3 Visao Noturna/Termica. */
@@ -503,6 +518,8 @@ public final class ModRegistries {
                 return MICRORROTORES.get(0).get();
             case SandevistanData.EXT_DOSE:
                 return REGULADOR.get(0).get();
+            case SandevistanData.EXT_DECK:
+                return DECK.get(Math.min(i, DECK.size() - 1)).get();
             case SandevistanData.EXT_INDUCT:
                 return INDUCAO.get(Math.min(i, INDUCAO.size() - 1)).get();
             case SandevistanData.EXT_SKIN:
@@ -698,7 +715,7 @@ public final class ModRegistries {
                         for (DeferredItem<ExtItem> it : CANHOES) out.accept(it.get());
                         out.accept(INJETORES.get(0).get());
                         for (DeferredItem<ExtItem> it : PELES) out.accept(it.get());
-                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
+                        for (java.util.List<DeferredItem<ExtItem>> lst : java.util.List.of(RESPIRACAO, PULMAO, ADRENALINA, BOMBA_SANGUE, MICRORROTORES, REGULADOR, INDUCAO, DECK)) for (DeferredItem<ExtItem> it : lst) out.accept(it.get());
                         out.accept(BOBINA_SUPER.get());
                         out.accept(MATRIZ_CONTENCAO.get());
                         out.accept(NUCLEO_ESTELAR.get());
@@ -735,6 +752,7 @@ public final class ModRegistries {
                         for (DeferredItem<ChipItem> c : CHIPS_PAIN_T) out.accept(c.get());
                         for (DeferredItem<ChipItem> c : CHIPS_WALKER_T) out.accept(c.get());
                         for (DeferredItem<ChipItem> c : CHIPS_RAM_T) out.accept(c.get());
+                        for (DeferredItem<com.sandevistanmod.logic.QuickhackItem> q : QUICKHACKS) out.accept(q.get());
                         out.accept(SERINGA.get());
                         out.accept(ESTABILIZADOR.get());
                         out.accept(ESTABILIZADOR_2.get());
@@ -754,7 +772,7 @@ public final class ModRegistries {
                     || it == MINERIO_BAUXITA_ITEM.get() ? 1 : 3;
         }
         if (it instanceof SandevistanItem || it instanceof ExtItem || it instanceof ImplantItem || it instanceof ChipItem
-                || it == LINK_NEURAL.get()) return 0;
+                || it instanceof com.sandevistanmod.logic.QuickhackItem || it == LINK_NEURAL.get()) return 0;
         java.util.Set<Item> use = new java.util.HashSet<>(java.util.List.of(SERINGA.get(), ESTABILIZADOR.get(), ESTABILIZADOR_2.get(),
                 ESTABILIZADOR_3.get(), IMUNOSSUPRESSOR.get(), IMUNOSSUPRESSOR_2.get(), IMUNOSSUPRESSOR_3.get(), PILULA.get(),
                 PILULA_2.get(), PILULA_3.get(), SINAL_ALERTA.get()));

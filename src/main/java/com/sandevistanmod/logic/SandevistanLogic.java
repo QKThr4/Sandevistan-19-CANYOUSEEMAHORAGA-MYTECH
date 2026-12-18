@@ -579,6 +579,7 @@ public final class SandevistanLogic {
             case 25 -> ExtLogic.adrenaline(p, d);
             case 26 -> ExtLogic.bloodPump(p, d);
             case 27 -> ExtLogic.openInjector(p, d);
+            case 70, 71, 72, 73, 74, 75, 76, 77 -> Quickhack.cast(p, action - 70);
             default -> {
                 // 30 a 65: instala a bateria que esta nesse espaco do inventario
                 if (action >= 30 && action < 30 + 36) {
@@ -1042,6 +1043,7 @@ public final class SandevistanLogic {
         }
         heatTick(p, d, 1f / rate);
         overuseTick(p, d, 1f / rate);
+        Quickhack.tick(p, d, 1f / rate);
         if (d.active) {
             // cada segundo com qualquer Sandevistan ligado (reflexo tambem) gasta 1 de Mente atual
             d.mindDrainT += 1f / rate;
@@ -1126,6 +1128,16 @@ public final class SandevistanLogic {
             LAST_SIG.put(p.getUUID(), sig);
             send(p, d);
         }
+    }
+
+    /** Falha de Ciberware: desliga o Sandevistan do jogador e o deixa superaquecido. */
+    public static void forceCooldown(ServerPlayer p) {
+        SandevistanData d = SandevistanData.get(p);
+        if (!d.implanted) return;
+        if (d.active) deactivate(p, d, true);
+        d.reflex = false;
+        if (d.isReflex()) d.reflexCd = SandevistanData.REFLEX_COOLDOWN[Math.max(0, Math.min(1, d.stier - 1))];
+        else d.ovh = true;
     }
 
     /** Overuse: enche com o Sandevistan ligado (conforme o MODELO), esvazia 1 por segundo desligado; em 100: 3 coracoes e sangramento. */

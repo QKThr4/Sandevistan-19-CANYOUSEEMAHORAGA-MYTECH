@@ -229,6 +229,10 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     /** Overuse do Sandevistan (0 a 100) e tempo restante do sangramento do nariz (s, so servidor). */
     public float overuse;
     public transient float bleedT;
+    /** Hacks instalados no Deck (mascara de bits), recargas (s) e efeitos em andamento. */
+    public int hacks;
+    public transient float[] hackCd = new float[8];
+    public transient java.util.List<Object[]> hackFx = new java.util.ArrayList<>();
     /** Gotas de sangue caindo (x, y, z, velocidade vertical), so servidor. */
     public transient java.util.List<double[]> drops = new java.util.ArrayList<>();
     public static final float OVERUSE_BEYOND = 1.5f;
@@ -507,7 +511,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (psychotic ? 1 : 0);
         h = h * 31L + (blind ? 1 : 0);
         h = h * 31L + (long) Math.floor(mindLost);
-        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0) + (reflexOff ? 11 : 0);
+        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0) + (reflexOff ? 11 : 0) + hacks * 13L;
         h = h * 31L + (long) Math.floor(overuse);
         h = h * 31L + (long) Math.floor(sand * 100f);
         h = h * 31L + (adrOn ? 1 : 0) + (glideOn ? 2 : 0);
@@ -563,7 +567,9 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final int EXT_SKIN = 18;
     /** Carregador por Inducao (3 tiers): carrega a bateria equipada a distancia, a partir de um Carregador de Baterias ligado. */
     public static final int EXT_INDUCT = 19;
-    public static final int EXT_COUNT = 20;
+    /** Deck de Quickhack (3 tiers): guarda chips de hacks (2/3/4), usados pela roleta. */
+    public static final int EXT_DECK = 20;
+    public static final int EXT_COUNT = 21;
     /** Alcance da inducao (blocos) por tier. */
     public static final int[] INDUCT_RANGE = {30, 60, 100};
     /** Carregador (dimensao e posicao) ao qual o jogador ligou o Carregamento por Inducao; vazio = desligado. */
@@ -643,7 +649,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
             {0f, 0f, 0f, 0f}, {2f, 3f, 4f, 4f}, {7f, 8f, 10f, 13f}, {6f, 7f, 8f, 9f}, {6f, 7f, 8f, 9f}, {2f, 3f, 4f, 4f},
             {8f, 9f, 9f, 9f}, {8f, 9f, 9f, 9f},
             {4f, 6f, 8f, 8f}, {3f, 3f, 3f, 3f}, {3f, 3f, 3f, 3f}, {5f, 5f, 5f, 5f}, {7f, 7f, 7f, 7f},
-            {5f, 6f, 8f, 10f, 11f, 12f}, {5f, 6f, 7f, 7f}};
+            {5f, 6f, 8f, 10f, 11f, 12f}, {5f, 6f, 7f, 7f}, {4f, 5f, 6f, 6f}};
     private static final float[][] EYE_LOAD = {{2f, 2f, 3f, 3f}, {4f, 4f, 4f, 4f}, {4f, 5f, 6f, 6f}, {3f, 4f, 4f, 4f}};
     private static final int[][] EXT_COST = {{10, 14, 18, 18}, {10, 14, 18, 18}, {16, 22, 28, 64}, {8, 12, 16, 16}, {10, 14, 18, 18},
             {0, 0, 0, 0}, {10, 14, 18, 18}, {30, 40, 50, 120}, {14, 18, 22, 48}, {14, 18, 22, 48}, {10, 14, 18, 18}};
@@ -814,6 +820,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putBoolean("ovh", ovh);
         t.putFloat("rcd", reflexCd);
         t.putBoolean("rfo", reflexOff);
+        t.putInt("qhk", hacks);
         t.putFloat("ovu", overuse);
         t.putBoolean("adrn", adrOn);
         t.putBoolean("glide", glideOn);
@@ -898,6 +905,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         ovh = t.getBoolean("ovh");
         reflexCd = Math.max(0f, t.getFloat("rcd"));
         reflexOff = t.getBoolean("rfo");
+        hacks = ext[EXT_DECK] == 0 ? 0 : t.getInt("qhk") & 0xFF;
         overuse = Math.max(0f, Math.min(100f, t.getFloat("ovu")));
         adrOn = t.getBoolean("adrn");
         glideOn = t.getBoolean("glide");

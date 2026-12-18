@@ -31,7 +31,7 @@ final class ImplantLayout {
             new Group("group.legl", 1, 3, new int[] {SandevistanData.SLOT_LEG_L, P + SandevistanData.EXT_BOOT_L}),
             new Group("group.lungs", 0, 0, new int[] {P + SandevistanData.EXT_BREATH, P + SandevistanData.EXT_INDUCT}),
             new Group("group.blood", 0, 1, new int[] {P + SandevistanData.EXT_ADREN, P + SandevistanData.EXT_BLOOD, P + SandevistanData.EXT_MICRO, P + SandevistanData.EXT_DOSE}),
-            new Group("group.cortex", 0, 2, new int[] {P + SandevistanData.EXT_XP, P + SandevistanData.EXT_XRAY}),
+            new Group("group.cortex", 0, 2, new int[] {P + SandevistanData.EXT_XP, P + SandevistanData.EXT_XRAY, P + SandevistanData.EXT_DECK}),
             new Group("group.heart", 0, 3, new int[] {SandevistanData.SLOT_HEART, P + SandevistanData.EXT_REACTOR}),
     };
 

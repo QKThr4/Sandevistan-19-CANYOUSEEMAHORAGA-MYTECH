@@ -359,6 +359,17 @@ public final class BenchRecipes {
         out.add(r(ModRegistries.BOMBA_SANGUE.get(0).get(), 1, i(ModRegistries.CORACAO_FERRO, 1), i(Items.GHAST_TEAR, 1), servo, melh3, fluido));
         out.add(r(ModRegistries.MICRORROTORES.get(0).get(), 1, i(ModRegistries.ENGRENAGENS, 2), servo, i(ModRegistries.FIOS, 2), melh2, cap));
         out.add(r(ModRegistries.REGULADOR.get(0).get(), 1, i(ModRegistries.SERINGA, 1), i(Items.GOLDEN_APPLE, 1), nucleo, melh3, chip));
+        // Deck de Quickhack (cabeca) e chips de hack
+        out.add(r(ModRegistries.DECK.get(0).get(), 1, i(ModRegistries.CHIP, 2), i(ModRegistries.MODULO_RAM, 1), cap, melh2, i(ModRegistries.PLACA, 1)));
+        out.add(r(ModRegistries.DECK.get(1).get(), 1, i(ModRegistries.DECK.get(0).get(), 1), i(ModRegistries.MODULO_RAM, 2), melh3, cap, chip));
+        out.add(r(ModRegistries.DECK.get(2).get(), 1, i(ModRegistries.DECK.get(1).get(), 1), i(ModRegistries.NUCLEO_COMP, 1), alta3, i(ModRegistries.MODULO_RAM, 2), chip));
+        for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) {
+            var qh = ModRegistries.QUICKHACKS.get(h).get();
+            int mt = com.sandevistanmod.logic.Quickhack.MIN_TIER[h];
+            if (mt == 1) out.add(r(qh, 1, chip, i(ModRegistries.MODULO_RAM, 1), i(ModRegistries.FIOS, 2), cap));
+            else if (mt == 2) out.add(r(qh, 1, chip, i(ModRegistries.MODULO_RAM, 2), i(ModRegistries.FIOS, 3), melh2, cap));
+            else out.add(r(qh, 1, i(ModRegistries.CHIP, 2), i(ModRegistries.MODULO_RAM, 3), i(ModRegistries.NUCLEO_COMP, 1), alta3, cap));
+        }
         // Carregador por inducao (corpo)
         out.add(r(ModRegistries.INDUCAO.get(0).get(), 1, i(ModRegistries.CARREGADOR, 1), i(ModRegistries.BOBINA, 1), cap, melh2, chip));
         out.add(r(ModRegistries.INDUCAO.get(1).get(), 1, i(ModRegistries.INDUCAO.get(0).get(), 1), i(ModRegistries.CARREGADOR_2, 1), melh3, cap, chip));

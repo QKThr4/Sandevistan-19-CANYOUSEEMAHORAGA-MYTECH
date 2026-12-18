@@ -87,6 +87,14 @@ public final class AbilityWheel {
             ItemStack st = new ItemStack(ModRegistries.extItem(SandevistanData.EXT_BLOOD, 1, 0));
             out.add(new Ability(st, st.getHoverName(), () -> PacketDistributor.sendToServer(new ActionPayload(26))));
         }
+        if (d.extTier(SandevistanData.EXT_DECK) != 0) {
+            for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) {
+                if ((d.hacks & (1 << h)) == 0) continue;
+                final int id = h;
+                ItemStack st = new ItemStack(ModRegistries.QUICKHACKS.get(h).get());
+                out.add(new Ability(st, st.getHoverName(), () -> PacketDistributor.sendToServer(new ActionPayload(70 + id))));
+            }
+        }
         return out;
     }
 
