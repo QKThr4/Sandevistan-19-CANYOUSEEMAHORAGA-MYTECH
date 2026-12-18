@@ -232,8 +232,9 @@ public final class Quickhack {
                 zap(sl, t);
             }
             case 10 -> { // Hack em Area: curto-circuito em todos num raio de 6 blocos do alvo
-                for (LivingEntity le : sl.getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(6), e -> e != p && e.isAlive()
-                        && e.distanceToSqr(t) <= 36.0)) {
+                final LivingEntity center = t;
+                for (LivingEntity le : sl.getEntitiesOfClass(LivingEntity.class, center.getBoundingBox().inflate(6), e -> e != p && e.isAlive()
+                        && e.distanceToSqr(center) <= 36.0)) {
                     le.hurt(p.damageSources().lightningBolt(), (isRobot(le) ? 12f : 6f) * k);
                     zap(sl, le);
                 }
