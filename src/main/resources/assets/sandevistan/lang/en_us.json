@@ -821,5 +821,14 @@
   "item.sandevistan.implante_tendoes_jenkins_3": "Jenkins Tendons III",
   "sandevistan.tooltip.ext.tendon": "Legs: sprinting gives +30%% speed that drops to +10%% after %ss of continuous running. It recovers while you are not sprinting.",
   "sandevistan.tooltip.ext.tendon.2": "Replaces the Cybernetic Legs: you can only have one of them.",
-  "sandevistan.tendon.conflict": "You can't install this with Cybernetic Legs (and vice versa)."
+  "sandevistan.tendon.conflict": "You can't install this with Cybernetic Legs (and vice versa).",
+  "item.sandevistan.quickhack_interact": "Quickhack: Interaction",
+  "sandevistan.tooltip.quickhack.interact": "Hacks the block you look at: doors open, TNT ignites, levers, lamps and redstone torches flip for a while, chargers shut down.",
+  "item.sandevistan.quickhack_overheat": "Quickhack: Overheat",
+  "sandevistan.tooltip.quickhack.overheat": "Sets the target on fire and slows it (Slowness III).",
+  "item.sandevistan.quickhack_overload": "Quickhack: System Overload",
+  "sandevistan.tooltip.quickhack.overload": "Drains a player's energy and shuts down their Sandevistan; stuns mobs and robots.",
+  "item.sandevistan.quickhack_area_burst": "Quickhack: Area Hack",
+  "sandevistan.tooltip.quickhack.area_burst": "Short-circuits every creature within 6 blocks of the target.",
+  "sandevistan.quickhack.nointeract": "Nothing to hack there."
 }

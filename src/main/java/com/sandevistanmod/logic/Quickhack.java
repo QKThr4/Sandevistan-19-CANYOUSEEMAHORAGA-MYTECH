@@ -23,12 +23,12 @@ import net.minecraft.world.phys.Vec3;
 public final class Quickhack {
     private Quickhack() {}
 
-    public static final int COUNT = 7;
-    public static final String[] KEYS = {"short_circuit", "paralysis", "memory_wipe", "ping", "contagion", "cyberware_malfunction", "cyberpsychosis"};
-    public static final int[] COST = {250, 300, 200, 150, 400, 450, 600};
-    public static final float[] CD = {8f, 15f, 20f, 12f, 20f, 25f, 30f};
+    public static final int COUNT = 11;
+    public static final String[] KEYS = {"short_circuit", "paralysis", "memory_wipe", "ping", "contagion", "cyberware_malfunction", "cyberpsychosis", "interact", "overheat", "overload", "area_burst"};
+    public static final int[] COST = {250, 300, 200, 150, 400, 450, 600, 150, 350, 800, 900};
+    public static final float[] CD = {8f, 15f, 20f, 12f, 20f, 25f, 30f, 10f, 20f, 40f, 35f};
     /** Tier minimo do Deck para instalar/usar o hack. */
-    public static final int[] MIN_TIER = {1, 1, 1, 1, 2, 2, 2};
+    public static final int[] MIN_TIER = {1, 1, 1, 1, 2, 2, 2, 1, 2, 3, 3};
     /** Chips que cabem por tier do Deck. */
     public static final int[] SLOTS = {2, 3, 4};
     public static final double RANGE = 24.0;
@@ -37,7 +37,7 @@ public final class Quickhack {
     private static final int K_WIPE = 2;
 
     public static int count(int mask) {
-        return Integer.bitCount(mask & 0xFF);
+        return Integer.bitCount(mask & 0x7FF);
     }
 
     /** Instala o chip no Deck. Devolve true se foi instalado (o item e consumido). */
@@ -112,7 +112,7 @@ public final class Quickhack {
             return;
         }
         LivingEntity t = null;
-        if (hack != 3) {
+        if (hack != 3 && hack != 7) {
             t = target(p);
             if (t == null) {
                 SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "quickhack.notarget"));
@@ -172,12 +172,126 @@ public final class Quickhack {
                 }
                 zap(sl, t);
             }
+            case 7 -> { // Interacao: age sobre o bloco mirado (redstone, TNT, portas, Carregador)
+                var hit = p.pick(RANGE, 1f, false);
+                if (!(hit instanceof net.minecraft.world.phys.BlockHitResult bh) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK
+                        || !interact(p, sl, bh.getBlockPos(), k)) {
+                    SandevistanLogic.bar(p, Tx.t(ChatFormatting.YELLOW, "quickhack.nointeract"));
+                    return;
+                }
+                sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, bh.getBlockPos().getX() + 0.5, bh.getBlockPos().getY() + 0.5, bh.getBlockPos().getZ() + 0.5, 18, 0.3, 0.3, 0.3, 0.15);
+            }
+            case 8 -> { // Superaquecimento: fogo e lentidao III
+                int ticks = (int) (120 * k);
+                t.setRemainingFireTicks(ticks);
+                t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 2));
+                zap(sl, t);
+            }
+            case 9 -> { // Sobrecarga de Sistema: jogador perde a energia e o Sandevistan; mob/robo fica atordoado
+                if (t instanceof ServerPlayer tp) {
+                    SandevistanData td = SandevistanData.get(tp);
+                    SandevistanLogic.drainEnergy(td, td.batEnergy + td.reactorEnergy + 1f);
+                    SandevistanLogic.forceCooldown(tp);
+                    tp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 3));
+                } else {
+                    int ticks = (int) ((isRobot(t) ? 160 : 100) * k);
+                    t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 6, false, true));
+                    t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 3));
+                    if (t instanceof Mob m) m.setTarget(null);
+                }
+                zap(sl, t);
+            }
+            case 10 -> { // Hack em Area: curto-circuito em todos num raio de 6 blocos do alvo
+                for (LivingEntity le : sl.getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(6), e -> e != p && e.isAlive()
+                        && e.distanceToSqr(t) <= 36.0)) {
+                    le.hurt(p.damageSources().lightningBolt(), (isRobot(le) ? 12f : 6f) * k);
+                    zap(sl, le);
+                }
+            }
             default -> {}
         }
         SandevistanLogic.drainEnergy(d, COST[hack]);
         d.hackCd[hack] = CD[hack];
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.7f, 1.8f);
         SandevistanLogic.bar(p, Tx.t(ChatFormatting.AQUA, "quickhack.cast", Tx.t("item.sandevistan.quickhack_" + KEYS[hack])));
+    }
+
+    // ---------- Interacao com blocos ----------
+    private record BlockFx(UUID owner, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos pos,
+                           int[] left, net.minecraft.world.level.block.state.BlockState orig, int kind) {}
+
+    private static final List<BlockFx> BLOCK_FX = new ArrayList<>();
+    private static final int B_STATE = 0;
+    private static final int B_LEVER = 1;
+
+    private static void later(ServerPlayer p, ServerLevel sl, net.minecraft.core.BlockPos pos, int ticks,
+                              net.minecraft.world.level.block.state.BlockState orig, int kind) {
+        BLOCK_FX.add(new BlockFx(p.getUUID(), sl.dimension(), pos.immutable(), new int[] {ticks}, orig, kind));
+    }
+
+    /** Liga/desliga por um tempo, abre portas, acende TNT, trava Carregadores. Devolve false se o bloco nao e hackeavel. */
+    private static boolean interact(ServerPlayer p, ServerLevel sl, net.minecraft.core.BlockPos pos, float k) {
+        var st = sl.getBlockState(pos);
+        var b = st.getBlock();
+        int ticks = (int) (100 * k);
+        if (b instanceof net.minecraft.world.level.block.TntBlock) {
+            sl.removeBlock(pos, false);
+            b.onCaughtFire(st, sl, pos, null, p);
+            return true;
+        }
+        if (b instanceof net.minecraft.world.level.block.DoorBlock door) {
+            door.setOpen(p, sl, st, pos, !st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN));
+            return true;
+        }
+        if (b instanceof net.minecraft.world.level.block.TrapDoorBlock || b instanceof net.minecraft.world.level.block.FenceGateBlock) {
+            var prop = net.minecraft.world.level.block.state.properties.BlockStateProperties.OPEN;
+            boolean open = st.getValue(prop);
+            sl.setBlock(pos, st.setValue(prop, !open), 10);
+            sl.playSound(null, pos, open ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1f, 1f);
+            return true;
+        }
+        if (b instanceof net.minecraft.world.level.block.LeverBlock lever) {
+            lever.pull(st, sl, pos, null);
+            later(p, sl, pos, ticks, st, B_LEVER);
+            return true;
+        }
+        if (b instanceof net.minecraft.world.level.block.ButtonBlock btn) {
+            if (!st.getValue(net.minecraft.world.level.block.ButtonBlock.POWERED)) btn.press(st, sl, pos, null);
+            return true;
+        }
+        if (b instanceof net.minecraft.world.level.block.RedstoneLampBlock || b instanceof net.minecraft.world.level.block.RedstoneTorchBlock) {
+            var lit = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
+            sl.setBlock(pos, st.setValue(lit, !st.getValue(lit)), 3);
+            sl.updateNeighborsAt(pos.above(), b);
+            later(p, sl, pos, ticks, st, B_STATE);
+            return true;
+        }
+        if (sl.getBlockEntity(pos) instanceof com.sandevistanmod.energy.EnergyBlockEntity be) {
+            be.hackedUntil = sl.getGameTime() + ticks * 2L;
+            return true;
+        }
+        return false;
+    }
+
+    private static void blockTick(ServerPlayer p) {
+        if (BLOCK_FX.isEmpty()) return;
+        var it = BLOCK_FX.iterator();
+        while (it.hasNext()) {
+            BlockFx fx = it.next();
+            if (!fx.owner().equals(p.getUUID())) continue;
+            if (--fx.left()[0] > 0) continue;
+            it.remove();
+            ServerLevel sl = p.server.getLevel(fx.dim());
+            if (sl == null || !sl.isLoaded(fx.pos())) continue;
+            var cur = sl.getBlockState(fx.pos());
+            if (cur.getBlock() != fx.orig().getBlock()) continue;
+            if (fx.kind() == B_LEVER) {
+                if (cur.getBlock() instanceof net.minecraft.world.level.block.LeverBlock lv) lv.pull(cur, sl, fx.pos(), null);
+            } else {
+                sl.setBlock(fx.pos(), fx.orig(), 3);
+                sl.updateNeighborsAt(fx.pos().above(), cur.getBlock());
+            }
+        }
     }
 
     private static void zap(ServerLevel sl, LivingEntity t) {
@@ -191,6 +305,7 @@ public final class Quickhack {
             d.hackFx.clear();
             return;
         }
+        blockTick(p);
         for (int i = 0; i < COUNT; i++) if (d.hackCd[i] > 0f) d.hackCd[i] = Math.max(0f, d.hackCd[i] - dt);
         if (d.hackFx.isEmpty()) return;
         ServerLevel sl = p.serverLevel();

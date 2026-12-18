@@ -231,7 +231,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public transient float bleedT;
     /** Hacks instalados no Deck (mascara de bits), recargas (s) e efeitos em andamento. */
     public int hacks;
-    public transient float[] hackCd = new float[8];
+    public transient float[] hackCd = new float[com.sandevistanmod.logic.Quickhack.COUNT];
     public transient java.util.List<Object[]> hackFx = new java.util.ArrayList<>();
     /** Gotas de sangue caindo (x, y, z, velocidade vertical), so servidor. */
     public transient java.util.List<double[]> drops = new java.util.ArrayList<>();
@@ -329,7 +329,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public transient float insDecayT;
     public transient float ramT;
     /** Temporizadores dos sintomas da Mente baixa (so do servidor). */
-    public final transient float[] lowT = new float[8];
+    public final transient float[] lowT = new float[com.sandevistanmod.logic.Quickhack.COUNT];
     public transient int swapA = -1;
     public transient int swapB = -1;
     public transient ItemStack swapRefA = ItemStack.EMPTY;
@@ -911,7 +911,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         ovh = t.getBoolean("ovh");
         reflexCd = Math.max(0f, t.getFloat("rcd"));
         reflexOff = t.getBoolean("rfo");
-        hacks = ext[EXT_DECK] == 0 ? 0 : t.getInt("qhk") & 0xFF;
+        hacks = ext[EXT_DECK] == 0 ? 0 : t.getInt("qhk") & 0x7FF;
         overuse = Math.max(0f, Math.min(100f, t.getFloat("ovu")));
         adrOn = t.getBoolean("adrn");
         glideOn = t.getBoolean("glide");

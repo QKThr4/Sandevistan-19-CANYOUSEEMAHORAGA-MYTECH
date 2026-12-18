@@ -120,6 +120,9 @@ public class EnergyBlockEntity extends BlockEntity {
         }
     }
 
+    /** Quickhack de Interacao: o carregador fica desligado ate este tick de jogo. */
+    public long hackedUntil;
+
     public void serverTick() {
         if (level == null) return;
         int beforeGen = gen;
@@ -127,7 +130,7 @@ public class EnergyBlockEntity extends BlockEntity {
         if (EnergyBlock.isCharger(kind)) {
             long t = level.getGameTime();
             intake = inTick >= t - 1L ? inTaken : 0;
-            if (battery.isEmpty() || energy <= 0) {
+            if (battery.isEmpty() || energy <= 0 || hackedUntil > t) {
                 flow = 0;
             } else {
                 IEnergyStorage st = battery.getCapability(Capabilities.EnergyStorage.ITEM);
@@ -141,7 +144,7 @@ public class EnergyBlockEntity extends BlockEntity {
                     }
                 }
             }
-            if (tier() >= 2 && energy > 0 && level.getGameTime() % 5 == 0 && level instanceof net.minecraft.server.level.ServerLevel sl) {
+            if (tier() >= 2 && energy > 0 && hackedUntil <= t && level.getGameTime() % 5 == 0 && level instanceof net.minecraft.server.level.ServerLevel sl) {
                 for (net.minecraft.server.level.ServerPlayer sp : sl.getEntitiesOfClass(net.minecraft.server.level.ServerPlayer.class,
                         new net.minecraft.world.phys.AABB(getBlockPos()).inflate(3.0))) {
                     if (energy <= 0) break;
@@ -186,6 +189,7 @@ public class EnergyBlockEntity extends BlockEntity {
 
     /** Retira ate 'max' FE do buffer do carregador (usado pelo implante de inducao). Devolve o que saiu. */
     public int drawForInduction(int max) {
+        if (level != null && hackedUntil > level.getGameTime()) return 0;
         int n = Math.max(0, Math.min(max, energy));
         if (n > 0) {
             energy -= n;

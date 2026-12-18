@@ -584,7 +584,7 @@ public final class SandevistanLogic {
             case 25 -> ExtLogic.adrenaline(p, d);
             case 26 -> ExtLogic.bloodPump(p, d);
             case 27 -> ExtLogic.openInjector(p, d);
-            case 70, 71, 72, 73, 74, 75, 76 -> Quickhack.cast(p, action - 70);
+            case 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80 -> Quickhack.cast(p, action - 70);
             default -> {
                 // 30 a 65: instala a bateria que esta nesse espaco do inventario
                 if (action >= 30 && action < 30 + 36) {

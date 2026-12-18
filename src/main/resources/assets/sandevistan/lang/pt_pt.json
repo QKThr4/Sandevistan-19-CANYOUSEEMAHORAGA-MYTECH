@@ -821,5 +821,14 @@
   "item.sandevistan.implante_tendoes_jenkins_3": "Tendões de Jenkins III",
   "sandevistan.tooltip.ext.tendon": "Pernas: correr dá +30%% de velocidade, que cai para +10%% após %ss de corrida contínua. Recupera enquanto você não corre.",
   "sandevistan.tooltip.ext.tendon.2": "Substitui as Pernas Cibernéticas: só dá para ter um dos dois.",
-  "sandevistan.tendon.conflict": "Não dá para instalar junto das Pernas Cibernéticas (e vice-versa)."
+  "sandevistan.tendon.conflict": "Não dá para instalar junto das Pernas Cibernéticas (e vice-versa).",
+  "item.sandevistan.quickhack_interact": "Quickhack: Interação",
+  "sandevistan.tooltip.quickhack.interact": "Hackeia o bloco mirado: portas abrem, TNT acende, alavancas, lâmpadas e tochas de redstone invertem por um tempo, carregadores desligam.",
+  "item.sandevistan.quickhack_overheat": "Quickhack: Superaquecimento",
+  "sandevistan.tooltip.quickhack.overheat": "Põe o alvo em chamas e o deixa lento (Lentidão III).",
+  "item.sandevistan.quickhack_overload": "Quickhack: Sobrecarga de Sistema",
+  "sandevistan.tooltip.quickhack.overload": "Zera a energia de um jogador e desliga o Sandevistan dele; atordoa mobs e robôs.",
+  "item.sandevistan.quickhack_area_burst": "Quickhack: Hack em Área",
+  "sandevistan.tooltip.quickhack.area_burst": "Dá curto-circuito em todos num raio de 6 blocos do alvo.",
+  "sandevistan.quickhack.nointeract": "Nada para hackear ali."
 }
