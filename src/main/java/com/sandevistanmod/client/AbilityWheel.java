@@ -39,7 +39,9 @@ public final class AbilityWheel {
         List<Ability> out = new ArrayList<>();
         if (d.implanted) {
             ItemStack st = new ItemStack(SandevistanLogic.implantItem(SandevistanData.SLOT_BACK, d.variant, Math.max(1, d.stier)));
-            out.add(new Ability(st, st.getHoverName(), () -> PacketDistributor.sendToServer(new ActionPayload(0))));
+            Component sn = st.getHoverName();
+            if (d.isReflex()) sn = sn.copy().append(" ").append(Tx.t(d.reflexOff ? "wheel.off" : "wheel.on"));
+            out.add(new Ability(st, sn, () -> PacketDistributor.sendToServer(new ActionPayload(0))));
         }
         if (d.extTier(SandevistanData.EXT_XRAY) != 0) {
             ItemStack st = new ItemStack(ModRegistries.extItem(SandevistanData.EXT_XRAY, d.ext[SandevistanData.EXT_XRAY], 0));

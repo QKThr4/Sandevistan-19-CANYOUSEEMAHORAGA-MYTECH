@@ -82,7 +82,7 @@ public final class ClientOverlay {
         int sw = gg.guiWidth();
         int sh = gg.guiHeight();
         int mh = ClientLayout.scaled((d.implanted ? ClientLayout.MIND_H : ClientLayout.MIND_H - 12) + (d.batCap() > 0 ? 14 : 0)
-                + (d.implanted && !d.isReflex() ? 8 : 0));
+                + (d.implanted && !d.isReflex() ? 8 : 0) + (d.implanted ? 4 : 0));
         int[] mp = ClientLayout.mindPos(sw, sh, mh);
         block(gg, mp, () -> drawMind(gg, mc.font, d));
         int[] last = mp;
@@ -123,7 +123,8 @@ public final class ClientOverlay {
         if (d.implanted) {
             int col = 0xFF000000 | d.variant().ghost;
             Component state;
-            if (d.isReflex()) state = Tx.t(d.reflex ? "hud.sand.reflex" : d.heated() ? "hud.sand.cool" : "hud.sand.ready");
+            if (d.isReflex() && d.reflexOff) state = Tx.t("hud.sand.reflexoff");
+            else if (d.isReflex()) state = Tx.t(d.reflex ? "hud.sand.reflex" : d.heated() ? "hud.sand.cool" : "hud.sand.ready");
             else if (d.ovh) state = Tx.t("hud.sand.overheated");
             else state = d.active ? Tx.t("hud.on", time(d.secondsLeft())) : Tx.t("hud.off");
             MutableComponent title = Component.literal("[")
@@ -134,6 +135,9 @@ public final class ClientOverlay {
                     .append(state);
             gg.drawString(f, title, 0, top, d.heated() ? 0xFF5533 : (d.active ? col : 0xAAAAAA));
             y = top + 12;
+            // overuse: barra fina vermelha colada em cima da barra do Sandevistan
+            bar(gg, 0, y, 110, 2, d.overuse / 100f, d.overuse >= 80f ? 0xFFFF2222 : 0xFFCC2222);
+            y += 4;
             if (!d.isReflex()) {
                 bar(gg, 0, y, 110, 5, d.sand, d.ovh ? 0xFFFF4422 : col);
                 y += 8;

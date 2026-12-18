@@ -857,8 +857,9 @@ public final class SandevistanLogic {
             return;
         }
         if (d.isReflex()) {
-            // T1/T2 so ligam sozinhos, por reflexo
-            bar(p, Tx.t(ChatFormatting.YELLOW, d.reflexCd > 0f ? "reflex.cooling" : "reflex.only"));
+            // T1/T2 so ligam sozinhos, por reflexo: aqui o jogador so ativa/desativa o reflexo
+            d.reflexOff = !d.reflexOff;
+            bar(p, Tx.t(d.reflexOff ? ChatFormatting.RED : ChatFormatting.GREEN, d.reflexOff ? "reflex.disabled" : "reflex.enabled"));
             return;
         }
         if (d.active) {
@@ -1039,6 +1040,7 @@ public final class SandevistanLogic {
             d.mind = d.maxMind();
         }
         heatTick(p, d, 1f / rate);
+        overuseTick(p, d, 1f / rate);
         if (d.active) {
             // cada segundo com qualquer Sandevistan ligado (reflexo tambem) gasta 1 de Mente atual
             d.mindDrainT += 1f / rate;
@@ -1125,6 +1127,52 @@ public final class SandevistanLogic {
         }
     }
 
+    /** Overuse: enche com o Sandevistan ligado (conforme o MODELO), esvazia 1 por segundo desligado; em 100: 3 coracoes e sangramento. */
+    private static void overuseTick(ServerPlayer p, SandevistanData d, float dt) {
+        if (!d.implanted) {
+            d.overuse = 0f;
+            d.bleedT = 0f;
+            return;
+        }
+        if (d.active) {
+            d.overuse += dt * 100f / SandevistanData.OVERUSE_FILL[Math.max(0, Math.min(4, d.variant))];
+        } else {
+            d.overuse = Math.max(0f, d.overuse - dt * SandevistanData.OVERUSE_DRAIN);
+        }
+        if (d.overuse >= 100f) {
+            d.overuse = 50f;
+            if (!p.isCreative() && !p.isSpectator()) {
+                float h = p.getHealth();
+                if (h > 6f) {
+                    p.setHealth(h - 6f); // 3 coracoes literais: ignora armadura e resistencia
+                    p.level().broadcastEntityEvent(p, (byte) 2);
+                } else {
+                    p.kill();
+                }
+                d.bleedT = SandevistanData.BLEED_TIME;
+                p.displayClientMessage(Tx.t(ChatFormatting.DARK_RED, "overuse.bleed"), true);
+            }
+        }
+        if (d.bleedT > 0f) {
+            float before = d.bleedT;
+            d.bleedT = Math.max(0f, d.bleedT - dt);
+            if (p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                net.minecraft.world.phys.Vec3 look = p.getLookAngle();
+                double x = p.getX() + look.x * 0.28;
+                double y = p.getEyeY() - 0.12;
+                double z = p.getZ() + look.z * 0.28;
+                var blood = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.65f, 0.02f, 0.02f), 0.9f);
+                boolean burst = before > SandevistanData.BLEED_TIME - 1f;
+                // jorro no inicio; depois fica pingando (uma gota a cada ~0,2 s, caindo)
+                if (burst) {
+                    sl.sendParticles(blood, x, y, z, 3, 0.04, 0.02, 0.04, 0.0);
+                } else if ((int) (before * 5f) != (int) (d.bleedT * 5f)) {
+                    for (int i = 0; i < 3; i++) sl.sendParticles(blood, x, y - 0.1 * i, z, 1, 0.01, 0.0, 0.01, 0.0);
+                }
+            }
+        }
+    }
+
     /** Superaquecido (reflexo em recarga ou barra vazia): fumaca nas costas e -1 de Mente atual a cada 3 s. */
     private static void heatTick(ServerPlayer p, SandevistanData d, float dt) {
         if (d.reflexCd > 0f && !d.reflex) d.reflexCd = Math.max(0f, d.reflexCd - dt);
@@ -1171,7 +1219,7 @@ public final class SandevistanLogic {
     /** Chamado pelo evento de dano: se o reflexo esta pronto, ele anula ESTE dano e liga o Sandevistan por 3 a 8 s. */
     public static boolean tryReflex(ServerPlayer p, net.minecraft.world.damagesource.DamageSource src) {
         SandevistanData d = SandevistanData.get(p);
-        if (!d.isReflex() || d.active || d.reflex || d.reflexCd > 0f || d.psy >= LOSS_OF_CONTROL || p.isCreative()) return false;
+        if (!d.isReflex() || d.reflexOff || d.active || d.reflex || d.reflexCd > 0f || d.psy >= LOSS_OF_CONTROL || p.isCreative()) return false;
         if (!reflexSource(src)) return false;
         d.reflex = true;
         d.reflexT = SandevistanData.REFLEX_MIN + p.getRandom().nextFloat() * (SandevistanData.REFLEX_MAX - SandevistanData.REFLEX_MIN);

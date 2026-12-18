@@ -778,5 +778,9 @@
   "sandevistan.induct.btn.off": "Indução: LIGADA (clique p/ parar)",
   "sandevistan.induct.on": "Carregamento por indução ativo (alcance %s blocos)",
   "sandevistan.induct.off": "Carregamento por indução desligado",
-  "sandevistan.tooltip.charger.auto": "Carrega automaticamente a bateria de jogadores próximos (3 blocos)."
+  "sandevistan.tooltip.charger.auto": "Carrega automaticamente a bateria de jogadores próximos (3 blocos).",
+  "sandevistan.reflex.enabled": "Reflexo ATIVADO",
+  "sandevistan.reflex.disabled": "Reflexo DESATIVADO",
+  "sandevistan.hud.sand.reflexoff": "Reflexo desligado",
+  "sandevistan.overuse.bleed": "Uso excessivo! Seu nariz está sangrando."
 }

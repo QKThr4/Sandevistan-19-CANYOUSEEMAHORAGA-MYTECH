@@ -224,6 +224,15 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public boolean ovh;
     /** Reflexo (T1/T2): ligado por reflexo, tempo restante (s) e recarga (s). */
     public boolean reflex;
+    /** Reflexo desligado pelo jogador (T1/T2 nao disparam sozinhos). */
+    public boolean reflexOff;
+    /** Overuse do Sandevistan (0 a 100) e tempo restante do sangramento do nariz (s, so servidor). */
+    public float overuse;
+    public transient float bleedT;
+    /** Segundos de uso continuo para encher o overuse, por modelo (nao depende do tier). */
+    public static final float[] OVERUSE_FILL = {24f, 28f, 32f, 36f, 40f};
+    public static final float OVERUSE_DRAIN = 1f;
+    public static final float BLEED_TIME = 7f;
     public float reflexT;
     public float reflexCd;
     public transient float heatT;
@@ -357,6 +366,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
             reflex = false;
             reflexT = 0f;
             reflexCd = 0f;
+            overuse = 0f;
+            bleedT = 0f;
         }
         tier[slot] = value && slotHasTiers(slot) ? clampTier(newTier) : 1;
     }
@@ -490,7 +501,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         h = h * 31L + (psychotic ? 1 : 0);
         h = h * 31L + (blind ? 1 : 0);
         h = h * 31L + (long) Math.floor(mindLost);
-        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0);
+        h = h * 31L + stier * 3L + (ovh ? 1 : 0) + (reflex ? 5 : 0) + (reflexCd > 0f ? 7 : 0) + (reflexOff ? 11 : 0);
+        h = h * 31L + (long) Math.floor(overuse);
         h = h * 31L + (long) Math.floor(sand * 100f);
         h = h * 31L + (adrOn ? 1 : 0) + (glideOn ? 2 : 0);
         h = h * 31L + (implanted ? 1 : 0) + (armR ? 2 : 0) + (armL ? 4 : 0) + (neural ? 8 : 0) + (armsVisible ? 16 : 0)
@@ -795,6 +807,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         t.putFloat("sand", sand);
         t.putBoolean("ovh", ovh);
         t.putFloat("rcd", reflexCd);
+        t.putBoolean("rfo", reflexOff);
+        t.putFloat("ovu", overuse);
         t.putBoolean("adrn", adrOn);
         t.putBoolean("glide", glideOn);
         t.putFloat("psy", psy);
@@ -877,6 +891,8 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
         sand = t.contains("sand") ? Math.max(0f, Math.min(1f, t.getFloat("sand"))) : 1f;
         ovh = t.getBoolean("ovh");
         reflexCd = Math.max(0f, t.getFloat("rcd"));
+        reflexOff = t.getBoolean("rfo");
+        overuse = Math.max(0f, Math.min(100f, t.getFloat("ovu")));
         adrOn = t.getBoolean("adrn");
         glideOn = t.getBoolean("glide");
         psy = t.getFloat("psy");

@@ -778,5 +778,9 @@
   "sandevistan.induct.btn.off": "Induction: ON (click to stop)",
   "sandevistan.induct.on": "Induction Charging active (range %s blocks)",
   "sandevistan.induct.off": "Induction Charging stopped",
-  "sandevistan.tooltip.charger.auto": "Charges nearby players' batteries automatically (3 blocks)."
+  "sandevistan.tooltip.charger.auto": "Charges nearby players' batteries automatically (3 blocks).",
+  "sandevistan.reflex.enabled": "Reflex ENABLED",
+  "sandevistan.reflex.disabled": "Reflex DISABLED",
+  "sandevistan.hud.sand.reflexoff": "Reflex off",
+  "sandevistan.overuse.bleed": "Overuse! Your nose is bleeding."
 }
