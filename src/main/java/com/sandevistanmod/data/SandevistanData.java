@@ -229,6 +229,12 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     /** Overuse do Sandevistan (0 a 100) e tempo restante do sangramento do nariz (s, so servidor). */
     public float overuse;
     public transient float bleedT;
+    /** Gotas de sangue caindo (x, y, z, velocidade vertical), so servidor. */
+    public transient java.util.List<double[]> drops = new java.util.ArrayList<>();
+    public static final float OVERUSE_BEYOND = 1.5f;
+    public static final float OVERUSE_ACTIVATE = 10f;
+    public static final float OVERUSE_AFTER = 35f;
+    public static final float BLEED_DAMAGE = 8f;
     /** Segundos de uso continuo para encher o overuse, por modelo (nao depende do tier). */
     public static final float[] OVERUSE_FILL = {24f, 28f, 32f, 36f, 40f};
     public static final float OVERUSE_DRAIN = 1f;

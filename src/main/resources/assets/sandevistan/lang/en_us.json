@@ -1,5 +1,5 @@
 {
-  "itemGroup.sandevistan": "Sandevistan",
+  "itemGroup.sandevistan": "Sandevistan: Implants",
   "item.sandevistan.sandevistan": "Sandevistan Militech Apogee IV",
   "item.sandevistan.chip": "Circuit Chip",
   "item.sandevistan.neuralink": "Neuralink",
@@ -782,5 +782,8 @@
   "sandevistan.reflex.enabled": "Reflex ENABLED",
   "sandevistan.reflex.disabled": "Reflex DISABLED",
   "sandevistan.hud.sand.reflexoff": "Reflex off",
-  "sandevistan.overuse.bleed": "Overuse! Your nose is bleeding."
+  "sandevistan.overuse.bleed": "Overuse! Your nose is bleeding.",
+  "itemGroup.sandevistan.resources": "Sandevistan: Resources",
+  "itemGroup.sandevistan.usables": "Sandevistan: Usables",
+  "itemGroup.sandevistan.tools": "Sandevistan: Tools & Blocks"
 }

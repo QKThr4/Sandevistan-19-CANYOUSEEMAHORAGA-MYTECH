@@ -662,11 +662,8 @@ public final class ModRegistries {
         }
     }
 
-    public static final Supplier<CreativeModeTab> TAB = TABS.register("main",
-            () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.sandevistan"))
-                    .icon(() -> new ItemStack(SANDEVISTAN_ITEM.get()))
-                    .displayItems((params, out) -> {
+    /** Tudo que o mod coloca no criativo, na ordem de sempre; cada aba filtra pela sua categoria. */
+    private static void fillAll(CreativeModeTab.Output out) {
                         out.accept(CHIP.get());
                         out.accept(FIBRA.get());
                         out.accept(VENTOINHA.get());
@@ -748,6 +745,54 @@ public final class ModRegistries {
                         out.accept(PILULA.get());
                         out.accept(PILULA_2.get());
                         out.accept(PILULA_3.get());
-                    })
-                    .build());
+    }
+
+    /** 0 implantes, 1 recursos, 2 usaveis, 3 ferramentas e blocos. */
+    private static int category(Item it) {
+        if (it instanceof net.minecraft.world.item.BlockItem) {
+            return it == MINERIO_LITIO_ITEM.get() || it == MINERIO_TITANIO_ITEM.get() || it == MINERIO_CHUMBO_ITEM.get()
+                    || it == MINERIO_BAUXITA_ITEM.get() ? 1 : 3;
+        }
+        if (it instanceof SandevistanItem || it instanceof ExtItem || it instanceof ImplantItem || it instanceof ChipItem
+                || it == LINK_NEURAL.get()) return 0;
+        java.util.Set<Item> use = new java.util.HashSet<>(java.util.List.of(SERINGA.get(), ESTABILIZADOR.get(), ESTABILIZADOR_2.get(),
+                ESTABILIZADOR_3.get(), IMUNOSSUPRESSOR.get(), IMUNOSSUPRESSOR_2.get(), IMUNOSSUPRESSOR_3.get(), PILULA.get(),
+                PILULA_2.get(), PILULA_3.get(), SINAL_ALERTA.get()));
+        for (DeferredItem<Item> e : ROBOT_EGGS) use.add(e.get());
+        if (use.contains(it)) return 2;
+        java.util.Set<Item> tool = new java.util.HashSet<>();
+        tool.add(MULTITOOL.get());
+        tool.add(MOD_ENCANTO.get());
+        for (List<DeferredItem<Item>> mods : MODULOS) for (DeferredItem<Item> m : mods) tool.add(m.get());
+        for (DeferredItem<Item> m : FERRAMENTAS_ACO) tool.add(m.get());
+        for (DeferredItem<Item> m : FERRAMENTAS_TITANIO) tool.add(m.get());
+        for (DeferredItem<Item> m : FERRAMENTAS_CIBER) tool.add(m.get());
+        for (DeferredItem<BatteryItem> m : BATERIAS) tool.add(m.get());
+        tool.add(CABO_ITEM.get());
+        tool.add(BATERIA_ARMAZ_ITEM.get());
+        return tool.contains(it) ? 3 : 1;
+    }
+
+    private static CreativeModeTab tab(String key, int cat, Supplier<ItemStack> icon) {
+        return CreativeModeTab.builder()
+                .title(Component.translatable(key))
+                .icon(icon)
+                .displayItems((params, out) -> fillAll(new CreativeModeTab.Output() {
+                    @Override
+                    public void accept(ItemStack stack, CreativeModeTab.TabVisibility vis) {
+                        if (category(stack.getItem()) == cat) out.accept(stack, vis);
+                    }
+                }))
+                .build();
+    }
+
+    public static final Supplier<CreativeModeTab> TAB = TABS.register("main",
+            () -> tab("itemGroup.sandevistan", 0, () -> new ItemStack(SANDEVISTAN_ITEM.get())));
+    public static final Supplier<CreativeModeTab> TAB_RESOURCES = TABS.register("resources",
+            () -> tab("itemGroup.sandevistan.resources", 1, () -> new ItemStack(SUCATA.get())));
+    public static final Supplier<CreativeModeTab> TAB_USABLES = TABS.register("usables",
+            () -> tab("itemGroup.sandevistan.usables", 2, () -> new ItemStack(IMUNOSSUPRESSOR.get())));
+    public static final Supplier<CreativeModeTab> TAB_TOOLS = TABS.register("tools",
+            () -> tab("itemGroup.sandevistan.tools", 3, () -> new ItemStack(MULTITOOL.get())));
+
 }

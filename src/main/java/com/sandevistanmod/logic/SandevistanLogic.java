@@ -874,6 +874,7 @@ public final class SandevistanLogic {
     private static void activate(ServerPlayer p, SandevistanData d) {
         d.active = true;
         d.introSeen = true;
+        d.overuse = Math.min(100f, d.overuse + SandevistanData.OVERUSE_ACTIVATE);
         // a animacao do Militech Apogee toca toda vez que liga (o jogador escolhe normal, rapida ou nenhuma na aba J)
         if (d.variant == 0) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.sandevistanmod.net.IntroPayload());
@@ -1135,41 +1136,65 @@ public final class SandevistanLogic {
             return;
         }
         if (d.active) {
-            d.overuse += dt * 100f / SandevistanData.OVERUSE_FILL[Math.max(0, Math.min(4, d.variant))];
+            // alem do limite (barra do Sandevistan zerada) o overuse sobe 1,5x mais rapido
+            float k = !d.isReflex() && d.sand <= 0f ? SandevistanData.OVERUSE_BEYOND : 1f;
+            d.overuse += k * dt * 100f / SandevistanData.OVERUSE_FILL[Math.max(0, Math.min(4, d.variant))];
         } else {
             d.overuse = Math.max(0f, d.overuse - dt * SandevistanData.OVERUSE_DRAIN);
         }
         if (d.overuse >= 100f) {
-            d.overuse = 50f;
+            d.overuse = SandevistanData.OVERUSE_AFTER;
             if (!p.isCreative() && !p.isSpectator()) {
                 float h = p.getHealth();
-                if (h > 6f) {
-                    p.setHealth(h - 6f); // 3 coracoes literais: ignora armadura e resistencia
+                if (h > SandevistanData.BLEED_DAMAGE) {
+                    p.setHealth(h - SandevistanData.BLEED_DAMAGE); // 4 coracoes literais: ignora armadura e resistencia
                     p.level().broadcastEntityEvent(p, (byte) 2);
                 } else {
                     p.kill();
                 }
                 d.bleedT = SandevistanData.BLEED_TIME;
+                d.drops.clear();
                 p.displayClientMessage(Tx.t(ChatFormatting.DARK_RED, "overuse.bleed"), true);
             }
         }
-        if (d.bleedT > 0f) {
+        if (d.bleedT > 0f && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             float before = d.bleedT;
             d.bleedT = Math.max(0f, d.bleedT - dt);
-            if (p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
-                net.minecraft.world.phys.Vec3 look = p.getLookAngle();
-                double x = p.getX() + look.x * 0.28;
-                double y = p.getEyeY() - 0.12;
-                double z = p.getZ() + look.z * 0.28;
-                var blood = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.65f, 0.02f, 0.02f), 0.9f);
-                boolean burst = before > SandevistanData.BLEED_TIME - 1f;
-                // jorro no inicio; depois fica pingando (uma gota a cada ~0,2 s, caindo)
-                if (burst) {
-                    sl.sendParticles(blood, x, y, z, 3, 0.04, 0.02, 0.04, 0.0);
-                } else if ((int) (before * 5f) != (int) (d.bleedT * 5f)) {
-                    for (int i = 0; i < 3; i++) sl.sendParticles(blood, x, y - 0.1 * i, z, 1, 0.01, 0.0, 0.01, 0.0);
+            // nariz: um pouco a frente do olho, na direcao do olhar (3D, entao olhar para baixo tambem funciona) e abaixo dele
+            net.minecraft.world.phys.Vec3 look = p.getLookAngle();
+            net.minecraft.world.phys.Vec3 up = p.calculateViewVector(p.getXRot() - 90f, p.getYRot());
+            net.minecraft.world.phys.Vec3 nose = p.getEyePosition().add(look.scale(0.27)).subtract(up.scale(0.11));
+            var blood = new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.65f, 0.02f, 0.02f), 0.9f);
+            net.minecraft.util.RandomSource r = p.getRandom();
+            boolean burst = before > SandevistanData.BLEED_TIME - 1f;
+            if (burst) {
+                // primeiro segundo: fumaca vermelha caindo para o chao e para a frente, espalhando ao acaso
+                net.minecraft.world.phys.Vec3 fwd = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+                for (int i = 0; i < 3; i++) {
+                    double vx = fwd.x * 0.6 + (r.nextDouble() - 0.5) * 0.9;
+                    double vz = fwd.z * 0.6 + (r.nextDouble() - 0.5) * 0.9;
+                    double vy = -0.5 - r.nextDouble() * 0.5;
+                    sl.sendParticles(blood, nose.x, nose.y, nose.z, 0, vx, vy, vz, 1.0);
+                }
+            } else if (r.nextFloat() < 0.18f) {
+                // depois: gota que cresce no nariz e cai (como pingo de estalactite)
+                d.drops.add(new double[] {nose.x, nose.y, nose.z, 0.0, 0.0});
+            }
+            for (var it = d.drops.iterator(); it.hasNext();) {
+                double[] g = it.next();
+                g[4] += 1.0; // idade em ticks
+                if (g[4] > 4) { // fica "pendurada" ~4 ticks, depois cai com gravidade
+                    g[3] -= 0.04;
+                    g[1] += g[3];
+                }
+                sl.sendParticles(blood, g[0], g[1], g[2], 1, 0.0, 0.0, 0.0, 0.0);
+                if (g[1] < p.getY() - 0.2 || g[4] > 40) {
+                    for (int i = 0; i < 3; i++) sl.sendParticles(blood, g[0], Math.max(g[1], p.getY()), g[2], 1, 0.05, 0.0, 0.05, 0.0);
+                    it.remove();
                 }
             }
+        } else if (!d.drops.isEmpty()) {
+            d.drops.clear();
         }
     }
 
