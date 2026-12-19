@@ -270,18 +270,16 @@ public final class Quickhack {
 
     // ---------- Interacao com blocos ----------
     private record BlockFx(UUID owner, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, net.minecraft.core.BlockPos pos,
-                           int[] left, net.minecraft.world.level.block.state.BlockState orig, int kind) {}
+                           int[] left, net.minecraft.world.level.block.state.BlockState orig, int kind, int forced) {}
 
     private static final List<BlockFx> BLOCK_FX = new ArrayList<>();
-    private static final int B_STATE = 0;
     private static final int B_LEVER = 1;
-    private static final int B_SWAP_AIR = 2;
-    private static final int B_SWAP_RS = 3;
-    private static final int B_HOLD = 4;
+    private static final int B_SIGNAL = 2; // sinal de redstone forcado (0/15) via HackSignal
+    private static final int B_LAMP = 4;   // lampada: acende/apaga a forca durante o efeito
 
     private static void later(ServerPlayer p, ServerLevel sl, net.minecraft.core.BlockPos pos, int ticks,
-                              net.minecraft.world.level.block.state.BlockState orig, int kind) {
-        BLOCK_FX.add(new BlockFx(p.getUUID(), sl.dimension(), pos.immutable(), new int[] {ticks}, orig, kind));
+                              net.minecraft.world.level.block.state.BlockState orig, int kind, int forced) {
+        BLOCK_FX.add(new BlockFx(p.getUUID(), sl.dimension(), pos.immutable(), new int[] {ticks}, orig, kind, forced));
     }
 
     /** Liga/desliga por um tempo, abre portas, acende TNT, trava Carregadores. Devolve false se o bloco nao e hackeavel. */
@@ -307,7 +305,7 @@ public final class Quickhack {
         }
         if (b instanceof net.minecraft.world.level.block.LeverBlock lever) {
             lever.pull(st, sl, pos, null);
-            later(p, sl, pos, ticks, st, B_LEVER);
+            later(p, sl, pos, ticks, st, B_LEVER, 0);
             return true;
         }
         if (b instanceof net.minecraft.world.level.block.ButtonBlock btn) {
@@ -315,26 +313,29 @@ public final class Quickhack {
             return true;
         }
         var lit = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
-        if (b instanceof net.minecraft.world.level.block.RedstoneLampBlock && !st.getValue(lit)) {
-            sl.setBlock(pos, st.setValue(lit, true), 3); // apagada: acende e fica acesa durante o efeito
-            later(p, sl, pos, ticks, st, B_HOLD);
+        if (b instanceof net.minecraft.world.level.block.RedstoneLampBlock) {
+            boolean now = st.getValue(lit);
+            sl.setBlock(pos, st.setValue(lit, !now), 2);
+            later(p, sl, pos, ticks, st, B_LAMP, now ? 0 : 1);
             return true;
         }
-        // Componentes de redstone: ligado -> some por um tempo (corta o circuito); desligado -> vira bloco de redstone por um tempo
+        // Componentes de redstone: ligado -> fica DESLIGADO por um tempo; desligado -> fica LIGADO por um tempo (sem trocar o bloco)
         boolean on;
         if (b instanceof net.minecraft.world.level.block.RedStoneWireBlock) on = st.getValue(net.minecraft.world.level.block.RedStoneWireBlock.POWER) > 0;
-        else if (b instanceof net.minecraft.world.level.block.RedstoneTorchBlock || b instanceof net.minecraft.world.level.block.RedstoneLampBlock) on = st.getValue(lit);
+        else if (b instanceof net.minecraft.world.level.block.RedstoneTorchBlock) on = st.getValue(lit);
         else if (b instanceof net.minecraft.world.level.block.DiodeBlock || b instanceof net.minecraft.world.level.block.ObserverBlock)
             on = st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED);
         else if (b == net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK) on = true;
         else return interactEnergy(sl, pos, ticks);
-        if (on) {
-            sl.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
-            later(p, sl, pos, ticks, st, B_SWAP_AIR);
-        } else {
-            sl.setBlock(pos, net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK.defaultBlockState(), 3);
-            later(p, sl, pos, ticks, st, B_SWAP_RS);
+        int force = on ? 0 : 15;
+        HackSignal.put(sl, pos, force);
+        if (b instanceof net.minecraft.world.level.block.RedStoneWireBlock) {
+            sl.setBlock(pos, st.setValue(net.minecraft.world.level.block.RedStoneWireBlock.POWER, force), 3);
+        } else if (b instanceof net.minecraft.world.level.block.RedstoneTorchBlock) {
+            sl.setBlock(pos, st.setValue(lit, force > 0), 2);
         }
+        HackSignal.notify(sl, pos);
+        later(p, sl, pos, ticks, st, B_SIGNAL, force);
         return true;
     }
 
@@ -346,35 +347,34 @@ public final class Quickhack {
         return false;
     }
 
-    private static ServerLevel sl0(ServerPlayer p, BlockFx fx) {
-        return p.server.getLevel(fx.dim());
-    }
-
     private static void blockTick(ServerPlayer p) {
         if (BLOCK_FX.isEmpty()) return;
         var it = BLOCK_FX.iterator();
         while (it.hasNext()) {
             BlockFx fx = it.next();
-            if (!fx.owner().equals(p.getUUID())) continue;
-            if (fx.kind() == B_HOLD && fx.left()[0] > 1) {
-                var h = sl0(p, fx);
-                if (h != null && h.getBlockState(fx.pos()).getBlock() == fx.orig().getBlock()
-                        && !h.getBlockState(fx.pos()).getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT))
-                    h.setBlock(fx.pos(), h.getBlockState(fx.pos()).setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, true), 2);
+            if (!fx.owner().equals(p.getUUID()) && p.server.getPlayerList().getPlayer(fx.owner()) != null) continue; // dono offline: qualquer jogador termina o efeito
+            ServerLevel sl = p.server.getLevel(fx.dim());
+            if (sl == null || !sl.isLoaded(fx.pos())) { it.remove(); continue; }
+            var lit = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
+            if (fx.kind() == B_LAMP && fx.left()[0] > 1) {
+                var h = sl.getBlockState(fx.pos());
+                if (h.getBlock() == fx.orig().getBlock() && h.getValue(lit) != (fx.forced() == 1)) sl.setBlock(fx.pos(), h.setValue(lit, fx.forced() == 1), 2);
             }
             if (--fx.left()[0] > 0) continue;
             it.remove();
-            ServerLevel sl = p.server.getLevel(fx.dim());
-            if (sl == null || !sl.isLoaded(fx.pos())) continue;
             var cur = sl.getBlockState(fx.pos());
-            if (fx.kind() == B_SWAP_AIR) {
-                if (cur.isAir()) sl.setBlock(fx.pos(), fx.orig(), 3);
-            } else if (fx.kind() == B_SWAP_RS) {
-                if (cur.getBlock() == net.minecraft.world.level.block.Blocks.REDSTONE_BLOCK) sl.setBlock(fx.pos(), fx.orig(), 3);
-            } else if (fx.kind() == B_HOLD) {
+            if (fx.kind() == B_SIGNAL) {
+                HackSignal.remove(sl, fx.pos());
+                if (cur.getBlock() == fx.orig().getBlock()) {
+                    // volta ao estado original; os vizinhos recalculam
+                    sl.setBlock(fx.pos(), fx.orig(), 3);
+                    HackSignal.notify(sl, fx.pos());
+                }
+            } else if (fx.kind() == B_LAMP) {
                 if (cur.getBlock() == fx.orig().getBlock()) sl.setBlock(fx.pos(), fx.orig(), 3);
-            } else if (cur.getBlock() == fx.orig().getBlock() && fx.kind() == B_LEVER) {
-                if (cur.getBlock() instanceof net.minecraft.world.level.block.LeverBlock lv) lv.pull(cur, sl, fx.pos(), null);
+            } else if (fx.kind() == B_LEVER && cur.getBlock() == fx.orig().getBlock()
+                    && cur.getBlock() instanceof net.minecraft.world.level.block.LeverBlock lv) {
+                lv.pull(cur, sl, fx.pos(), null);
             }
         }
     }
