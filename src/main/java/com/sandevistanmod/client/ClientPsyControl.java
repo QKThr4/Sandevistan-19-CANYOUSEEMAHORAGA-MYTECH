@@ -97,8 +97,8 @@ public final class ClientPsyControl {
                 bestEnemy = le;
             }
         }
-        // inimigos (monstros) primeiro; sem nenhum, a entidade mais proxima
-        return bestEnemy != null ? bestEnemy : best;
+        // fora de controle ele ataca QUALQUER um (monstros, animais e outros jogadores): o mais proximo
+        return best;
     }
 
     /** Vira a cabeca aos poucos para um ponto. */

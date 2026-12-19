@@ -375,4 +375,14 @@ public final class ModEvents {
     public static void serverStopped(ServerStoppedEvent e) {
         SandevistanLogic.clearAll();
     }
+
+    /** Paralisia (Lentidao 7+): quem esta paralisado nao consegue pular (o pulo some em vez de lancar para cima). */
+    @SubscribeEvent
+    public static void onJump(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent e) {
+        var inst = e.getEntity().getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN);
+        if (inst != null && inst.getAmplifier() >= 6) {
+            var v = e.getEntity().getDeltaMovement();
+            e.getEntity().setDeltaMovement(v.x, Math.min(0.0, v.y), v.z);
+        }
+    }
 }

@@ -181,7 +181,6 @@ public final class Quickhack {
             case 1 -> { // Paralisia
                 int ticks = (int) (120 * k);
                 t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 6, false, true));
-                t.addEffect(new MobEffectInstance(MobEffects.JUMP, ticks, 128, false, false));
                 zap(sl, t);
             }
             case 2 -> { // Limpar Memoria

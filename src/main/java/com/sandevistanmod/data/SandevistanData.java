@@ -241,7 +241,7 @@ public class SandevistanData implements INBTSerializable<CompoundTag> {
     public static final float BLEED_DAMAGE = 8f;
     /** Segundos de uso continuo para encher o overuse, por modelo (nao depende do tier). */
     public static final float[] OVERUSE_FILL = {24f, 28f, 32f, 36f, 40f};
-    public static final float OVERUSE_DRAIN = 1f;
+    public static final float OVERUSE_DRAIN = 0.5f;
     public static final float BLEED_TIME = 7f;
     public float reflexT;
     public float reflexCd;
