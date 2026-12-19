@@ -149,6 +149,13 @@ public final class ExtLogic {
         }
         SandevistanLogic.give(p, back);
         d.ext[slot] = 0;
+        if (slot == SandevistanData.EXT_DECK) {
+            // os chips de hack instalados voltam para o jogador
+            for (int h = 0; h < com.sandevistanmod.logic.Quickhack.COUNT; h++) {
+                if ((d.hacks & (1 << h)) != 0) SandevistanLogic.give(p, new ItemStack(ModRegistries.QUICKHACKS.get(h).get()));
+            }
+            d.hacks = 0;
+        }
         if (slot == SandevistanData.EXT_INJECTOR) {
             // os remedios da caixa voltam para o jogador
             for (int k = 0; k < d.injBox.getContainerSize(); k++) {
